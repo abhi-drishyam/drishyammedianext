@@ -1,0 +1,128 @@
+# Fix Log: Drishyam Media website
+
+Branch: `website-fixes`. Rules: [SITE_FACTS.md](SITE_FACTS.md).
+Each phase records its changes, the files it touched, and its open questions.
+
+---
+
+## Phase 0: Plan files
+
+**Date:** 2026-12-13
+**Status:** Done. No site code changed.
+
+### Changes
+- Created branch `website-fixes` from `main` (clean tree at `3f6ade3`).
+- Read the whole project: `app/`, `components/`, `data/`, `next.config.ts`, and the `public/` listing.
+- Created `docs/SITE_FACTS.md` and `docs/FIX_LOG.md`.
+
+### Files touched
+- `docs/SITE_FACTS.md` (new)
+- `docs/FIX_LOG.md` (new)
+
+### Baseline
+- `npm run build`: **passes.** Next.js 16.1.6 (Turbopack), 33 static pages plus `/api/contact`.
+- `npm run lint`: **fails with 55 problems (8 errors, 47 warnings).**
+
+| File | Errors | Warnings |
+|---|---|---|
+| app/layout.tsx | 1 × no-sync-scripts (CookieYes `<script>`; intentional, see its comment) | – |
+| app/page.tsx | 4 × no-explicit-any (`--c1`/`--c2` style casts) | 36 × no-img-element |
+| components/HeroVideoStrip.tsx | 1 × set-state-in-effect | – |
+| components/WwfTrack.tsx | 1 × set-state-in-effect, 1 × no-explicit-any | 1 × no-img-element |
+| app/pricing/photography-videography/page.tsx | – | 2 × unused vars (`Check`, `Cross`) |
+| app/WebsiteShowcase.tsx, app/about/page.tsx, components/GallerySection.tsx | – | 2 × no-img-element each |
+| app/portfolio/web/page.tsx, app/reviews/page.tsx | – | 1 × no-img-element each |
+
+### Project map
+- **Pages:** `/`, `/about`, `/contact`, `/reviews`, `/blog` with 7 posts, `/portfolio/{shoot,video,graphic,web}`, `/pricing/{photography-videography,creative,website-seo}` (`/pricing` redirects to creative), `/locations/tampa`, `/privacy-policy`, `/terms-of-service`, `/refund-policy`, 404.
+- **Shared:** `app/layout.tsx` (org JSON-LD, CookieYes, GTM, Crisp), `components/Navbar.tsx`, `components/Footer.tsx`, `components/CtaStrip.tsx`, `components/CalButton.tsx` and `components/CalLink.tsx` (Cal.com), `components/WhatsAppButton.tsx`, `components/AnnouncementBanner.tsx` (currently returns `null`).
+- **Data:** `data/testimonials.ts` (11 entries). Contact form: `app/contact/ContactForm.tsx` → `app/api/contact/route.ts` (Resend).
+- **JSON-LD is in:** layout, home, about, contact, reviews, Tampa, and blog posts (via `components/BlogPostLayout.tsx`).
+
+### Conflicts with SITE_FACTS found while reading (for later phases, not acted on)
+- **Brand:** "Drishyam®" in Navbar and Footer logo. "Drishyam Media Marketing Agency" in Footer copyright.
+- **Street address "9946 Brompton Dr."** in JSON-LD (layout, about ×2, Tampa) and in the contact blocks of the privacy, terms and refund pages, including the DMCA agent block.
+- **"Offices" and "dedicated team" wording:** contact meta description, contact "Our Global Presence" section with 4 maps, home "Each city gets a dedicated team…", home and Tampa "4 cities in 3 countries", Niagara presented as an active location.
+- **Founding date:** JSON-LD says `foundingDate: '2022'` (home, about). Facts say October 2023. About says "In End 2025" for the move; facts say September 2025.
+- **Founder title:** "Founder & Creative Director" (about JSON-LD) and "Founder · Cinematographer · Brand Strategist" (team card). Facts say Founder & CEO.
+- **Team:** Aishwarya Bhardwaj is missing from the About team grid.
+- **Stats:** "50+ brands" and "brand partnerships" (about, Tampa). "500+ happy clients" and "98% retention" (reviews meta). Unsourced: home "3× follower growth", "5× engagement", "20+ hours saved"; Tampa "Local brands using video grow up to 3× faster"; About "2 continents" and "2+ years".
+- **Fake or unsourced reviews:** reviews JSON-LD has `aggregateRating` and three reviews (Scott Henry, Rahul Sharma, Anika Kumar). Contact and Tampa JSON-LD have `aggregateRating`; contact claims `reviewCount: '500'`. Home has hidden (`display:none`) video testimonials (Scott Henry, William K.) that are still in the HTML. Testimonials 9, 10 and 11 share one identical quote.
+- **Banned words:** "cinematic" (layout description, Tampa page and meta, video portfolio, pricing items), "scroll-stopping" (home, Tampa, `components/AtaTimeline.tsx` defaults), "affordable" (Tampa FAQ, website-seo meta), "Tampa's Most Trusted" and "Top-rated" (Tampa hero and meta), "premium" wording (about, graphic portfolio, Tampa).
+- **Tools not used but named:** Stripe, Calendly, LinkedIn Insight Tag, SMS and newsletters in the privacy policy. Stripe in terms §7.8.
+- **Payment and refund terms:** terms and refund policy say the deposit is non-refundable in all cases. Facts say it is refundable if cancelled at least one month before. The wedding payment schedule is absent. Terms list "credit card, ACH, wire"; facts say Zelle preferred, cash and cards. Tampa JSON-LD says "Bank Transfer".
+- **Delivery and turnaround:** terms say links last 30 days and files are kept 90 days; privacy says raw files 90 days and backups 12 months. Facts say backups 30 days. Terms say video 2–4 weeks and photo 1–2 weeks; Tampa says "same-week" and "2–3 business days for most shoots". Facts give specific turnarounds, with anything else agreed in writing.
+- **Hours:** Tampa JSON-LD says Mon–Sat 09:00–19:00. Facts say Mon–Sun 10:00–20:00 ET.
+- **Booking call:** Tampa process step 1 says "30-minute call". Facts say 20 minutes.
+- **Drone:** Tampa services and FAQ offer "drone aerials" directly. Real estate Premium ($699) includes "Drone footage". Facts say drone only via a licensed FAA Part 107 partner, quoted separately.
+- **Social links:** LinkedIn in JSON-LD is `/company/drishyammedia/`; facts say `/company/112590176/`. Threads and Facebook are missing everywhere. Footer socials are only WhatsApp, Instagram and Mail.
+- **Missing assets:** `/og/logo-1200.png` (used by layout and Tampa JSON-LD), `/image/og/tampa-cover.jpg`, `/image/tampa/hero-1..3.jpg`, `/image/about/og-about.jpg`.
+- **Broken breadcrumb:** Tampa breadcrumb points to `/locations`, which has no page.
+- **Copy typo:** About says "Badshah,Prince Narula and," (punctuation is broken).
+
+### Open questions for the owner
+1. **Google Business Profile:** what is the link?
+2. **Prices below $100/hour (not changed):** creative pricing "Video Shoots" Half-Day is $349 for 4 h (~$87/h) and Full-Day is $549 for 8 h (~$69/h). The Tampa FAQ says "Shoots start at $75 for a 30-minute session", while the pricing page says $100 for 30 min. What should these be?
+3. **Discounts:** facts say 25% off the first booking. The site has a disabled 40% banner and an Event Coverage line "Introductory Pricing — Limited Time (30% Off)", but its crossed-out prices are 10–27% off. How should each be worded?
+4. **Drone in the real estate Premium package ($699):** keep it listed, as "via licensed FAA Part 107 partner, quoted separately"? Does that change the package contents or price?
+5. **"Animation" exclusion:** the creative pricing "Unlimited" note says "No animation, 3D, heavy VFX…", but facts list motion graphics and animation as a service. Do subscriptions exclude animation?
+6. **Revisions:** facts give 2 rounds for one-time video. Terms also say 1 round for photography selections, and subscriptions say "unlimited within scope". Keep those?
+7. **Locations:** facts say show "Tampa, Florida" only. Should the home "We Shoot Where You Do Business" city cards, the contact page's 4 maps and the About "Where we work" cards be removed, or rewritten as "team works remotely from India and Canada"? Niagara and Toronto are named on the site, but facts say only "Canada". May we name a Canadian city?
+8. **"We've Worked With" strip:** it lists Duryodhan, Manan Vohra, Rudranshi, Yuvraj, Amit Uchana, Priyanvrindha, Pooja Brampton, Mehnoor, SD Rotract, Arnmaan Bedil, Falcon and RJ Shanky. These are not in the CREDITS list. Are they all real clients we may show? Prince Narula and Maahi are in the credits but not in the strip.
+9. **Testimonials:** are all 11 real? Entries 9 (Navkiran), 10 (Aditya) and 11 (Yuvraj) share one identical quote. What are their real quotes, or should they be removed? Is "visible" a requirement that each review also appears publicly somewhere, such as Google?
+10. **Nandani Farm case study numbers** (0 → 12k followers, 340% engagement, 250% revenue, 1.5 months): are these real and documented, or should they be removed?
+11. **Aishwarya Bhardwaj:** please supply a photo and a short bio for the team grid.
+12. **Founder's personal links in About JSON-LD** (linkedin.com/in/abhisheknagar815, instagram.com/em_abhi_nagar): keep or remove?
+13. **privacy@drishyammedia.com** is used in the privacy policy. Does this mailbox exist, or should it be contact@?
+14. **Legal pages:** facts don't cover the $150 chargeback fee, 1.5%/month interest, 5% late fee, arbitration, the 72-hour/24-hour cancellation tiers, the 25% reschedule fee or the 30-day retainer notice. Keep these as they are, apart from the parts that conflict with facts?
+15. **Tampa claims not covered by facts:** "No travel fee within the greater Tampa Bay region", the 15-item "Tampa Industries We Serve" list, and "we've probably worked with someone like you". Keep, soften or remove?
+16. **Blog posts:** they hold first-person claims (₹35 lakh TV ad, scaling to ₹4 lakh/day, "1,000+ tested video ads", "3 years"). Are these true and to be kept? Do the banned-phrase rules apply inside blog articles, where "cheap" and "cinematic" appear in teaching context? Blog dates also disagree: the index and sitemap give 2024–2025 dates, while most post pages say "Mar 15, 2026" and one says "Apr 8, 2022". Which dates are correct?
+17. **Missing OG and schema images:** create them, or point the references at existing images?
+18. **Lint errors:** fix them as part of a phase, or leave them? The CookieYes sync-script error is intentional.
+
+---
+
+## Phase 1
+_Not started._
+
+## Phase 2
+_Not started._
+
+## Phase 3
+_Not started._
+
+## Phase 4
+_Not started._
+
+## Phase 5
+_Not started._
+
+## Phase 6
+_Not started._
+
+## Phase 7
+_Not started._
+
+## Phase 8
+_Not started._
+
+## Phase 9
+_Not started._
+
+## Phase 10
+_Not started._
+
+## Phase 11
+_Not started._
+
+## Phase 12
+_Not started._
+
+## Phase 13
+_Not started._
+
+## Phase 14
+_Not started._
+
+## Phase 15
+_Not started._
