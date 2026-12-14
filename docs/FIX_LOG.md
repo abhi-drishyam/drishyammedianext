@@ -272,6 +272,30 @@ _Not started._
 - API tested locally with `test@example.invalid` and only on paths that stop before sending: honeypot (silently accepted), phone over 40, package over 120, control character in location, bad email, and the rate limit. No real email was sent.
 - Keyboard-only test in Edge (Playwright) on `/pricing/creative` and `/pricing`: Tab reaches "Book this"; Enter opens the pop-up with focus inside; 40 Tabs and 10 Shift+Tabs never left it; all 8 fields have labels; package pre-filled; a submit error was announced in the live region; Esc and × close it and focus returns to the opener; focus ring visible. FAQ: one h1, first item open, Tab moves between questions, Enter opens and Space closes, schema text matches the visible text. `/pricing#special` goes to `/pricing/creative#monthly-plans`. No horizontal scroll at 375px or 768px.
 
+## Phase 7C: Pricing pages
+### Changes
+- New pages built from the 7B components, with the Part 3 wording, meta, card formats, badges, sections and FAQs: `/pricing/portraits` (3.2), `/pricing/events` (3.3), `/pricing/weddings` (3.4), `/pricing/real-estate` (3.5), `/pricing/video-shoots` (3.6).
+- `/pricing/creative` rebuilt as 3.7 (banner and $349/$549 section gone; monthly plans, editing, design, "How unlimited works", portfolio, good to know, FAQ, CTA). Anchors now `#monthly-plans`, `#unlimited`.
+- `/pricing/website-seo` rebuilt as 3.8. Anchors changed: `#website-wp` → `#websites`, `#website-custom` → `#custom`, `#website-maintenance` → `#maintenance` (internal links are updated in 7D).
+- Every price and every "from" price in meta and text is read from `data/pricing.ts`.
+- AnnouncementBanner placed after the hero on Portraits, Events, Real Estate and Video Shoots only (still switched off). OFFER note on those four pages only.
+- Weddings: no badge, no banner, no OFFER; 3 GLOW-2 pairs; comparison table with "from" prices and 4h/8h rows from the data file; payment-plan steps.
+- New `components/pricing/PricingCta.tsx` (the 2.6 CTA, one copy instead of seven).
+- CSS added to `pricing.css`: `.pr-group-sub`, `.pr-line`, `.pr-sub` and portfolio-strip sizing/animation (`.pr-strip`), because the carousel sizes live in the portfolio pages' own CSS.
+
+### Decisions made by Claude
+- Each portfolio strip sits in its own section with an h2 ("Recent portrait work" etc.), because the strip's title is an h3 and the spec gives no heading.
+- Portfolio assets: portraits `model-1…6`, events `event-1…6`, real estate `real-1…6` (no walkthrough clip exists), video shoots `talking-1…6` clips, creative six graphic posts. **Weddings has no portfolio strip**: there are no wedding photos or clips in `public/`, and names need the owner's permission.
+- Video clips have no poster images: `VideoCard` has no poster support and no posters exist. They are muted and play only in view, as elsewhere on the site. Open item.
+- Wedding "Booking" section: h2 "Good to know" with only the cancellation and travel lines (the spec has no h2 for it). Same on Creative (payment, monthly) and Website & SEO (payment, cancellation, monthly).
+- Website & SEO portfolio InfoBar text: "Browse the sites in our web portfolio." (spec gives only the title); the Website Care bar also gets a "Book this" button.
+- Kept words the spec itself uses: package names "Premium", "Best for …" inclusion lines, "We work best with brands…" (3.6 intro) and "never promise a #1 ranking" (3.8 FAQ).
+- `/pricing/photography-videography` is left as it is until the 7D redirect.
+
+### Checks
+- Build after each page: all passed, no pricing warnings. `npm run lint`: 53 problems (8 errors, 45 warnings), unchanged; none in the pricing files.
+- Edge at 375, 768 and 1280px, all 7 pages: one h1, no skipped heading levels (three h4s under h2s were fixed to h3), no horizontal scroll, "Most booked" present on all but Weddings and Website & SEO, every "Book this" button has its pop-up. At 375px the wedding comparison table is tight but fits.
+
 ## Phase 8
 _Not started._
 

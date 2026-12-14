@@ -17,8 +17,8 @@ interface PortfolioStripProps {
 export default function PortfolioStrip({ id, title, ariaLabel, carouselClass = 'carousel-a', images, videos }: PortfolioStripProps) {
   if (videos && videos.length) {
     const items = videos.slice(0, 6);
-    return <VideoGallerySection id={id} title={title} count={`${items.length} clips`} ariaLabel={ariaLabel} carouselClass={carouselClass} items={items} />;
+    return <div className="pr-strip pr-strip--video"><VideoGallerySection id={id} title={title} count={`${items.length} clips`} ariaLabel={ariaLabel} carouselClass={carouselClass} items={items} /></div>;
   }
   const items = (images ?? []).slice(0, 6);
-  return <GallerySection id={id} title={title} count={`${items.length} photos`} ariaLabel={ariaLabel} carouselClass={carouselClass} items={items} />;
+  return <div className="pr-strip"><GallerySection id={id} title={title} count={`${items.length} photos`} ariaLabel={ariaLabel} carouselClass={carouselClass} items={items} /></div>;
 }

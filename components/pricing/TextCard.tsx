@@ -23,7 +23,7 @@ export default function TextCard({ title, ticks = [], crossTitle, crosses = [], 
         )}
         {crosses.length > 0 && (
           <>
-            {crossTitle ? <h4>{crossTitle}</h4> : null}
+            {crossTitle ? (title ? <h4>{crossTitle}</h4> : <h3 className="pr-sub">{crossTitle}</h3>) : null}
             <ul className="cross-list">
               {crosses.map((c, i) => <li key={i}><span className="sr-only">Not included: </span>{c}</li>)}
             </ul>

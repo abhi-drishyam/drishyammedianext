@@ -949,7 +949,7 @@
 
 /* TEXT-CARD extras */
 .unlimited-card h3.unlimited-title { margin-bottom: 20px; }
-.unlimited-card h4 {
+.unlimited-card h4, .unlimited-card h3.pr-sub {
   font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
   color: rgba(255,255,255,0.65); margin: 24px 0 12px;
 }
@@ -1066,3 +1066,17 @@
 }
 @media (max-width: 900px) { .pr-stats { grid-template-columns: repeat(2, 1fr); } .pr-quotes { grid-template-columns: 1fr; max-width: 560px; } }
 .wd-card .btn-outline, .wd-card .btn-solid { text-align: center; }
+
+/* Phase 7C: group sub-text, portfolio strip sizing, small footnote line */
+.pr-group > .pr-group-sub { text-align: center; font-size: 14px; color: rgba(255,255,255,0.65); margin: -12px 0 20px; }
+.pr-line { position: relative; z-index: 1; max-width: 960px; margin: 0 auto 28px; text-align: center; justify-content: center; }
+.pr-strip { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+.pr-strip .cat-block { margin-bottom: 0; }
+.pr-strip .carousel-track { animation: carouselScroll 45s linear infinite; }
+.pr-strip .gallery-card { width: 220px; aspect-ratio: 4 / 5; }
+.pr-strip.pr-strip--video .gallery-card { width: 200px; aspect-ratio: 9 / 16; }
+.pr-strip .card-img img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) {
+  .pr-strip .gallery-card { width: 160px; }
+  .pr-strip.pr-strip--video .gallery-card { width: 150px; }
+}

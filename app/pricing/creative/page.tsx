@@ -1,16 +1,25 @@
 import '../pricing.css';
-import HeroSection from '@/components/HeroSection';
-import AnnouncementBanner from '@/components/AnnouncementBanner';
 import type { Metadata } from 'next';
+import HeroSection from '@/components/HeroSection';
 import { pageMetadata } from '@/lib/seo';
 import { formatPrice, lowestPrice } from '@/data/pricing';
+import PricingSection from '@/components/pricing/PricingSection';
 import MonthlyPlans from '@/components/pricing/MonthlyPlans';
 import CompareTable from '@/components/pricing/CompareTable';
+import TextCard from '@/components/pricing/TextCard';
+import PortfolioStrip from '@/components/pricing/PortfolioStrip';
+import { GoodToKnow } from '@/components/pricing/BookingSteps';
+import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
+import PricingCta from '@/components/pricing/PricingCta';
+import { gradText } from '@/components/pricing/gradText';
+
+const EDIT_FROM = formatPrice(lowestPrice(['edit-starter', 'edit-growth', 'edit-scale']));
+const DESIGN_FROM = formatPrice(lowestPrice(['design-starter', 'design-growth', 'design-scale']));
+const PLANS_FROM = formatPrice(lowestPrice(['plan-creator', 'plan-business']));
 
 export const metadata: Metadata = pageMetadata({
   title: 'Video Editing & Graphic Design Monthly Plans',
-  description:
-    `Monthly video editing from ${formatPrice(lowestPrice(['edit-starter', 'edit-growth', 'edit-scale']))}, graphic design from ${formatPrice(lowestPrice(['design-starter', 'design-growth', 'design-scale']))}, or a full content plan with a monthly Tampa shoot from ${formatPrice(lowestPrice(['plan-creator', 'plan-business']))}. Unlimited requests, one at a time.`,
+  description: `Monthly video editing from ${EDIT_FROM}, graphic design from ${DESIGN_FROM}, or a full content plan with a monthly Tampa shoot from ${PLANS_FROM}. Unlimited requests, one at a time.`,
   path: '/pricing/creative',
 });
 
@@ -22,42 +31,49 @@ const PRIORITY = [
 ];
 const NOTICE = ["30 days' notice", "30 days' notice", "30 days' notice"];
 
+const faqs: FaqItem[] = [
+  { q: 'What does "unlimited requests" mean?', a: 'You can send as many requests as you want. We work on 1, 2 or 3 at a time, depending on your plan, and move to the next one as each is finished.' },
+  { q: 'How many revisions do I get?', a: 'Unlimited revisions within the scope of the original request. A new idea or a big change counts as a new request.' },
+  { q: 'Do the plans include motion graphics and animation?', a: 'Yes. Motion graphics and animation are included. 3D, heavy VFX and film-level production are not.' },
+  { q: 'Who does the editing and design?', a: "Our own team of editors and designers in India and Canada, led from Tampa. Work isn't handed to random freelancers." },
+  { q: 'How do I send requests?', a: 'When you join, we walk you through it step by step: how to send requests, share files and track progress. Just get in touch to start.' },
+  { q: 'Can I pause or cancel?', a: "Yes, with 30 days' notice." },
+  { q: 'Is the monthly shoot included in every plan?', a: "Only in the Creator and Business Content Plans: 2 hours a month in Tampa Bay. Editing-only and design-only plans don't include a shoot." },
+];
+
+const images = [
+  { src: '/image/graphic/post-10.webp', alt: 'Services social post designed by Drishyam Media', label: '' },
+  { src: '/image/graphic/post-11.webp', alt: 'GAIA brand social post', label: '' },
+  { src: '/image/graphic/post-13.webp', alt: 'Booked to Speak social post', label: '' },
+  { src: '/image/graphic/post-15.webp', alt: 'Open house listing graphic', label: '' },
+  { src: '/image/graphic/post-16.webp', alt: 'Fashion editorial post', label: '' },
+  { src: '/image/graphic/post-17.webp', alt: 'Skincare campaign post', label: '' },
+];
+
 export default function CreativePricingPage() {
   return (
     <>
-      <AnnouncementBanner />
       <HeroSection
         badge="Monthly plans"
-        heading={<>Editing Services <span className="grad-text">Pricing</span></>}
-        description={<>Unlimited requests. Structured delivery. Predictable quality.<br />Video editing, graphic design and monthly content plans.</>}
-        ariaLabel="Creative services pricing overview"
+        heading={gradText('Editing, Design & [[Content Plans]]')}
+        description="Send unlimited requests. We work through them in order, with clear turnaround times."
+        ariaLabel="Monthly plans pricing overview"
         categories={[
-          { href: '#special', label: 'Monthly Content Plans' },
+          { href: '#monthly-plans', label: 'Monthly Content Plans' },
           { href: '#video-editing', label: 'Video Editing' },
           { href: '#graphic-design', label: 'Graphic Design' },
-          { href: '#unlimited-clarity', label: 'Unlimited Clarity' },
+          { href: '#unlimited', label: 'How "unlimited" works' },
+          { href: '#faq', label: 'FAQ' },
         ]}
       />
 
-      {/* SPECIAL PACKAGES */}
-      <section className="svc-section" id="special" aria-label="Monthly content plans">
-        <div className="svc-header">
-          <h2>Monthly Content <span className="grad-text">Plans</span></h2>
-          <p>A shoot, editing and design in one monthly price.</p>
-        </div>
-
+      <PricingSection id="monthly-plans" heading="Monthly Content [[Plans]]" intro="A shoot, editing and design in one monthly price.">
         <MonthlyPlans />
-      </section>
+      </PricingSection>
 
       <div className="section-sep" />
 
-      {/* VIDEO EDITING */}
-      <section className="svc-section" id="video-editing" aria-label="Video Editing plans">
-        <div className="svc-header">
-          <h2>Video Editing: Monthly <span className="grad-text">Plans</span></h2>
-          <p>Unlimited requests. Clear turnaround. Consistent quality.</p>
-        </div>
-
+      <PricingSection id="video-editing" heading="Video Editing: Monthly [[Plans]]" intro="Unlimited requests. Clear turnaround. Consistent quality.">
         <CompareTable
           label="Video editing plans compared"
           ids={['edit-starter', 'edit-growth', 'edit-scale']}
@@ -74,21 +90,14 @@ export default function CreativePricingPage() {
             { label: 'Cancel or pause', cells: NOTICE },
           ]}
         />
-
         <div className="pt-note">
           <strong>Turnaround:</strong> depends on length and complexity: footage quality, style, pacing and effects.
         </div>
-      </section>
+      </PricingSection>
 
       <div className="section-sep" />
 
-      {/* GRAPHIC DESIGN + PHOTO EDITING */}
-      <section className="svc-section" id="graphic-design" aria-label="Graphic Design plans">
-        <div className="svc-header">
-          <h2>Graphic Design + Photo Editing: Monthly <span className="grad-text">Plans</span></h2>
-          <p>Clean, on-brand design every month.</p>
-        </div>
-
+      <PricingSection id="graphic-design" heading="Graphic Design + Photo Editing: Monthly [[Plans]]" intro="Clean, on-brand design every month.">
         <CompareTable
           label="Graphic design plans compared"
           ids={['design-starter', 'design-growth', 'design-scale']}
@@ -104,35 +113,47 @@ export default function CreativePricingPage() {
             { label: 'Cancel or pause', cells: NOTICE },
           ]}
         />
-      </section>
+      </PricingSection>
 
       <div className="section-sep" />
 
-      {/* CLARITY ON UNLIMITED */}
-      <section className="svc-section" id="unlimited-clarity" aria-label="Unlimited requests clarity">
-        <div className="svc-header">
-          <h2>Clarity on <span className="grad-text">&ldquo;Unlimited Requests&rdquo;</span></h2>
-          <p>No fine print — just honest expectations.</p>
-        </div>
+      <PricingSection id="unlimited" heading='How "unlimited" [[works]]' intro="No fine print. Here's exactly what you get.">
+        <TextCard
+          ticks={[
+            'Send as many requests as you like. They wait in your queue.',
+            'We work on 1, 2 or 3 active requests at a time, depending on your plan.',
+            'Turnaround applies to each active request.',
+            "Revisions are unlimited within the original request's scope.",
+            'Motion graphics and animation are included.',
+          ]}
+          crossTitle="Not included"
+          crosses={[
+            '3D, heavy VFX and film-level production',
+            'Source files, unless agreed in writing',
+            'Abuse of "unlimited": very high volume may slow the queue (fair use)',
+          ]}
+        />
+      </PricingSection>
 
-        <div className="unlimited-wrap">
-          <div className="unlimited-card">
-            <div className="unlimited-title">What &ldquo;unlimited&rdquo; really means</div>
-            <ul className="tick-list" style={{marginBottom:'24px'}}>
-              <li><span className="tick"></span>Send as many requests as you like. They wait in your queue.</li>
-              <li><span className="tick"></span>We work on 1, 2 or 3 active requests at a time, depending on your plan.</li>
-              <li><span className="tick"></span>Turnaround applies to each active request.</li>
-              <li><span className="tick"></span>Revisions are unlimited within the original request&apos;s scope.</li>
-              <li><span className="tick"></span>Motion graphics and animation are included.</li>
-            </ul>
-            <ul className="cross-list">
-              <li>3D, heavy VFX and film-level production</li>
-              <li>Source files, unless agreed in writing</li>
-              <li>Abuse of &ldquo;unlimited&rdquo;: very high volume may slow the queue (fair use)</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <div className="section-sep" />
+
+      <PricingSection id="portfolio" heading="Recent design [[work]]">
+        <PortfolioStrip id="design-strip" title="Editing and design samples" ariaLabel="Design samples" images={images} />
+      </PricingSection>
+
+      <div className="section-sep" />
+
+      <PricingSection id="booking" heading="Good to [[know]]">
+        <GoodToKnow lines={['payment', 'monthly']} />
+      </PricingSection>
+
+      <div className="section-sep" />
+
+      <PricingSection id="faq" heading="Plan [[questions]]">
+        <PricingFaq items={faqs} />
+      </PricingSection>
+
+      <PricingCta />
     </>
   );
 }

@@ -22,3 +22,4 @@ export default function PricingSection({ id, heading, intro, children }: Pricing
     </section>
   );
 }
+
