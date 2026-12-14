@@ -213,6 +213,9 @@ Hours, phone, email, Cal link, company LinkedIn (112590176), foundingDate 2023, 
 - The whole-site banned-phrase sweep (B): nothing changed. Hits found: About meta and line 114 "premium", homepage "scroll-stopping", AtaTimeline "scroll-stopping", portfolio/video "cinematic", portfolio/graphic "Premium", pricing/creative "premium", website-seo meta "Affordable", photography-videography "Cinematic" ×3. Tier names "Premium — …" are kept. Blog posts are left as they are.
 - "No travel fee within Tampa Bay": confirmed true by the owner.
 
+### Layout fix
+- Tampa hero eyebrow "Tampa · Florida · United States" sat under the fixed header. Its hero had 28px top padding, while the other pages' heroes get 60px (40px on phones) when the announcement banner is above them. `components/AnnouncementBanner.css` now gives `.tampa-hero` the same offset as `.page-hero`.
+
 ### Checks
 - `npm run build`: passes. `npm run lint`: 55 problems (8 errors, 47 warnings), the same as the baseline.
 

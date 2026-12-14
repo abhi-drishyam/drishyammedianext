@@ -83,7 +83,8 @@
 }
 
 /* When banner precedes a hero, reduce hero's top padding since navbar offset is handled by banner margin-top */
-.ann-banner + .hero-wrapper .page-hero {
+.ann-banner + .hero-wrapper .page-hero,
+.ann-banner + .hero-wrapper .tampa-hero {
   padding-top: 60px;
 }
 
@@ -99,7 +100,8 @@
 }
 
 @media (max-width: 640px) {
-  .ann-banner + .hero-wrapper .page-hero {
+  .ann-banner + .hero-wrapper .page-hero,
+  .ann-banner + .hero-wrapper .tampa-hero {
     padding-top: 40px;
   }
   .ann-banner + nav.tampa-breadcrumbs {
