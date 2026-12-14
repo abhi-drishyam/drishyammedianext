@@ -13,6 +13,11 @@ const MAX_NAME = 80;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 3000;
 const MAX_GREETING_NAME = 40;
+// Optional "Book this" pop-up fields (keep in sync with components/pricing/BookPopup.tsx)
+const MAX_PHONE = 40;
+const MAX_PACKAGE = 120;
+const MAX_DATE = 40;
+const MAX_LOCATION = 120;
 
 // Simple in-memory rate limiter: max 5 requests per IP per 10 minutes
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -133,6 +138,20 @@ export async function POST(req: NextRequest) {
     return bad('Please provide a valid email address.');
   }
 
+  // Optional fields from the pricing "Book this" pop-up. Missing or empty = not given.
+  const optional = {
+    phone: { value: str(body.phone) ?? '', max: MAX_PHONE, label: 'Phone' },
+    pkg: { value: str(body.package) ?? '', max: MAX_PACKAGE, label: 'Package' },
+    date: { value: str(body.date) ?? '', max: MAX_DATE, label: 'Date' },
+    location: { value: str(body.location) ?? '', max: MAX_LOCATION, label: 'Location' },
+  };
+  for (const f of Object.values(optional)) {
+    if (f.value.length > f.max) return bad(`${f.label} must be ${f.max} characters or fewer.`);
+    if (CONTROL_CHARS.test(f.value)) return bad(`Please remove special characters from ${f.label.toLowerCase()}.`);
+  }
+  const extraRows = Object.values(optional).filter((f) => f.value);
+  const isBooking = Boolean(optional.pkg.value);
+
   if (!(await verifyTurnstile(str(body['cf-turnstile-response']), ip))) {
     return bad('Bot check failed. Please refresh the page and try again.');
   }
@@ -144,7 +163,7 @@ export async function POST(req: NextRequest) {
   // 1) Lead notification to us — critical. All visitor text is escaped.
   const notifyHtml = `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e5e7eb;border-radius:8px;">
-      <h2 style="margin-top:0;color:#1f2937;">New Contact Form Message</h2>
+      <h2 style="margin-top:0;color:#1f2937;">${isBooking ? 'New Booking Request (pricing page)' : 'New Contact Form Message'}</h2>
       <table style="width:100%;border-collapse:collapse;">
         <tr>
           <td style="padding:8px 0;color:#6b7280;width:80px;vertical-align:top;">Name</td>
@@ -153,7 +172,15 @@ export async function POST(req: NextRequest) {
         <tr>
           <td style="padding:8px 0;color:#6b7280;vertical-align:top;">Email</td>
           <td style="padding:8px 0;"><a href="mailto:${escapeHtml(encodeURIComponent(email))}" style="color:#7c3aed;">${escapeHtml(email)}</a></td>
-        </tr>
+        </tr>${extraRows
+          .map(
+            (f) => `
+        <tr>
+          <td style="padding:8px 0;color:#6b7280;vertical-align:top;">${f.label}</td>
+          <td style="padding:8px 0;color:#111827;">${escapeHtml(f.value)}</td>
+        </tr>`
+          )
+          .join('')}
       </table>
       <hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0;" />
       <p style="color:#6b7280;margin:0 0 8px;">Message</p>
@@ -166,13 +193,14 @@ export async function POST(req: NextRequest) {
       from: FROM_ADDRESS,
       to: NOTIFY_INBOX,
       replyTo: email,
-      subject: 'New Contact Form Message',
+      subject: isBooking ? 'New Booking Request' : 'New Contact Form Message',
       html: notifyHtml,
       text: [
         'You have received a new message from your contact form.',
         '',
         `Name:    ${fullName}`,
         `Email:   ${email}`,
+        ...extraRows.map((f) => `${(f.label + ':').padEnd(9)}${f.value}`),
         '',
         'Message:',
         message,

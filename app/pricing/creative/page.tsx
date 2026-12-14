@@ -59,6 +59,7 @@ export default function CreativePricingPage() {
         </div>
 
         <CompareTable
+          label="Video editing plans compared"
           ids={['edit-starter', 'edit-growth', 'edit-scale']}
           rows={[
             { label: 'Unlimited requests', cells: [Y, Y, Y] },
@@ -89,6 +90,7 @@ export default function CreativePricingPage() {
         </div>
 
         <CompareTable
+          label="Graphic design plans compared"
           ids={['design-starter', 'design-growth', 'design-scale']}
           rows={[
             { label: 'Unlimited design requests', cells: [Y, Y, Y] },

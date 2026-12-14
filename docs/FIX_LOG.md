@@ -249,6 +249,29 @@ _Not started._
 ### Checks
 - `npm run build`: passes, no pricing warnings. `npm run lint`: 53 problems (8 errors, 45 warnings), down from 55; no problems in the changed files.
 
+## Phase 7B: Pricing components and hub
+### Changes
+- Shared components in `components/pricing/`: `PricingSection` (svc-section, `aria-labelledby` its h2, `[[ ]]` gradient words via `gradText`), `PriceCard` (GRID and GLOW variants; badge, hidden sale display, "Book this"), `CompareTable` (COMPARE and COMPARE-2, ARIA table roles and an accessible name), `InfoBar` (BAR), `TextCard` (TEXT-CARD), `NoteBox` + `OfferNote` (NOTE, 2.6 OFFER text), `BookingSteps` + `STANDARD_STEPS` + `GoodToKnow` (STEPS and the 2.6 lines, chosen per page), `PricingFaq` (native details/summary, first item open, FAQPage JSON-LD built from the same text), `BookPopup` (`BookPopupProvider` + `BookButton`), `PortfolioStrip` (reuses GallerySection / VideoGallerySection, max 6 items), `OldHashRedirect`. `MonthlyPlans` (FEATURE-2) now uses "Book this".
+- `app/pricing/layout.tsx` wraps every pricing page in the pop-up provider.
+- New CSS in `app/pricing/pricing.css`, from existing tokens: `wd-card.featured`, `webdev-grid--two`, STEPS (`pr-steps`), FAQ accordion (`pr-faq`), BookPopup (`bp-*`).
+- Accessibility (1.2): contrast raised to 0.6 on `wd-period`, `pt-plan-period`, `seo-plan-period`, `maint-period`, `sp-period` and the faint card/intro text; ✓/✗ icons `aria-hidden` with "Included" / "Not included" text; "Original price" / "Sale price" text on sales; "Book this" buttons named "Book this: <package>, <price>"; 2px `#9b2fff` focus ring, 2px offset (the site had none); hover lifts and transitions off under reduced motion.
+- BookPopup: `role="dialog"`, `aria-modal`, labelled by its heading; focus moves in on open, is trapped, Esc and × close it and focus returns to the opener; visible labels on every field; errors in an `aria-live="polite"` line; success text "Thanks, [first name]. We'll reply within 12 hours." "Pick a time" opens the Cal.com popup; a visible fallback link opens https://cal.com/drishyam/discovery-call.
+- `/api/contact`: new optional fields `phone` (40), `package` (120), `date` (40), `location` (120), with the same control-character check and HTML escaping; honeypot, Turnstile and rate limit unchanged. With a package the lead email is titled "New Booking Request".
+- Hub `/pricing` built as 3.1: hero, services groups (6 + 3 + 3 cards, "from" prices from `data/pricing.ts`), OFFER, booking + good to know (all lines), proof (stats + 3 testimonials, text as written), FAQ, CTA. Old-hash handling on load. The `/pricing → /pricing/creative` redirect is removed from `next.config.ts`.
+
+### Decisions made by Claude
+- `.sr-only`, the hub stats row (`pr-stats`, copied from `tampa-stats-bar`), the testimonial grid (`pr-quotes`) and small `pr-group` / `pr-note-wrap` / list helpers were added to `pricing.css` too: the hub needs them and the homepage versions live in `app/index.css`, which is too large to import.
+- Hub testimonials: the first three in `data/testimonials.ts` (Sourav, Aditya Gulati, Rueben).
+- "Events & Parties" hub price is the lowest across all event packages ($399, photo only).
+- The pop-up's submit button uses `aria-disabled` while sending instead of `disabled`, so keyboard focus is not lost.
+- Old hashes point to `/pricing/portraits`, `/events`, `/real-estate`, `/video-shoots`, which are built in 7C; until then those targets 404.
+- The "Anything we should know?" field is required (the API needs a message); the other new fields are optional as the spec says.
+
+### Checks
+- `npm run build`: passes, no pricing warnings. `npm run lint`: 53 problems (8 errors, 45 warnings), unchanged; none in the new files.
+- API tested locally with `test@example.invalid` and only on paths that stop before sending: honeypot (silently accepted), phone over 40, package over 120, control character in location, bad email, and the rate limit. No real email was sent.
+- Keyboard-only test in Edge (Playwright) on `/pricing/creative` and `/pricing`: Tab reaches "Book this"; Enter opens the pop-up with focus inside; 40 Tabs and 10 Shift+Tabs never left it; all 8 fields have labels; package pre-filled; a submit error was announced in the live region; Esc and × close it and focus returns to the opener; focus ring visible. FAQ: one h1, first item open, Tab moves between questions, Enter opens and Space closes, schema text matches the visible text. `/pricing#special` goes to `/pricing/creative#monthly-plans`. No horizontal scroll at 375px or 768px.
+
 ## Phase 8
 _Not started._
 

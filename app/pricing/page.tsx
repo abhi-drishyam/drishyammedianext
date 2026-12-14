@@ -1,0 +1,178 @@
+import './pricing.css';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import HeroSection from '@/components/HeroSection';
+import CtaStrip from '@/components/CtaStrip';
+import CalLink from '@/components/CalLink';
+import TestimonialCard from '@/components/TestimonialCard';
+import { testimonials } from '@/data/testimonials';
+import { pageMetadata } from '@/lib/seo';
+import { formatPrice, getPackage, lowestPrice, type PackageId } from '@/data/pricing';
+import PricingSection from '@/components/pricing/PricingSection';
+import { OfferNote } from '@/components/pricing/NoteBox';
+import BookingSteps, { GoodToKnow, STANDARD_STEPS } from '@/components/pricing/BookingSteps';
+import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
+import OldHashRedirect from '@/components/pricing/OldHashRedirect';
+import { gradText } from '@/components/pricing/gradText';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Pricing: Photo, Video, Editing & Websites in Tampa',
+  description:
+    'Clear prices for portraits, events, weddings, real estate, video shoots, editing, design, websites and SEO. Tampa-based team. Free 20-minute call.',
+  path: '/pricing',
+});
+
+const from = (ids: PackageId[]) => lowestPrice(ids);
+
+interface HubCard {
+  group: string;
+  title: string;
+  /** Price in dollars; shown with "from" unless exact. */
+  price: number;
+  exact?: boolean;
+  unit: string;
+  line: string;
+  href: string;
+}
+
+const photoVideo: HubCard[] = [
+  { group: 'Photo & Video', title: 'Portraits & Personal Shoots', price: from(['portrait-1h', 'portrait-2h', 'portrait-3h']), unit: 'per session', line: 'Headshots, seniors, graduation, couples and creator shoots.', href: '/pricing/portraits' },
+  { group: 'Photo & Video', title: 'Events & Parties', price: from(['event-starter', 'event-growth', 'event-premium', 'event-photo-2h', 'event-photo-4h']), unit: 'per event', line: 'Birthdays, proms, graduation parties, corporate events and concerts. Photo only, or photo and video.', href: '/pricing/events' },
+  { group: 'Photo & Video', title: 'Weddings', price: from(['wed-photo-4h', 'wed-photo-8h', 'wed-solo-4h', 'wed-solo-8h', 'wed-team-4h', 'wed-team-8h']), unit: 'per wedding', line: 'Photo only, or photo and film with one or two shooters.', href: '/pricing/weddings' },
+  { group: 'Photo & Video', title: 'Real Estate', price: from(['re-starter', 're-growth', 're-premium']), unit: 'per listing', line: 'Listing photos, walkthrough video, aerials and twilight edits.', href: '/pricing/real-estate' },
+  { group: 'Photo & Video', title: 'Hourly Video Shoots', price: getPackage('video-1h').price, unit: 'per hour', line: 'A camera operator and gear by the hour. You get the footage.', href: '/pricing/video-shoots' },
+];
+
+const creative: HubCard[] = [
+  { group: 'Creative', title: 'Graphic Design', price: from(['design-starter', 'design-growth', 'design-scale']), unit: 'per month', line: 'Social posts, ads, thumbnails and photo retouching.', href: '/pricing/creative#graphic-design' },
+  { group: 'Creative', title: 'Video Editing', price: from(['edit-starter', 'edit-growth', 'edit-scale']), unit: 'per month', line: 'Reels, YouTube, podcasts and ads, edited every month.', href: '/pricing/creative#video-editing' },
+  { group: 'Creative', title: 'Monthly Content Plans', price: from(['plan-creator', 'plan-business']), unit: 'per month', line: 'A monthly shoot plus editing and design in one plan.', href: '/pricing/creative#monthly-plans' },
+];
+
+const web: HubCard[] = [
+  { group: 'Web', title: 'Websites', price: from(['wp-single', 'wp-multi', 'wp-shop', 'cc-single', 'cc-multi', 'cc-shop']), unit: 'one-time', line: 'WordPress or custom-coded, from one page to online stores.', href: '/pricing/website-seo#websites' },
+  { group: 'Web', title: 'SEO', price: from(['seo-growth', 'seo-authority']), unit: 'per month', line: 'Monthly local SEO so Tampa customers can find you.', href: '/pricing/website-seo#seo' },
+  { group: 'Web', title: 'Website Care', price: getPackage('care-monthly').price, exact: true, unit: 'per month', line: 'Updates, backups, security and small edits.', href: '/pricing/website-seo#maintenance' },
+];
+
+function Card({ c }: { c: HubCard }) {
+  return (
+    <div className="wd-card">
+      <div className="wd-package">{c.group}</div>
+      <h4 className="wd-name">{c.title}</h4>
+      <div className="wd-price grad-text">
+        {c.exact ? null : <span className="wd-price-prefix">from </span>}
+        {formatPrice(c.price)}
+      </div>
+      <div className="wd-period">{c.unit}</div>
+      <div className="wd-divider"></div>
+      <div className="wd-desc">{c.line}</div>
+      <Link href={c.href} className="btn-outline">See prices<span className="sr-only">: {c.title}</span></Link>
+    </div>
+  );
+}
+
+const faqs: FaqItem[] = [
+  { q: 'Can you build a custom package?', a: "Yes. If nothing here fits, tell us what you need on a free call and we'll send a written quote." },
+  { q: 'Do you work outside Tampa?', a: "We're based in Tampa and cover the Tampa Bay area. Travel within 25 miles of Tampa is included. Further locations are quoted. Editing, design, websites and SEO are done remotely for clients anywhere." },
+  { q: 'How does the 25% first-booking discount work?', a: "New clients get 25% off their first one-time shoot or package: portraits, events, real estate or hourly video shoots. It doesn't apply to weddings, monthly plans or websites, and it can't be combined with other offers." },
+  { q: 'How do I pay?', a: 'Zelle is preferred. We also take cash and cards. Most projects are 50% to book and 50% before delivery. Weddings are paid in four parts.' },
+  {
+    q: 'Is my booking amount refundable?',
+    a: 'Yes, if you cancel at least one month before your date and give a reason. See our Refund Policy for details.',
+    rich: <>Yes, if you cancel at least one month before your date and give a reason. See our <Link href="/refund-policy">Refund Policy</Link> for details.</>,
+  },
+  { q: 'How will I receive my files?', a: 'Through a Google Drive link. We keep a backup for 30 days after delivery.' },
+];
+
+const proofQuotes = testimonials.slice(0, 3);
+
+export default function PricingHubPage() {
+  return (
+    <>
+      <OldHashRedirect />
+      <HeroSection
+        badge="Pricing · Tampa Bay"
+        heading={gradText('Clear [[Pricing]]')}
+        description="Clear prices for photo, video, editing and websites. Tampa-based, globally proven."
+        ariaLabel="Pricing overview"
+        categories={[
+          { href: '#photo-video', label: 'Photo & Video' },
+          { href: '#creative', label: 'Creative' },
+          { href: '#web', label: 'Web' },
+          { href: '#booking', label: 'How booking works' },
+          { href: '#faq', label: 'FAQ' },
+        ]}
+      />
+
+      <PricingSection id="services" heading="What do you [[need]]?" intro="Pick a service to see full packages, what's included and FAQs.">
+        <div className="pr-group" id="photo-video">
+          <h3>Photo &amp; Video</h3>
+          <div className="webdev-grid">
+            {photoVideo.map((c) => <Card key={c.title} c={c} />)}
+            <div className="wd-card featured">
+              <div className="wd-package">Photo &amp; Video</div>
+              <h4 className="wd-name">Not sure?</h4>
+              <div className="wd-divider"></div>
+              <div className="wd-desc">Tell us what you&apos;re planning and we&apos;ll recommend a package.</div>
+              <CalLink className="btn-solid">Book a free call</CalLink>
+            </div>
+          </div>
+        </div>
+
+        <div className="pr-group" id="creative">
+          <h3>Creative (monthly)</h3>
+          <div className="webdev-grid">
+            {creative.map((c) => <Card key={c.title} c={c} />)}
+          </div>
+        </div>
+
+        <div className="pr-group" id="web">
+          <h3>Web</h3>
+          <div className="webdev-grid">
+            {web.map((c) => <Card key={c.title} c={c} />)}
+          </div>
+        </div>
+
+        <OfferNote />
+      </PricingSection>
+
+      <div className="section-sep" />
+
+      <PricingSection id="booking" heading="How booking [[works]]">
+        <BookingSteps steps={STANDARD_STEPS} />
+        <GoodToKnow lines={['payment', 'cancellation', 'rush', 'travel', 'revisions', 'monthly']} />
+      </PricingSection>
+
+      <div className="section-sep" />
+
+      <PricingSection id="proof" heading="Work clients come [[back]] for">
+        <ul className="pr-stats">
+          <li className="pr-stat"><span className="pr-stat-num grad-text">500+</span><span className="pr-stat-label">Shoots</span></li>
+          <li className="pr-stat"><span className="pr-stat-num grad-text">50+</span><span className="pr-stat-label">Clients</span></li>
+          <li className="pr-stat"><span className="pr-stat-num grad-text">4.9★</span><span className="pr-stat-label">Average rating</span></li>
+          <li className="pr-stat"><span className="pr-stat-num grad-text">95%</span><span className="pr-stat-label">Client retention</span></li>
+        </ul>
+        <div className="pr-quotes">
+          {proofQuotes.map((t) => (
+            <TestimonialCard key={t.id} quote={t.quote} initials={t.initials} name={t.name} role={t.role} avatarGradient={t.gradient} />
+          ))}
+        </div>
+      </PricingSection>
+
+      <div className="section-sep" />
+
+      <PricingSection id="faq" heading="Pricing [[questions]]">
+        <PricingFaq items={faqs} />
+      </PricingSection>
+
+      <CtaStrip
+        heading={gradText('Not sure which option [[fits]]?')}
+        subheading="Book a free 20-minute call and we'll point you to the right one. No pressure, no obligation."
+        primaryBtn={{ href: 'https://cal.com/drishyam/discovery-call', label: 'Book a free 20-min call' }}
+        secondaryBtn={{ href: '/contact', label: 'Send us a message' }}
+        primaryAsCal
+      />
+    </>
+  );
+}

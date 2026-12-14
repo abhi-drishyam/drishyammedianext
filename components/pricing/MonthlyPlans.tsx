@@ -1,5 +1,5 @@
-import CalButton from '@/components/CalButton';
-import { getPackage, type PackageId } from '@/data/pricing';
+import { formatPrice, getPackage, type PackageId } from '@/data/pricing';
+import { BookButton } from '@/components/pricing/BookPopup';
 import { SaleOriginal, PriceText } from '@/components/pricing/SalePrice';
 
 // FEATURE-2 (sp-card) Monthly Content Plans, read from data/pricing.ts (PRICING_SPEC 3.7).
@@ -37,7 +37,7 @@ export default function MonthlyPlans() {
             <div className="sp-card" key={id}>
               <div className="sp-card-inner">
                 {p.badge ? <div className="sp-badge">{p.badge}</div> : null}
-                <div className="sp-name">{p.name}</div>
+                <h3 className="sp-name">{p.name}</h3>
                 <SaleOriginal pkg={p} />
                 <div className="sp-price grad-text"><PriceText pkg={p} /></div>
                 <div className="sp-period">{p.unit}</div>
@@ -45,7 +45,7 @@ export default function MonthlyPlans() {
 
                 <div className="sp-section-title">What&apos;s included</div>
                 <ul className="tick-list pink" style={{ marginBottom: '0' }}>
-                  {p.inclusions.map((item) => <li key={item}><span className="tick"></span>{item}</li>)}
+                  {p.inclusions.map((item) => <li key={item}><span className="tick" aria-hidden="true"></span><span className="sr-only">Included: </span>{item}</li>)}
                 </ul>
 
                 <div className="sp-why">
@@ -56,7 +56,7 @@ export default function MonthlyPlans() {
                 </div>
 
                 <br />
-                <CalButton variant="solid" style={{ marginTop: 'auto' }} />
+                <BookButton name={p.name} price={`${formatPrice(p.price)}/mo`} variant="solid" style={{ marginTop: 'auto' }} />
               </div>
             </div>
           );

@@ -14,11 +14,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/pricing',
-        destination: '/pricing/creative',
-        permanent: true,
-      },
-      {
         source: '/:path*',
         has: [{ type: 'host', value: 'drishyammedia.com' }],
         destination: 'https://www.drishyammedia.com/:path*',
