@@ -8,7 +8,7 @@ import CalLink from '@/components/CalLink';
 export const metadata: Metadata = pageMetadata({
   title: 'Tampa Photographer & Videographer: Photo & Video Production in Tampa, FL',
   description:
-    'Top-rated photography & videography in Tampa, FL. Drishyam Media delivers cinematic brand video, social media content, corporate videography & event photography across Tampa Bay, Ybor City, Hyde Park, St. Pete & Clearwater. Book a free call.',
+    'Photography & videography in Tampa, FL. Drishyam Media makes brand video, social media content, corporate video and event photography across Tampa Bay, St. Pete and Clearwater. Book a free 20-minute call.',
   path: '/locations/tampa',
 });
 
@@ -34,93 +34,6 @@ const breadcrumbJsonLd = {
   ],
 };
 
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Who is Drishyam Media and are you actually based in Tampa?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes — we have a real presence in Tampa. Abhishek (the person you\'ll actually talk to and shoot with) is on the ground here. Our post-production team operates out of Chandigarh, India — and that\'s intentional. It\'s how we deliver international-quality editing at rates that make sense for local Tampa businesses. You get a single point of contact in your timezone, and a full creative team working behind the scenes.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How much does a shoot cost?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Shoots start at $75 for a 30-minute session. From there, pricing scales based on time, deliverables, and what your project needs. We don\'t believe in hiding numbers — book a free call and we\'ll give you a clear quote without the runaround.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How fast will I get my photos and videos?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'For most shoots, you\'ll have your edited deliverables within 2–3 business days. Real estate photography is typically turned around in 1 business day, because we know listings can\'t wait. We build in a small buffer for unexpected factors — weather, technical issues, volume — so when we commit to a timeline, we mean it.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can you rush my delivery if I need it faster?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. If you have a hard deadline — a listing going live, a campaign launch, an event recap — tell us upfront. We\'ll have an honest conversation about what\'s possible and lock in a timeline that works. Rush delivery is handled case by case, not as a blanket policy with a fixed fee.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you do real estate photography and video in Tampa?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'It\'s one of our most requested services. We shoot listing photography, walkthrough video tours, drone aerials, and twilight shoots for agents, brokerages, and developers across Tampa Bay. Real estate photos turnaround is 1 business day because we understand how time-sensitive listings are.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What areas of Tampa Bay do you cover?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'All of it — Downtown Tampa, Ybor City, Hyde Park, Channelside, Westshore, South Tampa, New Tampa, Brandon, Riverview, Wesley Chapel, St. Petersburg, and Clearwater. No travel fee within the greater Tampa Bay region.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Are you a local company or an international agency?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Both, honestly. Drishyam Media operates across 4 cities in 3 countries — Tampa (US), Niagara (Canada), Chandigarh, and Mumbai (India). The shoot happens with a local team member here in Tampa. The editing, motion graphics, and post-production happen with our India-based team. This structure is why our pricing is accessible without cutting corners on quality.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Why is your pricing more affordable than other Tampa agencies?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Because our model is different. Most local agencies carry high overhead — local editors, studio space, full-time staff. We operate lean by design: one shooter on the ground in Tampa, a skilled post-production team in India, and no unnecessary middlemen. You\'re not paying for overhead. You\'re paying for the work.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What kind of businesses do you work with in Tampa?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Real estate agents, restaurants, fitness brands, healthcare practices, coaches, law firms, event planners, content creators, retail — if your business needs to look credible and compelling online, we\'ve probably worked with someone like you. We work with solo operators and growing teams alike.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How do I get started?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Book a free 20-minute strategy call. We\'ll understand your goals, figure out what you actually need (not just what sounds good), and give you a clear plan and quote. No pressure, no pitch deck. Just a real conversation.',
-      },
-    },
-  ],
-};
-
 const services = [
   {
     icon: '📸',
@@ -131,13 +44,13 @@ const services = [
   {
     icon: '🎬',
     title: 'Videography & Brand Films',
-    desc: 'Cinematic videography for Tampa brands. We produce brand films, founder stories, recruitment videos, and high-end promos that work on your website, in pitch decks, and across social platforms.',
+    desc: 'Videography for Tampa businesses. We produce brand films, founder stories, recruitment videos, and high-end promos that work on your website, in pitch decks, and across social platforms.',
     keywords: 'Brand films · Promos · Founder stories · Tampa videography',
   },
   {
     icon: '📱',
     title: 'Social Media Video Production',
-    desc: 'One shoot day. Weeks of scroll-stopping content. We produce Reels, Shorts, and TikToks built specifically for Tampa businesses ready to go from invisible to in-demand on social media.',
+    desc: 'One shoot day. Weeks of content. We produce Reels, Shorts, and TikToks for Tampa businesses that want to show up consistently on social media.',
     keywords: 'Reels · Shorts · TikTok · Social content Tampa',
   },
   {
@@ -149,7 +62,7 @@ const services = [
   {
     icon: '🏠',
     title: 'Real Estate Photography & Video',
-    desc: 'Help your Tampa listings sell faster. We produce listing photography, walkthrough video tours, drone aerials, and twilight shoots for Tampa Bay real estate agents, brokerages, and developers.',
+    desc: 'Help your Tampa listings sell faster. We produce listing photography, walkthrough video tours, twilight shoots, and drone aerials through a licensed FAA Part 107 partner (quoted separately) for Tampa Bay real estate agents, brokerages, and developers.',
     keywords: 'Real estate · Drone · Walkthroughs · Tampa',
   },
   {
@@ -191,7 +104,7 @@ const locations = [
 const processSteps = [
   { num: 'Step 01', title: 'Free Tampa Strategy Call', desc: '20-minute call to understand your brand, goals, and audience. We map out exactly what your Tampa business needs.' },
   { num: 'Step 02', title: 'Shoot Day in Tampa Bay', desc: 'Our team comes to your Tampa location. One focused shoot day generates weeks of usable content.' },
-  { num: 'Step 03', title: 'Edit & Deliver Fast', desc: 'Same-week turnaround on most edits. Revisions included. Platform-ready files delivered in cloud.' },
+  { num: 'Step 03', title: 'Edit & Deliver Fast', desc: 'Turnaround agreed in writing before booking. Revisions included. Platform-ready files delivered via Google Drive.' },
   { num: 'Step 04', title: 'Grow Your Tampa Brand', desc: 'We help you post consistently and turn views into leads in the Tampa market — not just deliver and disappear.' },
 ];
 
@@ -202,7 +115,7 @@ const faqs = [
   },
   {
     q: 'How much does a shoot cost?',
-    a: 'Shoots start at $75 for a 30-minute session. From there, pricing scales based on time, deliverables, and what your project needs. We don\'t believe in hiding numbers — book a free call and we\'ll give you a clear quote without the runaround.',
+    a: 'Shoots start at $100 for a 30-minute session. From there, pricing scales based on time, deliverables, and what your project needs. We don\'t believe in hiding numbers — book a free call and we\'ll give you a clear quote without the runaround.',
   },
   {
     q: 'How fast will I get my photos and videos?',
@@ -214,7 +127,7 @@ const faqs = [
   },
   {
     q: 'Do you do real estate photography and video in Tampa?',
-    a: 'It\'s one of our most requested services. We shoot listing photography, walkthrough video tours, drone aerials, and twilight shoots for agents, brokerages, and developers across Tampa Bay. Real estate photos turnaround is 1 business day because we understand how time-sensitive listings are.',
+    a: 'Yes. We shoot listing photography, walkthrough video tours, and twilight shoots for agents, brokerages, and developers across Tampa Bay. Drone aerials are available through a licensed FAA Part 107 partner and quoted separately. Real estate photos are delivered in 1 business day and real estate videos in 2–3 business days.',
   },
   {
     q: 'What areas of Tampa Bay do you cover?',
@@ -237,6 +150,16 @@ const faqs = [
     a: 'Book a free 20-minute strategy call. We\'ll understand your goals, figure out what you actually need (not just what sounds good), and give you a clear plan and quote. No pressure, no pitch deck. Just a real conversation.',
   },
 ];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 
 const industries = [
   'Restaurants & Cafes', 'Real Estate Agents', 'Fitness & Wellness', 'Healthcare & Med Spas',
@@ -261,7 +184,7 @@ export default function TampaPage() {
           <div className="tampa-hero-content">
             <div className="hero-eyebrow">Tampa · Florida · United States</div>
             <h1>
-              Tampa&apos;s Most Trusted<br />
+              Your Tampa<br />
               <span className="grad-text">Photography &amp; Videography</span><br />
               Production Team.
             </h1>
@@ -270,7 +193,7 @@ export default function TampaPage() {
             </p>
             <div className="tampa-hero-actions">
               <CalLink className="btn-primary">Book a Free Strategy Call</CalLink>
-              <Link href="/portfolio/shoot" className="btn-secondary">View Tampa Portfolio</Link>
+              <Link href="/portfolio/shoot" className="btn-secondary">See our work</Link>
             </div>
           </div>
         </section>
@@ -284,7 +207,7 @@ export default function TampaPage() {
         <div className="tampa-trust-dot" aria-hidden="true" />
         <div className="tampa-trust-item" role="listitem">Tampa Bay Area</div>
         <div className="tampa-trust-dot" aria-hidden="true" />
-        <div className="tampa-trust-item" role="listitem">Same-Week Turnaround</div>
+        <div className="tampa-trust-item" role="listitem">Real Estate Photos in 1 Business Day</div>
       </div>
 
       {/* ── STATS BAR ── */}
@@ -306,7 +229,7 @@ export default function TampaPage() {
       <section className="tampa-section" aria-labelledby="intro-heading">
         <p className="tampa-eyebrow-label">About Drishyam Media in Tampa</p>
         <h2 id="intro-heading" className="tampa-section-h2">
-          Premium Photography &amp; Videography{' '}
+          Photography &amp; Videography{' '}
           <span className="grad-text">in Tampa Bay.</span>
         </h2>
         <div className="tampa-prose-block">
@@ -317,7 +240,7 @@ export default function TampaPage() {
             Whether you need a <strong>professional photographer in Tampa</strong> for a brand shoot in Hyde Park, a <strong>videographer in Tampa</strong> for a corporate film in Westshore, or a full social media content team for your restaurant in Ybor City — we bring international production quality to every Tampa project. Our team plans the shoot, captures the footage, edits the deliverables, and helps you turn that content into measurable growth.
           </p>
           <p className="tampa-prose">
-            With <strong>50+ clients served</strong>, a <strong>4.9-star average rating</strong>, and same-week turnaround on most deliverables, Drishyam Media has become a trusted production partner for Tampa Bay&apos;s most ambitious teams.
+            With <strong>500+ shoots</strong>, <strong>50+ clients</strong>, a <strong>4.9-star average rating</strong> and <strong>95% client retention</strong>, Drishyam Media brings a proven process to Tampa Bay.
           </p>
         </div>
       </section>
@@ -372,27 +295,27 @@ export default function TampaPage() {
       <section className="tampa-section tampa-section--alt" aria-labelledby="why-heading">
         <p className="tampa-eyebrow-label">Why It Matters</p>
         <h2 id="why-heading" className="tampa-section-h2">
-          Tampa Brands Are Growing Fast.<br />
+          Tampa Businesses Need Content That Keeps Up.<br />
           <span className="grad-text">Your Content Should Lead The Way.</span>
         </h2>
         <div className="tampa-why-grid">
           <ul className="tampa-why-list" aria-label="Reasons to invest in content">
             {[
               {
-                title: 'Tampa is one of America\'s fastest-growing business markets',
-                body: 'New restaurants, coaches, agencies, and brands launch in Tampa Bay every week. The window to claim mindshare in this market is now — and visual content is how you do it.',
+                title: 'Your customers decide online first',
+                body: 'Before anyone visits, calls, or books, they look you up on Instagram, Google, and your website. Clear photos and video help them choose you.',
               },
               {
-                title: 'Local brands using video grow up to 3× faster',
-                body: 'Across our Tampa client base, businesses with consistent video content see significantly higher engagement, more inbound leads, and faster brand recognition.',
+                title: 'Consistency beats a one-off shoot',
+                body: 'We work with Tampa clients on ongoing content, planned so one shoot day covers weeks of posts.',
               },
               {
                 title: 'Standing out in Tampa requires more than a logo',
                 body: 'Your audience is on Instagram, TikTok, YouTube, LinkedIn, and Google all at once. We build a content system that works across every surface — not just a one-off shoot.',
               },
               {
-                title: 'We bring international quality to a local market',
-                body: 'Drishyam Media has worked with creators and brands generating millions of views globally. We bring that level of polish, speed, and strategy to every Tampa project.',
+                title: 'Proven in India and Canada, now in Tampa',
+                body: 'Drishyam Media has worked with creators and clients generating millions of views globally. We bring that level of polish, speed, and strategy to every Tampa project.',
               },
             ].map((item) => (
               <li key={item.title}>
@@ -403,7 +326,7 @@ export default function TampaPage() {
           </ul>
           <div className="tampa-why-right">
             <h3>Tampa Industries We Serve</h3>
-            <p>Tampa Bay clients we work with regularly — from solo creators to growing brands.</p>
+            <p>The kinds of Tampa businesses we serve, from solo creators to growing teams.</p>
             <div className="tampa-tag-cloud" aria-label="Industries served">
               {industries.map((tag) => (
                 <span key={tag} className="tampa-tag">{tag}</span>

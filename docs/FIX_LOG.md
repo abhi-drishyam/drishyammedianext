@@ -194,8 +194,27 @@ Hours, phone, email, Cal link, company LinkedIn (112590176), foundingDate 2023, 
 ### Checks
 - `npm run build`: passes. `npm run lint`: 55 problems (8 errors, 47 warnings), the same as the baseline.
 
-## Phase 5
-_Not started._
+## Phase 5: Tampa positioning
+### Changes (app/locations/tampa/page.tsx)
+- H1: "Tampa's Most Trusted Photography & Videography Production Team." → "Your Tampa Photography & Videography Production Team."
+- Meta description: removed "Top-rated", "cinematic" and the neighborhood list. Now ends "Book a free 20-minute call."
+- Hero button "View Tampa Portfolio" → "See our work". Trust bar "Same-Week Turnaround" → "Real Estate Photos in 1 Business Day".
+- Intro H2: dropped "Premium". Intro paragraph 3: removed "same-week turnaround" and "trusted production partner for Tampa Bay's most ambitious teams". Now lists the global stats only (500+ shoots, 50+ clients, 4.9 stars, 95% retention).
+- Service cards: "Cinematic videography" → "Videography for Tampa businesses". Removed "scroll-stopping" and "invisible to in-demand". Real estate drone → "through a licensed FAA Part 107 partner (quoted separately)".
+- Why section: H2 → "Tampa Businesses Need Content That Keeps Up." The unsourced "fastest-growing market" and "3× faster / Across our Tampa client base" items are replaced with "Your customers decide online first" and "Consistency beats a one-off shoot" (no numbers, no names). "International quality" item → "Proven in India and Canada, now in Tampa"; "brands" → "clients".
+- Industries line → "The kinds of Tampa businesses we serve, from solo creators to growing teams."
+- Process step 3: "Same-week turnaround" → "Turnaround agreed in writing before booking", delivery "via Google Drive".
+- FAQ: real estate answer now says "Yes.", gives the licensed-partner drone wording and the SITE_FACTS turnarounds (photos 1 business day, video 2–3 business days).
+- Price (owner decision): "Shoots start at $75 for a 30-minute session" → "$100 for a 30-minute session". The session stays 30 minutes. The 20-minute change in Phase 4 was only for the strategy call. This settles the Phase 4 flag, so nothing is left for Phase 7 here.
+- FAQ JSON-LD is now built from the visible `faqs` array, so it matches the visible FAQ word for word.
+
+### Not changed (owner decision)
+- Hero text, intro paragraphs 1 and 2 (they still contain "cinematic" and the neighborhood names), card keyword lines, services description, FAQ 1, FAQ 3 (still "most shoots 2–3 business days"), FAQ 8 ("Why is your pricing more affordable…"), FAQ 9 ("we've probably worked with someone like you").
+- The whole-site banned-phrase sweep (B): nothing changed. Hits found: About meta and line 114 "premium", homepage "scroll-stopping", AtaTimeline "scroll-stopping", portfolio/video "cinematic", portfolio/graphic "Premium", pricing/creative "premium", website-seo meta "Affordable", photography-videography "Cinematic" ×3. Tier names "Premium — …" are kept. Blog posts are left as they are.
+- "No travel fee within Tampa Bay": confirmed true by the owner.
+
+### Checks
+- `npm run build`: passes. `npm run lint`: 55 problems (8 errors, 47 warnings), the same as the baseline.
 
 ## Phase 6
 _Not started._
