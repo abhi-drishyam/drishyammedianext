@@ -162,6 +162,11 @@ Each phase records its changes, the files it touched, and its open questions.
 - Not redeployed. Turnstile goes live with the first deploy that includes this phase, after `website-fixes` is merged into main and pushed by the owner. A Preview deploy of the branch can be used to test it first.
 - Not in `.env.local`, so local dev runs without the bot check.
 
+### Live verification (2026-12-13)
+- `main` fast-forwarded to `website-fixes` (`33e8b77`) and pushed by Claude at the owner's request. This also put Phases 1 and 2 live. Vercel deployed in about 1 minute.
+- Live API: requests with no Turnstile token or a fake one are rejected (400 "Bot check failed").
+- Owner's real browser test: Turnstile passed by itself and the form showed the success message. Lead email: `<b>bold test</b>` shows as literal text. Confirmation email: greeting "Thanks, Test", no copy of the message, Cal button, WhatsApp number, "within 12 hours".
+
 ### Left for later
 - Persistent rate limit (Upstash Redis or a Vercel WAF rule): not added. The owner chose Turnstile only.
 
