@@ -36,7 +36,7 @@
 .tampa-hero {
   position: relative;
   overflow: hidden;
-  padding: 28px 48px 44px;
+  padding: 148px 48px 44px; /* matches .page-hero top offset under the fixed header */
   text-align: center;
 }
 .tampa-hero-content {
@@ -625,7 +625,7 @@
 ───────────────────────────────────────── */
 @media (max-width: 900px) {
   .tampa-breadcrumbs { padding: 80px 24px 0; }
-  .tampa-hero { padding: 20px 24px 36px; }
+  .tampa-hero { padding: 148px 24px 36px; }
   .tampa-hero h1 { font-size: clamp(24px, 5.5vw, 38px); }
   .tampa-trust-bar { padding: 16px 24px; gap: 12px; }
   .tampa-stats-bar { grid-template-columns: repeat(2, 1fr); }
@@ -662,4 +662,12 @@
   .tampa-process-grid { grid-template-columns: 1fr; }
   .tampa-locations-grid { grid-template-columns: 1fr 1fr; }
   .tampa-why-right { padding: 28px 20px; }
+}
+
+/* Match .page-hero top offset on small screens */
+@media (max-width: 640px) {
+  .tampa-hero { padding-top: 120px; }
+}
+@media (max-width: 400px) {
+  .tampa-hero { padding-top: 100px; }
 }

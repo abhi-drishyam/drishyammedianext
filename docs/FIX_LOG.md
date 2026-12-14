@@ -214,7 +214,7 @@ Hours, phone, email, Cal link, company LinkedIn (112590176), foundingDate 2023, 
 - "No travel fee within Tampa Bay": confirmed true by the owner.
 
 ### Layout fix
-- Tampa hero eyebrow "Tampa · Florida · United States" sat under the fixed header. Its hero had 28px top padding, while the other pages' heroes get 60px (40px on phones) when the announcement banner is above them. `components/AnnouncementBanner.css` now gives `.tampa-hero` the same offset as `.page-hero`.
+- Tampa hero eyebrow "Tampa · Florida · United States" sat under the fixed header. The announcement banner is switched off (returns null), and the breadcrumbs that used to give the page its top offset were removed. `.tampa-hero` now uses the same top padding as `.page-hero` on the other pages: 148px, 120px at ≤640px, 100px at ≤400px. (The first attempt, a banner-based rule, never applied and was reverted.)
 
 ### Checks
 - `npm run build`: passes. `npm run lint`: 55 problems (8 errors, 47 warnings), the same as the baseline.
