@@ -137,14 +137,16 @@ html, body {
 .nav-dropdown:hover .nav-dropdown-trigger svg { transform: rotate(180deg); }
 
 .nav-dropdown-menu {
+  /* Hidden menus ignore the mouse through visibility (not pointer-events), so the menu can be
+     re-entered during the short close delay below. */
   visibility: hidden;
   opacity: 0;
-  pointer-events: none;
   position: absolute;
   top: 100%;
   left: 50%;
   transform: translateX(-50%) translateY(-4px);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  /* Closing waits 0.3s, so slow or slightly crooked mouse paths don't lose the menu. */
+  transition: opacity 0.15s ease 0.15s, transform 0.15s ease 0.15s, visibility 0s linear 0.3s;
   padding-top: 10px;
   min-width: 210px;
   z-index: 200;
@@ -174,8 +176,8 @@ html, body {
 .nav-dropdown.open .nav-dropdown-menu {
   visibility: visible;
   opacity: 1;
-  pointer-events: auto;
   transform: translateX(-50%) translateY(0);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s;   /* open at once */
 }
 
 .nav-dropdown-item {
@@ -190,59 +192,93 @@ html, body {
 }
 .nav-dropdown-item:hover { color: #fff; background: rgba(255,255,255,0.10); }
 
-/* ── Pricing: split link + chevron button (PRICING_SPEC 4.2) ── */
-.nav-split { display: inline-flex; align-items: center; border-radius: 999px; }
-.nav-split .nav-split-link { padding-right: 8px; }
-.nav-split-toggle {
-  background: none;
-  border: none;
-  color: rgba(255,255,255,0.65);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 34px;
-  margin-right: 6px;
-  border-radius: 999px;
-  transition: color 0.2s, background 0.2s;
+/* Set for a moment after a menu link is clicked (see closeAfterClick in Navbar.tsx). */
+.nav-dropdown.nav-dropdown--closing .nav-dropdown-menu,
+.nav-dropdown.nav-dropdown--closing:hover .nav-dropdown-menu {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
 }
-.nav-split-toggle:hover, .nav-split.open .nav-split-toggle { color: #fff; }
-.nav-split-toggle svg { transition: transform 0.2s; }
-.nav-split.open .nav-split-toggle svg { transform: rotate(180deg); }
-.nav-split-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.nav-dropdown-menu--groups { min-width: 230px; }
-.nav-dropdown-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-.nav-dropdown-group .nav-dropdown-item { display: block; }
-.nav-dropdown-group + .nav-dropdown-group { border-top: 1px solid rgba(255,255,255,0.10); margin-top: 4px; padding-top: 4px; }
-.nav-dropdown-group-label {
-  display: block;
+
+/* ── Pricing mega menu (desktop only; the tabs are hidden at 900px and below) ──
+   The menu anchors to the whole tab pill, not the Pricing button, so the wide panel
+   stays centred under the navbar at every laptop width. */
+.nav-tabs { position: relative; }
+.nav-dropdown--mega { position: static; }
+/* Starts 6px up, over the tab pill's bottom padding, so there is no gap between the
+   Pricing button and the panel for the mouse to fall through. */
+.nav-dropdown-menu--mega { min-width: 0; width: min(860px, calc(100vw - 48px)); top: calc(100% - 6px); padding-top: 16px; }
+.nav-dropdown-menu--mega::before { inset: 16px 0 0 0; }
+.nav-dropdown-menu--mega::before { border-radius: 20px; background: rgba(10, 6, 24, 0.96); }
+.nav-mega {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 10px;
+}
+.nav-mega-all {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(160deg, rgba(75,63,255,0.30) 0%, rgba(155,47,255,0.22) 45%, rgba(212,0,122,0.22) 100%);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: border-color 0.2s, background 0.2s;
+}
+.nav-mega-all:hover { border-color: rgba(255,255,255,0.30); }
+.nav-mega-all-title { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+.nav-mega-all-desc { font-size: 12.5px; font-weight: 500; line-height: 1.5; color: rgba(255,255,255,0.75); }
+.nav-mega-all-note {
+  align-self: flex-start;
+  font-size: 11px; font-weight: 800; color: #fff;
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(6,5,16,0.45); border: 1px solid rgba(255,255,255,0.16);
+}
+.nav-mega-all-cta { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 800; }
+.nav-mega-all-cta span { display: inline-block; transition: transform 0.2s; }
+.nav-mega-all:hover .nav-mega-all-cta span { transform: translateX(3px); }
+
+.nav-mega-col { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; min-width: 0; }
+.nav-mega-col + .nav-mega-col { border-left: 1px solid rgba(255,255,255,0.08); padding-left: 6px; }
+.nav-dropdown-label {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.72);
-  padding: 8px 16px 4px;
+  color: rgba(255,255,255,0.60);
+  padding: 8px 12px 6px;
 }
-.drawer-split { width: 100%; display: flex; align-items: center; }
-.mobile-nav-drawer .drawer-split a { flex: 1; width: auto; }
-.drawer-split-toggle {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.10);
-  color: rgba(255,255,255,0.80);
-  width: 44px;
-  height: 44px;
-  margin-right: 20px;
-  border-radius: 50%;
+.nav-mega-item {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.2s;
 }
-.drawer-split-toggle svg { transition: transform 0.2s; }
-.drawer-split-toggle.open svg { transform: rotate(180deg); }
-.drawer-pricing-list { width: 100%; }
-.drawer-pricing-list > div { display: flex; flex-direction: column; }
+.nav-mega-item:hover { background: rgba(255,255,255,0.08); }
+.nav-mega-item-name { font-size: 13.5px; font-weight: 700; color: rgba(255,255,255,0.88); }
+.nav-mega-item:hover .nav-mega-item-name { color: #fff; }
+.nav-mega-item-price { font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.60); }
+.nav-mega-all:focus-visible, .nav-mega-item:focus-visible { outline: 2px solid #9b2fff; outline-offset: 2px; }
+
+@media (max-width: 1160px) {
+  /* The tab pill sits right of centre here: align the panel to its right edge instead. */
+  .nav-dropdown-menu--mega,
+  .nav-dropdown.open .nav-dropdown-menu--mega,
+  .nav-dropdown:hover .nav-dropdown-menu--mega { left: auto; right: 0; transform: none; width: min(720px, calc(100vw - 32px)); }
+  .nav-mega { grid-template-columns: repeat(3, 1fr); }
+  .nav-mega-all { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 14px 16px; }
+  .nav-mega-all-cta { margin: 0 0 0 auto; padding: 0; }
+  .nav-mega-col:nth-child(2) { border-left: none; padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-mega-all-cta span { transition: none; }
+}
 
 /* Mobile drawer sub-items & group labels handled below */
 
@@ -380,6 +416,20 @@ html, body {
   text-decoration: none;
   letter-spacing: 0.01em;
   display: flex; align-items: center; justify-content: center;
+}
+
+/* Small laptops: keep logo, tab pill and button on one line and on screen (they overflowed or wrapped at 901–1350px). */
+.nav-logo { white-space: nowrap; }
+@media (max-width: 1360px) {
+  .site-nav { padding-left: 28px; padding-right: 28px; }
+  .nav-logo { font-size: 24px; }
+  .nav-tab { padding: 9px 15px; }
+}
+@media (max-width: 1160px) {
+  .nav-right { display: none; }          /* "Contact" stays in the tab pill */
+  .nav-logo { font-size: 21px; }
+  .nav-tab { padding: 9px 11px; font-size: 13.5px; }
+  .site-nav { padding-left: 20px; padding-right: 20px; }
 }
 
 @media (max-width: 900px) {

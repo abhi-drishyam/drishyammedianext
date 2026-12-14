@@ -40,6 +40,7 @@ export default function VideoShootsPricingPage() {
   return (
     <>
       <ServiceSchema name="Hourly Video Shoots" description={metadata.description as string} path="/pricing/video-shoots" pages={["video-shoots"]} />
+      <AnnouncementBanner heroOffset />
       <HeroSection
         badge="Video Shoots · Tampa Bay"
         heading={gradText('Hourly Video [[Shoots]]')}
@@ -51,7 +52,6 @@ export default function VideoShootsPricingPage() {
           { href: '#faq', label: 'FAQ' },
         ]}
       />
-      <AnnouncementBanner />
 
       <PricingSection id="rates" heading="Pick your [[time]]">
         <div className="shoot-cards-four">

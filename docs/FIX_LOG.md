@@ -352,6 +352,67 @@ _Not started._
 - The social images are still the 512px logo placeholder (Phase 2).
 - The Portfolio and Locations dropdowns still use `role="menu"` without arrow-key handling. This was outside the 7D scope.
 
+### Follow-up (owner request)
+- Weddings now has a portfolio strip ("Recent wedding work") with 6 placeholder images, `public/image/wedding/placeholder-1…6.svg`. To use real photos, swap those files (or change `src` in `app/pricing/weddings/page.tsx`).
+- AnnouncementBanner switched on (`return null;` removed) by the owner. It shows on the homepage, Tampa, Portraits, Events, Real Estate and Video Shoots. It does not show on the hub, Weddings, Creative or Website & SEO.
+- The banner's existing wording includes "Limited-time offer", which is on the 1.5 list. Left unchanged because 1.4 says not to change the wording; this needs the owner's decision.
+- Gap fix: the banner is `position: fixed`, and its `.ann-spacer` (44px + 88px margin) only works above the hero.
+  - On Portraits, Events, Real Estate and Video Shoots the banner was placed after the hero, so the spacer showed as a ~132px empty band.
+  - The banner now sits above `HeroSection`, using a new `heroOffset` prop. Because `.page-hero` padding already clears the header, its spacer adds only the banner height: 44px, 64px at ≤620px and 88px at ≤480px, where the text wraps.
+  - Checked from 320 to 1280px: the hero never sits under the banner.
+- Nav fix: on pricing pages the active pill covered only the "Pricing" link. It now wraps the link and the chevron (`.nav-split.active`).
+
+#### Hub redesign (owner request)
+- Owner feedback: every hub card looked the same (text block, name and price only), so services were hard to tell apart.
+- New `components/pricing/HubCard.tsx`: a photo-led card built from the blog-card pattern and site tokens. Each card has a cover photo, an optional tag on the photo (for example "25% off first booking", "Pay in 4 parts", "Shoot included"), a one-line description, two quick facts with icons taken from `data/pricing.ts`, and a footer with "from" price, unit and "See prices →".
+- The whole card is clickable through a stretched title link. Keyboard focus shows a 2px `#9b2fff` outline on the card. Heading order is h2 → h3 (group) → h4 (card).
+- Group headers are now numbered (01 Photo & Video, 02 Creative, 03 Web) with a one-line summary and chips (One-time / Monthly / Remote).
+- Layout: 3 columns on desktop, 2 on tablet (an odd last card spans the row with the photo beside the text), 1 on phones. Motion is turned off for reduced-motion users.
+- New covers: `public/image/pricing/video-shoot-cover.webp` (bts-5 frame) and `content-plan-cover.webp` (bts-3 frame). Other covers reuse existing portfolio images. Weddings uses `shoot/model-1.webp` (a bridal-wear portrait) until real wedding photos are added.
+- This replaces GRID-3 on the hub only, at the owner's request. The other pricing pages are unchanged.
+
+#### Navbar: Pricing matches Locations (owner request)
+- The owner saw the split Pricing link and chevron as a plain white browser button, and the menu as raw bullet lists. The split design also didn't match Portfolio or Locations.
+- Pricing is now the same `nav-dropdown` + `nav-dropdown-trigger` button as Locations. The menu has "All pricing" (/pricing) first, then small group labels (Photo & Video, Creative, Web) over plain `nav-dropdown-item` links. There are no lists and no separate chevron button.
+- Mobile drawer: a "Pricing" group label, then "All pricing" and the 8 pages as sub-items, the same as Portfolio and Locations.
+- Removed the `nav-split*`, `drawer-split*`, `drawer-pricing-list` and `nav-dropdown-group*` styles. Esc and click-outside still close the menu.
+
+#### Navbar "crack" on pages with the banner (owner request)
+- Symptom: on Portraits, Events, Real Estate and Video Shoots, the navbar looked split in two: dark on top, purple underneath.
+- Cause: the earlier gap fix set the banner spacer's `margin-top` to 0. The hero then started 44px from the top of the page, behind the see-through navbar, so the lower part of the navbar showed the hero's purple glow.
+- Fix (same layout as the homepage): the spacer keeps its 88px / 65px `margin-top`, so the hero starts below the navbar and the banner, and `.ann-spacer--hero + .hero-wrapper .page-hero` drops the hero's header padding to 56px (40px at 900px and below).
+- The spacer now holds a hidden copy of the banner text (`visibility: hidden`, `aria-hidden`), so its height matches the banner at every width. The banner wraps to 42–103px depending on width, so fixed breakpoint heights couldn't match it.
+- Checked at 12 widths (320–1440px) on 5 pages: the hero starts exactly at the banner's bottom edge, and the hero text is never under the banner.
+- At the owner's request, the banner is now also on the pricing hub, using the `generic` wording ("Everything is 25% OFF for first-time customers."). The OfferNote on the hub still lists the exclusions. This overrides spec 3.1 "No AnnouncementBanner on the hub".
+
+#### Pricing mega menu and laptop navbar fit (owner request)
+- Desktop Pricing dropdown is now a 4-column panel (`nav-dropdown-menu--mega`):
+  - Column 1: an "All pricing" card (gradient, "25% off your first booking" chip, "Compare all →").
+  - Then Photo & Video (5 pages), Creative (Video Editing, Graphic Design, Monthly Content Plans) and Web (Websites, Local SEO, Website Care). Creative and Web link to the section anchors, as the hub cards do.
+- Every link shows its starting price, computed in `Navbar.tsx` from `data/pricing.ts` (`lowestPrice`, `formatPrice`), so it updates with the price list.
+- The panel anchors to the whole tab pill (`.nav-tabs { position: relative }`, `.nav-dropdown--mega { position: static }`), so it stays centred under the navbar. At 1160px and below it aligns to the pill's right edge, and the "All pricing" card becomes a full-width row above three columns.
+- The mobile drawer keeps the shorter 9-link list (`drawerPricingItems`).
+- Navbar fit (an older bug, found while testing): between 901px and about 1350px, the logo wrapped onto two lines or the "Contact Now" button went off-screen. Added `.nav-logo { white-space: nowrap }` and two steps:
+  - 1360px and below: tighter padding and a 24px logo.
+  - 1160px and below: the separate "Contact Now" button is hidden (Contact is still in the pill), with compact tabs and a 21px logo.
+  - The navbar height is unchanged, so the banner position still matches.
+- Checked at 17 widths (901–1920px): the logo, pill, button and menu are all on screen, the logo stays on one line, and there is no horizontal scroll. Click, keyboard (Enter opens, Tab reaches "All pricing", Esc closes) and links all work.
+
+#### Menu closing on slow mouse, pages "not opening" (owner report)
+- Symptom: moving the mouse slowly from Pricing into the menu closed it, so clicks on Portraits or Weddings landed on the page underneath and nothing opened.
+- Cause: the mega panel was anchored to the bottom of the tab pill, which left a 5px strip under the Pricing button where the dropdown lost `:hover`.
+- Fixes, all in `globals.css` and `Navbar.tsx`:
+  - The mega panel starts 6px higher (`top: calc(100% - 6px)`, `padding-top: 16px`), so it overlaps that strip.
+  - Every dropdown (Portfolio, Locations, Pricing) closes after a 0.3s delay instead of at once. It still opens instantly. Hidden menus now block the mouse with `visibility` instead of `pointer-events: none`, so moving back in during the delay keeps the menu open.
+  - Clicking a menu link closes its dropdown at once (`closeAfterClick` adds `nav-dropdown--closing` until the mouse leaves). Before this, the menu stayed open over the new page.
+- Owner's dev server: from 01:37 its log showed Turbopack "module factory is not available" errors (500 on every page), with recompiles of 143–250s. This lined up with production test builds running in the same folder. It is dev-server state, not site code; restarting `npm run dev` clears it.
+- Older bug fixed: the About page team photos used relative paths (`image/about/...`). When the About page was prefetched from a page one level deep, the browser requested `/pricing/image/about/...` and got a 404. Added the leading `/`.
+- Checked:
+  - Slow (3s) and wobbly mouse paths to Portraits, Weddings, Website Care, All pricing, Portfolio > Video Editing and Locations > Tampa all navigate, and the menu closes.
+  - Rapid page switching plus back and forward work.
+  - All 21 routes return 200 with one h1, and there are no 404s.
+  - The only console errors left come from third-party scripts: CookieYes (localhost is not the registered domain) and Microsoft Clarity (an occasional "reading 'sequence'" error during very fast navigation).
+
 ## Phase 8
 _Not started._
 

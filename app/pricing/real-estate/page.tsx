@@ -44,6 +44,7 @@ export default function RealEstatePricingPage() {
   return (
     <>
       <ServiceSchema name="Real Estate Photography and Video" description={metadata.description as string} path="/pricing/real-estate" pages={["real-estate"]} />
+      <AnnouncementBanner heroOffset />
       <HeroSection
         badge="Real Estate · Tampa Bay"
         heading={gradText('Real Estate Photo & [[Video]]')}
@@ -55,7 +56,6 @@ export default function RealEstatePricingPage() {
           { href: '#faq', label: 'FAQ' },
         ]}
       />
-      <AnnouncementBanner />
 
       <PricingSection id="packages" heading="Listing [[packages]]" intro="Photos in 1 business day. Video in 2–3 business days.">
         <div className="webdev-grid">

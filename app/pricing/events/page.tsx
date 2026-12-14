@@ -44,6 +44,7 @@ export default function EventsPricingPage() {
   return (
     <>
       <ServiceSchema name="Event Photography and Videography" description={metadata.description as string} path="/pricing/events" pages={["events"]} />
+      <AnnouncementBanner heroOffset />
       <HeroSection
         badge="Events · Tampa Bay"
         heading={gradText('Event [[Coverage]]')}
@@ -56,7 +57,6 @@ export default function EventsPricingPage() {
           { href: '#faq', label: 'FAQ' },
         ]}
       />
-      <AnnouncementBanner />
 
       <PricingSection id="photo-video" heading="Photo + video [[coverage]]" intro="Edited photos plus a highlight video. Video length is agreed with you on the call.">
         <div className="webdev-grid">

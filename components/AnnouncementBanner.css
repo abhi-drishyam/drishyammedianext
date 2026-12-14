@@ -117,3 +117,15 @@
     font-size: 11px;
   }
 }
+
+/* Pricing pages: same layout as the homepage. The spacer clears the navbar and the banner
+   (margin-top + height), so the hero starts below them and drops its own header padding.
+   The spacer holds a hidden copy of the banner text, so its height always matches the banner. */
+.ann-spacer--hero + .hero-wrapper .page-hero { padding-top: 56px; }
+@media (max-width: 900px) { .ann-spacer--hero + .hero-wrapper .page-hero { padding-top: 40px; } }
+.ann-spacer.ann-spacer--hero {
+  height: auto;
+  visibility: hidden;
+  border-top: 1px solid transparent;   /* match the banner's 1px borders */
+  border-bottom: 1px solid transparent;
+}

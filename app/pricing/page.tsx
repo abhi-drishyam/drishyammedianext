@@ -3,18 +3,20 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import CtaStrip from '@/components/CtaStrip';
+import AnnouncementBanner from '@/components/AnnouncementBanner';
 import CalLink from '@/components/CalLink';
 import TestimonialCard from '@/components/TestimonialCard';
 import { testimonials } from '@/data/testimonials';
 import { pageMetadata } from '@/lib/seo';
 import ServiceSchema from '@/components/pricing/ServiceSchema';
-import { formatPrice, getPackage, lowestPrice, type PackageId } from '@/data/pricing';
+import { getPackage, lowestPrice, type PackageId } from '@/data/pricing';
 import PricingSection from '@/components/pricing/PricingSection';
 import { OfferNote } from '@/components/pricing/NoteBox';
 import BookingSteps, { GoodToKnow, STANDARD_STEPS } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
 import OldHashRedirect from '@/components/pricing/OldHashRedirect';
 import { gradText } from '@/components/pricing/gradText';
+import HubCard, { type HubCardData } from '@/components/pricing/HubCard';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Pricing: Photo, Video, Editing & Websites in Tampa',
@@ -25,50 +27,101 @@ export const metadata: Metadata = pageMetadata({
 
 const from = (ids: PackageId[]) => lowestPrice(ids);
 
-interface HubCard {
-  group: string;
+const OFFER_TAG = '25% off first booking';
+
+const photoVideo: HubCardData[] = [
+  {
+    title: 'Portraits & Personal Shoots', price: from(['portrait-1h', 'portrait-2h', 'portrait-3h']), unit: 'per session',
+    line: 'Headshots, seniors, graduation, couples and creator shoots.', href: '/pricing/portraits',
+    image: '/image/shoot/model-7.webp', focus: 'center 25%', tags: [OFFER_TAG],
+    facts: [{ icon: 'clock', text: '1, 2 or 3 hours' }, { icon: 'photo', text: 'Typically 40–100 edited photos' }],
+  },
+  {
+    title: 'Events & Parties', price: from(['event-starter', 'event-growth', 'event-premium', 'event-photo-2h', 'event-photo-4h']), unit: 'per event',
+    line: 'Birthdays, proms, graduation parties, corporate events and concerts.', href: '/pricing/events',
+    image: '/image/shoot/event-1.webp', focus: 'center 30%', tags: [OFFER_TAG],
+    facts: [{ icon: 'clock', text: '2, 4 or 8 hours of coverage' }, { icon: 'film', text: 'Photo only, or photo + video' }],
+  },
+  {
+    title: 'Weddings', price: from(['wed-photo-4h', 'wed-photo-8h', 'wed-solo-4h', 'wed-solo-8h', 'wed-team-4h', 'wed-team-8h']), unit: 'per wedding',
+    line: 'Ceremony to send-off, with one or two shooters.', href: '/pricing/weddings',
+    image: '/image/shoot/model-1.webp', focus: 'center 25%', tags: ['Pay in 4 parts'],
+    facts: [{ icon: 'clock', text: '4 or 8 hours of coverage' }, { icon: 'film', text: 'Photo only, or photo + film' }],
+  },
+  {
+    title: 'Real Estate', price: from(['re-starter', 're-growth', 're-premium']), unit: 'per listing',
+    line: 'Listing photos, walkthrough video, aerials and twilight edits.', href: '/pricing/real-estate',
+    image: '/image/shoot/real-1.webp', tags: [OFFER_TAG],
+    facts: [{ icon: 'bolt', text: 'Photos in 1 business day' }, { icon: 'photo', text: 'MLS-ready sizes' }],
+  },
+  {
+    title: 'Hourly Video Shoots', price: getPackage('video-1h').price, unit: 'per hour',
+    line: 'A camera operator and gear by the hour. You get the footage.', href: '/pricing/video-shoots',
+    image: '/image/pricing/video-shoot-cover.webp', tags: [OFFER_TAG],
+    facts: [{ icon: 'clock', text: '1, 2, 4 or 8 hours' }, { icon: 'film', text: 'Reels, podcasts, interviews' }],
+  },
+];
+
+const creative: HubCardData[] = [
+  {
+    title: 'Graphic Design', price: from(['design-starter', 'design-growth', 'design-scale']), unit: 'per month',
+    line: 'Social posts, ads, thumbnails and photo retouching.', href: '/pricing/creative#graphic-design',
+    image: '/image/graphic/post-4.webp', focus: 'center 20%',
+    facts: [{ icon: 'repeat', text: 'Unlimited requests' }, { icon: 'layers', text: '1 to 3 worked on at a time' }],
+  },
+  {
+    title: 'Video Editing', price: from(['edit-starter', 'edit-growth', 'edit-scale']), unit: 'per month',
+    line: 'Reels, YouTube, podcasts and ads, edited every month.', href: '/pricing/creative#video-editing',
+    image: '/image/graphic/thumb-2.webp',
+    facts: [{ icon: 'repeat', text: 'Unlimited requests' }, { icon: 'layers', text: '1 to 3 worked on at a time' }],
+  },
+  {
+    title: 'Monthly Content Plans', price: from(['plan-creator', 'plan-business']), unit: 'per month',
+    line: 'A monthly shoot plus editing and design in one plan.', href: '/pricing/creative#monthly-plans',
+    image: '/image/pricing/content-plan-cover.webp', tags: ['Shoot included'],
+    facts: [{ icon: 'pin', text: '2-hour Tampa Bay shoot each month' }, { icon: 'bolt', text: '24–48 business-hour turnaround' }],
+  },
+];
+
+const web: HubCardData[] = [
+  {
+    title: 'Websites', price: from(['wp-single', 'wp-multi', 'wp-shop', 'cc-single', 'cc-multi', 'cc-shop']), unit: 'one-time',
+    line: 'From one page to online stores.', href: '/pricing/website-seo#websites',
+    image: '/image/homepage/website-1.webp', focus: 'top',
+    facts: [{ icon: 'code', text: 'WordPress or custom-coded' }, { icon: 'layers', text: 'One page, 5–7 pages or a store' }],
+  },
+  {
+    title: 'SEO', price: from(['seo-growth', 'seo-authority']), unit: 'per month',
+    line: 'Monthly local SEO so Tampa customers can find you.', href: '/pricing/website-seo#seo',
+    image: '/image/homepage/website-3.webp', focus: 'top',
+    facts: [{ icon: 'search', text: 'Google Business Profile and Maps' }, { icon: 'repeat', text: 'Monthly SEO report' }],
+  },
+  {
+    title: 'Website Care', price: getPackage('care-monthly').price, exact: true, unit: 'per month',
+    line: 'Keep your site updated, backed up and secure.', href: '/pricing/website-seo#maintenance',
+    image: '/image/homepage/website-4.webp', focus: 'top', tags: ['Flat monthly price'],
+    facts: [{ icon: 'shield', text: 'Updates, backups and security' }, { icon: 'repeat', text: 'Small text and image edits' }],
+  },
+];
+
+interface GroupHeadProps {
+  num: string;
   title: string;
-  /** Price in dollars; shown with "from" unless exact. */
-  price: number;
-  exact?: boolean;
-  unit: string;
-  line: string;
-  href: string;
+  sub: string;
+  meta: string[];
 }
 
-const photoVideo: HubCard[] = [
-  { group: 'Photo & Video', title: 'Portraits & Personal Shoots', price: from(['portrait-1h', 'portrait-2h', 'portrait-3h']), unit: 'per session', line: 'Headshots, seniors, graduation, couples and creator shoots.', href: '/pricing/portraits' },
-  { group: 'Photo & Video', title: 'Events & Parties', price: from(['event-starter', 'event-growth', 'event-premium', 'event-photo-2h', 'event-photo-4h']), unit: 'per event', line: 'Birthdays, proms, graduation parties, corporate events and concerts. Photo only, or photo and video.', href: '/pricing/events' },
-  { group: 'Photo & Video', title: 'Weddings', price: from(['wed-photo-4h', 'wed-photo-8h', 'wed-solo-4h', 'wed-solo-8h', 'wed-team-4h', 'wed-team-8h']), unit: 'per wedding', line: 'Photo only, or photo and film with one or two shooters.', href: '/pricing/weddings' },
-  { group: 'Photo & Video', title: 'Real Estate', price: from(['re-starter', 're-growth', 're-premium']), unit: 'per listing', line: 'Listing photos, walkthrough video, aerials and twilight edits.', href: '/pricing/real-estate' },
-  { group: 'Photo & Video', title: 'Hourly Video Shoots', price: getPackage('video-1h').price, unit: 'per hour', line: 'A camera operator and gear by the hour. You get the footage.', href: '/pricing/video-shoots' },
-];
-
-const creative: HubCard[] = [
-  { group: 'Creative', title: 'Graphic Design', price: from(['design-starter', 'design-growth', 'design-scale']), unit: 'per month', line: 'Social posts, ads, thumbnails and photo retouching.', href: '/pricing/creative#graphic-design' },
-  { group: 'Creative', title: 'Video Editing', price: from(['edit-starter', 'edit-growth', 'edit-scale']), unit: 'per month', line: 'Reels, YouTube, podcasts and ads, edited every month.', href: '/pricing/creative#video-editing' },
-  { group: 'Creative', title: 'Monthly Content Plans', price: from(['plan-creator', 'plan-business']), unit: 'per month', line: 'A monthly shoot plus editing and design in one plan.', href: '/pricing/creative#monthly-plans' },
-];
-
-const web: HubCard[] = [
-  { group: 'Web', title: 'Websites', price: from(['wp-single', 'wp-multi', 'wp-shop', 'cc-single', 'cc-multi', 'cc-shop']), unit: 'one-time', line: 'WordPress or custom-coded, from one page to online stores.', href: '/pricing/website-seo#websites' },
-  { group: 'Web', title: 'SEO', price: from(['seo-growth', 'seo-authority']), unit: 'per month', line: 'Monthly local SEO so Tampa customers can find you.', href: '/pricing/website-seo#seo' },
-  { group: 'Web', title: 'Website Care', price: getPackage('care-monthly').price, exact: true, unit: 'per month', line: 'Updates, backups, security and small edits.', href: '/pricing/website-seo#maintenance' },
-];
-
-function Card({ c }: { c: HubCard }) {
+function GroupHead({ num, title, sub, meta }: GroupHeadProps) {
   return (
-    <div className="wd-card">
-      <div className="wd-package">{c.group}</div>
-      <h4 className="wd-name">{c.title}</h4>
-      <div className="wd-price grad-text">
-        {c.exact ? null : <span className="wd-price-prefix">from </span>}
-        {formatPrice(c.price)}
+    <div className="hub-group-head">
+      <span className="hub-group-num grad-text" aria-hidden="true">{num}</span>
+      <div className="hub-group-text">
+        <h3>{title}</h3>
+        <p>{sub}</p>
       </div>
-      <div className="wd-period">{c.unit}</div>
-      <div className="wd-divider"></div>
-      <div className="wd-desc">{c.line}</div>
-      <Link href={c.href} className="btn-outline">See prices<span className="sr-only">: {c.title}</span></Link>
+      <ul className="hub-group-meta" aria-label={`${title} at a glance`}>
+        {meta.map((m) => <li key={m}>{m}</li>)}
+      </ul>
     </div>
   );
 }
@@ -93,6 +146,7 @@ export default function PricingHubPage() {
     <>
       <ServiceSchema name="Photography, Video, Design and Website Services" description={metadata.description as string} path="/pricing" pages={["portraits","events","weddings","real-estate","video-shoots","creative","web"]} />
       <OldHashRedirect />
+      <AnnouncementBanner generic heroOffset />
       <HeroSection
         badge="Pricing · Tampa Bay"
         heading={gradText('Clear [[Pricing]]')}
@@ -108,32 +162,31 @@ export default function PricingHubPage() {
       />
 
       <PricingSection id="services" heading="What do you [[need]]?" intro="Pick a service to see full packages, what's included and FAQs.">
-        <div className="pr-group" id="photo-video">
-          <h3>Photo &amp; Video</h3>
-          <div className="webdev-grid">
-            {photoVideo.map((c) => <Card key={c.title} c={c} />)}
-            <div className="wd-card featured">
-              <div className="wd-package">Photo &amp; Video</div>
-              <h4 className="wd-name">Not sure?</h4>
-              <div className="wd-divider"></div>
-              <div className="wd-desc">Tell us what you&apos;re planning and we&apos;ll recommend a package.</div>
+        <div className="pr-group hub-group" id="photo-video">
+          <GroupHead num="01" title="Photo & Video" sub="One-time shoots in Tampa Bay. Travel within 25 miles is included." meta={['One-time', 'On location']} />
+          <ul className="hub-grid">
+            {photoVideo.map((c) => <HubCard key={c.title} c={c} />)}
+            <li className="hub-card hub-card--help">
+              <div className="hub-help-icon" aria-hidden="true">?</div>
+              <h4 className="hub-card-title">Not sure which one?</h4>
+              <p className="hub-card-line">Tell us what you&apos;re planning and we&apos;ll recommend a package on a free 20-minute call.</p>
               <CalLink className="btn-solid">Book a free call</CalLink>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
 
-        <div className="pr-group" id="creative">
-          <h3>Creative (monthly)</h3>
-          <div className="webdev-grid">
-            {creative.map((c) => <Card key={c.title} c={c} />)}
-          </div>
+        <div className="pr-group hub-group" id="creative">
+          <GroupHead num="02" title="Creative" sub="Editing and design every month, done remotely for clients anywhere." meta={['Monthly', 'Remote']} />
+          <ul className="hub-grid">
+            {creative.map((c) => <HubCard key={c.title} c={c} />)}
+          </ul>
         </div>
 
-        <div className="pr-group" id="web">
-          <h3>Web</h3>
-          <div className="webdev-grid">
-            {web.map((c) => <Card key={c.title} c={c} />)}
-          </div>
+        <div className="pr-group hub-group" id="web">
+          <GroupHead num="03" title="Web" sub="Websites built once, plus monthly SEO and care to keep them working." meta={['One-time + monthly', 'Remote']} />
+          <ul className="hub-grid">
+            {web.map((c) => <HubCard key={c.title} c={c} />)}
+          </ul>
         </div>
 
         <OfferNote />

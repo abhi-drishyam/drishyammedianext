@@ -1083,3 +1083,137 @@
 
 /* Phase 7D contrast: portfolio strip counts on pricing pages (globals uses 0.35). */
 .svc-section .cat-count { color: rgba(255,255,255,0.62); }
+
+/* ─────────────────────────────────────────
+   HUB: service picker (photo-led cards, one per service)
+   Built from the blog-card pattern and site tokens.
+───────────────────────────────────────── */
+.hub-group { max-width: 1040px; margin-bottom: 72px; }
+
+.hub-group-head {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+  padding-bottom: 18px; margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.hub-group-num { font-size: clamp(34px, 4vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+.pr-group.hub-group .hub-group-head h3 {
+  font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; letter-spacing: -0.02em;
+  color: #fff; margin: 0 0 4px; text-align: left;
+}
+.hub-group-text p { font-size: 14px; color: var(--white-muted); line-height: 1.55; margin: 0; }
+.hub-group-meta { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.hub-group-meta li {
+  font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(155,47,255,0.40); background: rgba(155,47,255,0.10);
+}
+
+.hub-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+
+.hub-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.hub-card:hover, .hub-card:focus-within {
+  border-color: rgba(155,47,255,0.40);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 56px rgba(0,0,0,0.45), 0 0 28px rgba(155,47,255,0.12);
+}
+
+.hub-card-media {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  background: linear-gradient(145deg, #0a0818, #1e0848);
+}
+.hub-card-media img { transition: transform 0.5s ease; }
+.hub-card:hover .hub-card-media img { transform: scale(1.05); }
+.hub-card-media::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(6,5,16,0) 55%, rgba(13,10,30,0.85) 100%);
+}
+.hub-card-tags { position: absolute; top: 12px; left: 12px; z-index: 1; display: flex; gap: 6px; flex-wrap: wrap; }
+.hub-tag {
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em; color: #fff;
+  padding: 5px 10px; border-radius: 999px;
+  background: rgba(6,5,16,0.72); border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+
+.hub-card-body { display: flex; flex-direction: column; flex: 1; padding: 18px 22px 22px; }
+.hub-card-title {
+  font-size: clamp(18px, 1.8vw, 21px); font-weight: 900; letter-spacing: -0.02em;
+  line-height: 1.25; color: #fff; margin: 0 0 8px;
+}
+.hub-card-link { color: inherit; text-decoration: none; }
+/* Whole card is clickable through the title link. */
+.hub-card-link::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: 18px; }
+.hub-card-link:focus-visible { outline: none; }
+.hub-card:has(.hub-card-link:focus-visible) { outline: 2px solid #9b2fff; outline-offset: 2px; }
+
+.hub-card-line { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.7); margin: 0 0 14px; }
+
+.hub-card-facts { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; flex: 1; align-content: start; }
+.hub-card-facts li { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: #fff; }
+.hub-icon {
+  flex-shrink: 0; width: 26px; height: 26px; padding: 5px; border-radius: 8px;
+  color: #c084ff; background: rgba(155,47,255,0.14);
+}
+
+.hub-card-foot {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  padding-top: 16px; border-top: 1px solid var(--border-subtle);
+}
+.hub-card-price { display: flex; flex-direction: column; line-height: 1; }
+.hub-card-from { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+.hub-card-amount { font-size: clamp(26px, 2.6vw, 32px); font-weight: 900; letter-spacing: -0.04em; }
+.hub-card-unit { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); margin-top: 5px; }
+.hub-card-cta { font-size: 13px; font-weight: 800; color: #c084ff; white-space: nowrap; transition: color 0.2s; }
+.hub-card-arrow { display: inline-block; transition: transform 0.2s; }
+.hub-card:hover .hub-card-cta { color: #ff5fae; }
+.hub-card:hover .hub-card-arrow { transform: translateX(3px); }
+
+/* "Not sure?" help card */
+.hub-card--help {
+  justify-content: center; align-items: flex-start; padding: 28px 24px;
+  background: rgba(155,47,255,0.10);
+  border-color: rgba(212,0,122,0.45);
+  box-shadow: 0 0 48px rgba(212,0,122,0.12);
+}
+.hub-card--help:hover, .hub-card--help:focus-within { transform: none; }
+.hub-help-icon {
+  width: 48px; height: 48px; border-radius: 14px; margin-bottom: 18px;
+  display: grid; place-items: center;
+  font-size: 24px; font-weight: 900; color: #fff; background: var(--grad-v);
+}
+.hub-card--help .hub-card-line { margin-bottom: 22px; }
+
+@media (max-width: 960px) {
+  .hub-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Tablet: an odd last card spans the row, photo beside the text. */
+@media (min-width: 621px) and (max-width: 960px) {
+  .hub-grid > .hub-card:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .hub-grid > .hub-card:last-child:nth-child(odd) .hub-card-media { aspect-ratio: auto; width: 48%; flex-shrink: 0; }
+  .hub-grid > .hub-card:last-child:nth-child(odd) .hub-card-media::after { background: linear-gradient(90deg, rgba(6,5,16,0) 60%, rgba(13,10,30,0.85) 100%); }
+}
+@media (max-width: 720px) {
+  .hub-group-head { grid-template-columns: auto 1fr; }
+  .hub-group-meta { grid-column: 1 / -1; justify-content: flex-start; }
+  .hub-card:hover, .hub-card:focus-within { transform: none; }
+}
+@media (max-width: 620px) {
+  .hub-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  .hub-group { margin-bottom: 56px; }
+  .hub-card-body { padding: 16px 18px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-card, .hub-card-media img, .hub-card-arrow { transition: none; }
+  .hub-card:hover, .hub-card:focus-within { transform: none; }
+  .hub-card:hover .hub-card-media img { transform: none; }
+}

@@ -130,7 +130,7 @@ export default function AboutPage() {
         <div className="team-grid">
           {[
             {
-              image: 'image/about/team-1.webp',
+              image: '/image/about/team-1.webp',
               name: 'Goldy',
               role: 'Graphic Designer',
               bio: 'Sharp eye for visual hierarchy and brand consistency. From social graphics to full campaign identity systems, Goldy translates creative direction into designs that are clean, distinctive, and built to perform across platforms.',
@@ -138,7 +138,7 @@ export default function AboutPage() {
               isFounder: false,
             },
             {
-              image: 'image/about/team-2.webp',
+              image: '/image/about/team-2.webp',
               name: 'Abhishek Nagar',
               role: 'Founder · Cinematographer · Brand Strategist',
               bio: 'With 500+ shoots across India and the U.S., Abhishek leads creative direction and client strategy at Drishyam. He holds the camera and the bigger picture simultaneously.',
@@ -146,7 +146,7 @@ export default function AboutPage() {
               isFounder: true,
             },
             {
-              image: 'image/about/team-3.webp',
+              image: '/image/about/team-3.webp',
               name: 'Prakash',
               role: 'Cinematographer',
               bio: 'Specializes in capturing moments that feel both intentional and alive — tight commercial shots or wide-angle stage reveals at live events. Technical precision and a natural instinct for light.',
@@ -154,7 +154,7 @@ export default function AboutPage() {
               isFounder: false,
             },
             {
-              image: 'image/about/team-4.jpeg',
+              image: '/image/about/team-4.jpeg',
               name: 'Saksham',
               role: 'Video Editor',
               bio: 'Lives in the timeline. Takes raw footage and finds the story inside it — pacing, rhythm, color, sound — assembling cuts that hold attention. Especially fast under deadline pressure.',

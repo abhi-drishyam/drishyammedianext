@@ -49,6 +49,7 @@ export default function PortraitsPricingPage() {
   return (
     <>
       <ServiceSchema name="Portrait Photography" description={metadata.description as string} path="/pricing/portraits" pages={["portraits"]} />
+      <AnnouncementBanner heroOffset />
       <HeroSection
         badge="Portraits · Tampa Bay"
         heading={gradText('Portrait & Personal [[Shoots]]')}
@@ -60,7 +61,6 @@ export default function PortraitsPricingPage() {
           { href: '#faq', label: 'FAQ' },
         ]}
       />
-      <AnnouncementBanner />
 
       <PricingSection
         id="sessions"

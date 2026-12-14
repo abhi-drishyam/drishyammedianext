@@ -12,6 +12,7 @@ import TextCard from '@/components/pricing/TextCard';
 import BookingSteps, { GoodToKnow } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
 import PricingCta from '@/components/pricing/PricingCta';
+import PortfolioStrip from '@/components/pricing/PortfolioStrip';
 import { gradText } from '@/components/pricing/gradText';
 
 const price = (id: PackageId) => formatPrice(getPackage(id).price);
@@ -42,6 +43,13 @@ const faqs: FaqItem[] = [
   },
   { q: 'Does the first-booking discount apply?', a: "No. Wedding packages are already priced as packages, so the 25% offer doesn't apply." },
 ];
+
+// Placeholder images until real wedding photos are added: replace the files in public/image/wedding/.
+const images = [1, 2, 3, 4, 5, 6].map((n) => ({
+  src: `/image/wedding/placeholder-${n}.svg`,
+  alt: `Wedding photo ${n} placeholder`,
+  label: '',
+}));
 
 export default function WeddingsPricingPage() {
   return (
@@ -127,6 +135,12 @@ export default function WeddingsPricingPage() {
             <li><strong>Rush delivery:</strong> a rush fee applies to editing</li>
           </ul>
         </TextCard>
+      </PricingSection>
+
+      <div className="section-sep" />
+
+      <PricingSection id="portfolio" heading="Recent wedding [[work]]">
+        <PortfolioStrip id="wedding-strip" title="Weddings" ariaLabel="Wedding photos" images={images} />
       </PricingSection>
 
       <div className="section-sep" />

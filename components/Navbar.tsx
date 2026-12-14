@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type MouseEvent as ReactMouseEvent } from 'react';
+import { formatPrice, lowestPrice, type PackageId } from '@/data/pricing';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -19,29 +20,50 @@ const portfolioItems = [
   { href: '/portfolio/web', label: 'Web/App Development' },
 ];
 
-// PRICING_SPEC Part 4.2: grouped pricing dropdown.
+// Pricing mega menu (desktop): "All pricing" card + one column per group, each link with its
+// starting price from data/pricing.ts so the menu never drifts from the real prices.
+const fromPrice = (ids: PackageId[]) => `from ${formatPrice(lowestPrice(ids))}`;
+
 const pricingGroups = [
   {
     label: 'Photo & Video',
     items: [
-      { href: '/pricing/portraits', label: 'Portraits' },
-      { href: '/pricing/events', label: 'Events' },
-      { href: '/pricing/weddings', label: 'Weddings' },
-      { href: '/pricing/real-estate', label: 'Real Estate' },
-      { href: '/pricing/video-shoots', label: 'Video Shoots' },
+      { href: '/pricing/portraits', label: 'Portraits', price: `${fromPrice(['portrait-1h', 'portrait-2h', 'portrait-3h'])} / session` },
+      { href: '/pricing/events', label: 'Events', price: `${fromPrice(['event-starter', 'event-growth', 'event-premium', 'event-photo-2h', 'event-photo-4h'])} / event` },
+      { href: '/pricing/weddings', label: 'Weddings', price: `${fromPrice(['wed-photo-4h', 'wed-photo-8h', 'wed-solo-4h', 'wed-solo-8h', 'wed-team-4h', 'wed-team-8h'])} / wedding` },
+      { href: '/pricing/real-estate', label: 'Real Estate', price: `${fromPrice(['re-starter', 're-growth', 're-premium'])} / listing` },
+      { href: '/pricing/video-shoots', label: 'Video Shoots', price: `${fromPrice(['video-1h'])} / hour` },
     ],
   },
   {
     label: 'Creative',
     items: [
-      { href: '/pricing/creative', label: 'Editing & Design' },
-      { href: '/pricing/creative#monthly-plans', label: 'Monthly Content Plans' },
+      { href: '/pricing/creative#video-editing', label: 'Video Editing', price: `${fromPrice(['edit-starter', 'edit-growth', 'edit-scale'])} / month` },
+      { href: '/pricing/creative#graphic-design', label: 'Graphic Design', price: `${fromPrice(['design-starter', 'design-growth', 'design-scale'])} / month` },
+      { href: '/pricing/creative#monthly-plans', label: 'Monthly Content Plans', price: `${fromPrice(['plan-creator', 'plan-business'])} / month` },
     ],
   },
   {
     label: 'Web',
-    items: [{ href: '/pricing/website-seo', label: 'Websites & SEO' }],
+    items: [
+      { href: '/pricing/website-seo#websites', label: 'Websites', price: `${fromPrice(['wp-single', 'wp-multi', 'wp-shop', 'cc-single', 'cc-multi', 'cc-shop'])} one-time` },
+      { href: '/pricing/website-seo#seo', label: 'Local SEO', price: `${fromPrice(['seo-growth', 'seo-authority'])} / month` },
+      { href: '/pricing/website-seo#maintenance', label: 'Website Care', price: `${formatPrice(lowestPrice(['care-monthly']))} / month` },
+    ],
   },
+];
+
+// Mobile drawer keeps the shorter page list.
+const drawerPricingItems = [
+  { href: '/pricing', label: 'All pricing' },
+  { href: '/pricing/portraits', label: 'Portraits' },
+  { href: '/pricing/events', label: 'Events' },
+  { href: '/pricing/weddings', label: 'Weddings' },
+  { href: '/pricing/real-estate', label: 'Real Estate' },
+  { href: '/pricing/video-shoots', label: 'Video Shoots' },
+  { href: '/pricing/creative', label: 'Editing & Design' },
+  { href: '/pricing/creative#monthly-plans', label: 'Monthly Content Plans' },
+  { href: '/pricing/website-seo', label: 'Websites & SEO' },
 ];
 
 const locationItems = [
@@ -54,12 +76,10 @@ export default function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [pricingDropdownOpen, setPricingDropdownOpen] = useState(false);
   const [locationsDropdownOpen, setLocationsDropdownOpen] = useState(false);
-  const [drawerPricingOpen, setDrawerPricingOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pricingDropdownRef = useRef<HTMLDivElement>(null);
   const locationsDropdownRef = useRef<HTMLDivElement>(null);
-  const pricingToggleRef = useRef<HTMLButtonElement>(null);
 
   const isPortfolioActive = pathname.startsWith('/portfolio');
   const isPricingActive = pathname.startsWith('/pricing');
@@ -68,6 +88,22 @@ export default function Navbar() {
   function isActive(href: string) {
     if (href === '/') return pathname === '/';
     return pathname.startsWith(href);
+  }
+
+  /**
+   * After a menu link is clicked, hide its dropdown at once, even though the mouse is still over it
+   * (CSS :hover would otherwise keep it open over the new page). It can open again once the mouse
+   * has left the dropdown.
+   */
+  function closeAfterClick(e: ReactMouseEvent<HTMLElement>) {
+    const dropdown = e.currentTarget.closest('.nav-dropdown');
+    setDropdownOpen(false);
+    setPricingDropdownOpen(false);
+    setLocationsDropdownOpen(false);
+    if (!dropdown) return;
+    dropdown.classList.add('nav-dropdown--closing');
+    (document.activeElement as HTMLElement | null)?.blur();
+    dropdown.addEventListener('mouseleave', () => dropdown.classList.remove('nav-dropdown--closing'), { once: true });
   }
 
   useEffect(() => {
@@ -102,10 +138,6 @@ export default function Navbar() {
     }
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
-        // Return focus to the pricing chevron if focus was inside its menu.
-        if (pricingDropdownRef.current?.contains(document.activeElement)) {
-          pricingToggleRef.current?.focus();
-        }
         setDropdownOpen(false);
         setPricingDropdownOpen(false);
         setLocationsDropdownOpen(false);
@@ -167,7 +199,7 @@ export default function Navbar() {
                     href={item.href}
                     className="nav-dropdown-item"
                     role="menuitem"
-                    onClick={() => setDropdownOpen(false)}
+                    onClick={closeAfterClick}
                   >
                     {item.label}
                   </Link>
@@ -219,7 +251,7 @@ export default function Navbar() {
                     href={item.href}
                     className="nav-dropdown-item"
                     role="menuitem"
-                    onClick={() => setLocationsDropdownOpen(false)}
+                    onClick={closeAfterClick}
                   >
                     {item.label}
                   </Link>
@@ -228,40 +260,16 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Pricing: link to the hub + separate chevron button (disclosure pattern) */}
+          {/* Pricing Dropdown (same pattern as Locations) */}
           <div
-            className={`nav-dropdown nav-split${pricingDropdownOpen ? ' open' : ''}`}
+            className={`nav-dropdown nav-dropdown--mega${pricingDropdownOpen ? ' open' : ''}`}
+            role="none"
             ref={pricingDropdownRef}
-            onMouseEnter={() => {
-              if (window.matchMedia('(hover: hover)').matches) {
-                setPricingDropdownOpen(true);
-                setDropdownOpen(false);
-                setLocationsDropdownOpen(false);
-              }
-            }}
-            onMouseLeave={() => {
-              if (window.matchMedia('(hover: hover)').matches) setPricingDropdownOpen(false);
-            }}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPricingDropdownOpen(false);
-            }}
           >
-            <Link
-              href="/pricing"
-              className={`nav-tab nav-split-link${isPricingActive ? ' active' : ''}`}
-              role="tab"
-              aria-selected={isPricingActive}
-              onClick={() => setPricingDropdownOpen(false)}
-            >
-              Pricing
-            </Link>
             <button
-              ref={pricingToggleRef}
-              type="button"
-              className="nav-split-toggle"
-              aria-label="Pricing pages"
+              className={`nav-tab nav-dropdown-trigger${isPricingActive ? ' active' : ''}`}
+              aria-haspopup="true"
               aria-expanded={pricingDropdownOpen}
-              aria-controls="nav-pricing-menu"
               onClick={(e) => {
                 e.stopPropagation();
                 setPricingDropdownOpen((prev) => !prev);
@@ -269,30 +277,39 @@ export default function Navbar() {
                 setLocationsDropdownOpen(false);
               }}
             >
+              Pricing
               <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
                 <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <div className="nav-dropdown-menu nav-dropdown-menu--groups" id="nav-pricing-menu">
-              <div className="nav-dropdown-menu-inner">
+            <div className="nav-dropdown-menu nav-dropdown-menu--mega" role="menu" aria-label="Pricing">
+              <div className="nav-mega">
+                <Link
+                  href="/pricing"
+                  className="nav-mega-all"
+                  role="menuitem"
+                  onClick={closeAfterClick}
+                >
+                  <span className="nav-mega-all-title">All pricing</span>
+                  <span className="nav-mega-all-desc">Every service and starting price on one page.</span>
+                  <span className="nav-mega-all-note">25% off your first booking</span>
+                  <span className="nav-mega-all-cta">Compare all <span aria-hidden="true">→</span></span>
+                </Link>
                 {pricingGroups.map((group) => (
-                  <div className="nav-dropdown-group" key={group.label}>
-                    <span className="nav-dropdown-group-label" id={`nav-pricing-${group.label.replace(/\W+/g, '-').toLowerCase()}`}>
-                      {group.label}
-                    </span>
-                    <ul aria-labelledby={`nav-pricing-${group.label.replace(/\W+/g, '-').toLowerCase()}`}>
-                      {group.items.map((item) => (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            className="nav-dropdown-item"
-                            onClick={() => setPricingDropdownOpen(false)}
-                          >
-                            {item.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="nav-mega-col" role="none" key={group.label}>
+                    <span className="nav-dropdown-label" role="presentation">{group.label}</span>
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="nav-mega-item"
+                        role="menuitem"
+                        onClick={closeAfterClick}
+                      >
+                        <span className="nav-mega-item-name">{item.label}</span>
+                        <span className="nav-mega-item-price">{item.price}</span>
+                      </Link>
+                    ))}
                   </div>
                 ))}
               </div>
@@ -359,33 +376,12 @@ export default function Navbar() {
             {item.label}
           </Link>
         ))}
-        <div className="drawer-split">
-          <Link href="/pricing" onClick={() => setDrawerOpen(false)}>Pricing</Link>
-          <button
-            type="button"
-            className={`drawer-split-toggle${drawerPricingOpen ? ' open' : ''}`}
-            aria-label="Pricing pages"
-            aria-expanded={drawerPricingOpen}
-            aria-controls="drawer-pricing-list"
-            onClick={() => setDrawerPricingOpen((prev) => !prev)}
-          >
-            <svg width="12" height="8" viewBox="0 0 10 6" fill="none" aria-hidden="true">
-              <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
-        <div id="drawer-pricing-list" className="drawer-pricing-list" hidden={!drawerPricingOpen}>
-          {pricingGroups.map((group) => (
-            <div key={group.label}>
-              <span className="drawer-group-label">{group.label}</span>
-              {group.items.map((item) => (
-                <Link key={item.href} href={item.href} className="drawer-sub-item" onClick={() => setDrawerOpen(false)}>
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          ))}
-        </div>
+        <span className="drawer-group-label">Pricing</span>
+        {drawerPricingItems.map((item) => (
+          <Link key={item.href} href={item.href} className="drawer-sub-item" onClick={() => setDrawerOpen(false)}>
+            {item.label}
+          </Link>
+        ))}
         <Link href="/blog" onClick={() => setDrawerOpen(false)}>Blog</Link>
         <Link href="/contact" onClick={() => setDrawerOpen(false)}>Contact</Link>
         <Link href="/contact" className="drawer-cta" onClick={() => setDrawerOpen(false)}>Contact Now</Link>
