@@ -183,7 +183,7 @@ Opened by every "Book this" button. The package is passed in.
 4. **Delivery.** Final files arrive through Google Drive. We keep a backup for 30 days.
 
 **GOOD TO KNOW** (TextCard, title "Good to know", placed directly under STEPS in the same section). Each page uses only the lines listed for it in Part 3:
-- **Payment:** Zelle preferred. Cash and cards accepted.
+- **Payment:** Cards, cash and Zelle accepted.
 - **Cancellation:** cancel at least one month before your date and your booking amount is refunded. Refunds need a stated reason.
 - **Rush:** Need it sooner? Tell us your deadline when you book. A rush fee applies to editing only.
 - **Travel:** included within 25 miles of Tampa. Further locations are quoted.
@@ -281,7 +281,7 @@ All hub prices are read from `data/pricing.ts` (lowest price in each group).
 - **Can you build a custom package?** Yes. If nothing here fits, tell us what you need on a free call and we'll send a written quote.
 - **Do you work outside Tampa?** We're based in Tampa and cover the Tampa Bay area. Travel within 25 miles of Tampa is included. Further locations are quoted. Editing, design, websites and SEO are done remotely for clients anywhere.
 - **How does the 25% first-booking discount work?** New clients get 25% off their first one-time shoot or package: portraits, events, real estate or hourly video shoots. It doesn't apply to weddings, monthly plans or websites, and it can't be combined with other offers.
-- **How do I pay?** Zelle is preferred. We also take cash and cards. Most projects are 50% to book and 50% before delivery. Weddings are paid in four parts.
+- **How do I pay?** Cards, cash and Zelle accepted. Most projects are 50% to book and 50% before delivery. Weddings are paid in four parts.
 - **Is my booking amount refundable?** Yes, if you cancel at least one month before your date and give a reason. See our Refund Policy for details.
 - **How will I receive my files?** Through a Google Drive link. We keep a backup for 30 days after delivery.
 
@@ -464,7 +464,7 @@ CTA row: "Book this", opening the pop-up with that group pre-filled.
   2. **30%** as your date gets close
   3. **30%** after the wedding
   4. **20%** on delivery
-- One line below: Zelle preferred. Cash and cards accepted.
+- One line below: Cards, cash and Zelle accepted.
 
 **Section `#delivery`: "Delivery and [[add-ons]]"**
 - TextCard "Delivery", tick list:

@@ -121,7 +121,7 @@ export default function WeddingsPricingPage() {
             { title: '20%', text: 'on delivery' },
           ]}
         />
-        <p className="wd-footnote pr-line" style={{ marginTop: 24 }}>Zelle preferred. Cash and cards accepted.</p>
+        <p className="wd-footnote pr-line" style={{ marginTop: 24 }}>Cards, cash and Zelle accepted.</p>
       </PricingSection>
 
       <div className="section-sep" />

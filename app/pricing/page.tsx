@@ -130,7 +130,7 @@ const faqs: FaqItem[] = [
   { q: 'Can you build a custom package?', a: "Yes. If nothing here fits, tell us what you need on a free call and we'll send a written quote." },
   { q: 'Do you work outside Tampa?', a: "We're based in Tampa and cover the Tampa Bay area. Travel within 25 miles of Tampa is included. Further locations are quoted. Editing, design, websites and SEO are done remotely for clients anywhere." },
   { q: 'How does the 25% first-booking discount work?', a: "New clients get 25% off their first one-time shoot or package: portraits, events, real estate or hourly video shoots. It doesn't apply to weddings, monthly plans or websites, and it can't be combined with other offers." },
-  { q: 'How do I pay?', a: 'Zelle is preferred. We also take cash and cards. Most projects are 50% to book and 50% before delivery. Weddings are paid in four parts.' },
+  { q: 'How do I pay?', a: 'Cards, cash and Zelle accepted. Most projects are 50% to book and 50% before delivery. Weddings are paid in four parts.' },
   {
     q: 'Is my booking amount refundable?',
     a: 'Yes, if you cancel at least one month before your date and give a reason. See our Refund Policy for details.',

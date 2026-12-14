@@ -30,7 +30,7 @@ export const STANDARD_STEPS: Step[] = [
 export type GoodToKnowLine = 'payment' | 'cancellation' | 'rush' | 'travel' | 'revisions' | 'monthly';
 
 const LINES: Record<GoodToKnowLine, ReactNode> = {
-  payment: <><strong>Payment:</strong> Zelle preferred. Cash and cards accepted.</>,
+  payment: <><strong>Payment:</strong> Cards, cash and Zelle accepted.</>,
   cancellation: <><strong>Cancellation:</strong> cancel at least one month before your date and your booking amount is refunded. Refunds need a stated reason.</>,
   rush: <><strong>Rush:</strong> Need it sooner? Tell us your deadline when you book. A rush fee applies to editing only.</>,
   travel: <><strong>Travel:</strong> included within 25 miles of Tampa. Further locations are quoted.</>,

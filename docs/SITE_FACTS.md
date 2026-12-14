@@ -49,7 +49,7 @@ Monday–Sunday, 10 am–8 pm ET. Contact form reply: within 12 hours.
 Photo, video, events, weddings, real estate, podcasts, video editing, motion graphics and animation, graphic design, social media marketing, websites, SEO. Drone: only "via a licensed FAA Part 107 partner, quoted separately". Not offered: 3D, heavy VFX, film-level production.
 
 ## PAYMENT
-Zelle preferred; cash and cards accepted. Standard projects: 50% to book, 50% after the shoot before delivery. Weddings: 20% to book, 30% as the date nears, 30% after the wedding, 20% on delivery.
+Cards, cash and Zelle accepted. Standard projects: 50% to book, 50% after the shoot before delivery. Weddings: 20% to book, 30% as the date nears, 30% after the wedding, 20% on delivery.
 
 ## CANCELLATION/REFUND
 Booking amount refundable only if cancelled at least one month before. A refund needs a stated reason; after a refund the client may not use the content. No "no-questions-asked" refunds.
