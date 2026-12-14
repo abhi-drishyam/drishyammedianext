@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
         destination: 'https://www.drishyammedia.com/:path*',
         permanent: true,
       },
+      {
+        source: '/pricing/photography-videography',
+        destination: '/pricing',
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -2,6 +2,7 @@ import '../pricing.css';
 import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import { pageMetadata } from '@/lib/seo';
+import ServiceSchema from '@/components/pricing/ServiceSchema';
 import { formatPrice, lowestPrice } from '@/data/pricing';
 import PricingSection from '@/components/pricing/PricingSection';
 import MonthlyPlans from '@/components/pricing/MonthlyPlans';
@@ -53,6 +54,7 @@ const images = [
 export default function CreativePricingPage() {
   return (
     <>
+      <ServiceSchema name="Video Editing, Graphic Design and Monthly Content Plans" description={metadata.description as string} path="/pricing/creative" pages={["creative"]} />
       <HeroSection
         badge="Monthly plans"
         heading={gradText('Editing, Design & [[Content Plans]]')}

@@ -7,6 +7,7 @@ import CalLink from '@/components/CalLink';
 import TestimonialCard from '@/components/TestimonialCard';
 import { testimonials } from '@/data/testimonials';
 import { pageMetadata } from '@/lib/seo';
+import ServiceSchema from '@/components/pricing/ServiceSchema';
 import { formatPrice, getPackage, lowestPrice, type PackageId } from '@/data/pricing';
 import PricingSection from '@/components/pricing/PricingSection';
 import { OfferNote } from '@/components/pricing/NoteBox';
@@ -90,6 +91,7 @@ const proofQuotes = testimonials.slice(0, 3);
 export default function PricingHubPage() {
   return (
     <>
+      <ServiceSchema name="Photography, Video, Design and Website Services" description={metadata.description as string} path="/pricing" pages={["portraits","events","weddings","real-estate","video-shoots","creative","web"]} />
       <OldHashRedirect />
       <HeroSection
         badge="Pricing · Tampa Bay"

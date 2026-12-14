@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import { pageMetadata } from '@/lib/seo';
+import ServiceSchema from '@/components/pricing/ServiceSchema';
 import { formatPrice, getPackage, lowestPrice } from '@/data/pricing';
 import PricingSection from '@/components/pricing/PricingSection';
 import PriceCard from '@/components/pricing/PriceCard';
@@ -35,6 +36,7 @@ const faqs: FaqItem[] = [
 export default function WebsiteSeoPricingPage() {
   return (
     <>
+      <ServiceSchema name="Website Design and Local SEO" description={metadata.description as string} path="/pricing/website-seo" pages={["web"]} />
       <HeroSection
         badge="Monthly retainers & one-time project packages"
         heading={gradText('Websites & [[SEO]]')}

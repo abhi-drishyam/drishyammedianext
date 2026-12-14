@@ -9,7 +9,7 @@ export default function Footer() {
         heading={<>Ready to Make Your Brand <span className="grad-text">Stand Out?</span></>}
         subheading={<>Book a free strategy call and let&apos;s build content that grows your brand<br />and drives real, lasting results.</>}
         primaryBtn={{ href: '/contact', label: 'Book a Free Call' }}
-        secondaryBtn={{ href: '/pricing/photography-videography', label: 'View Pricing' }}
+        secondaryBtn={{ href: '/pricing', label: 'View Pricing' }}
         primaryAsCal
       />
 
@@ -57,10 +57,16 @@ export default function Footer() {
         </nav>
 
         {/* Nav column 2 */}
-        <nav className="footer-nav-col" aria-label="Footer navigation column 2">
+        <nav className="footer-nav-col" aria-label="Pricing">
           <ul>
-            <li><Link href="/pricing/creative">Creative Pricing</Link></li>
-            <li><Link href="/pricing/website-seo">Website Pricing</Link></li>
+            <li><Link href="/pricing">Pricing</Link></li>
+            <li><Link href="/pricing/portraits">Portrait Pricing</Link></li>
+            <li><Link href="/pricing/events">Event Pricing</Link></li>
+            <li><Link href="/pricing/weddings">Wedding Pricing</Link></li>
+            <li><Link href="/pricing/real-estate">Real Estate Pricing</Link></li>
+            <li><Link href="/pricing/video-shoots">Video Shoot Pricing</Link></li>
+            <li><Link href="/pricing/creative">Editing & Design Pricing</Link></li>
+            <li><Link href="/pricing/website-seo">Website & SEO Pricing</Link></li>
           </ul>
         </nav>
 

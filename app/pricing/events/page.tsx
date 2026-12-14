@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import { pageMetadata } from '@/lib/seo';
+import ServiceSchema from '@/components/pricing/ServiceSchema';
 import { formatPrice, lowestPrice } from '@/data/pricing';
 import PricingSection from '@/components/pricing/PricingSection';
 import PriceCard from '@/components/pricing/PriceCard';
@@ -42,6 +43,7 @@ const images = [1, 2, 3, 4, 5, 6].map((n) => ({
 export default function EventsPricingPage() {
   return (
     <>
+      <ServiceSchema name="Event Photography and Videography" description={metadata.description as string} path="/pricing/events" pages={["events"]} />
       <HeroSection
         badge="Events · Tampa Bay"
         heading={gradText('Event [[Coverage]]')}

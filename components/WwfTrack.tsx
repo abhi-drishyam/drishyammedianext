@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 interface WwfClient {
   name: string;
@@ -7,7 +7,7 @@ interface WwfClient {
   img: string;
 }
 
-const imgStyle: React.CSSProperties = {
+const imgStyle: CSSProperties = {
   position: 'absolute',
   top: 0,
   left: 0,
@@ -22,11 +22,13 @@ function WwfCard({ name, rot, img }: WwfClient) {
   const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
+    // Cached images can finish before hydration, so onLoad never fires; sync once on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (imgRef.current?.complete) setLoaded(true);
   }, []);
 
   return (
-    <div className="wwf-card" style={{ ['--rot' as any]: rot }}>
+    <div className="wwf-card" style={{ '--rot': rot } as CSSProperties}>
       <div className={`wwf-img${loaded ? ' wwf-img--loaded' : ''}`}>
         <img ref={imgRef} src={img} alt={name} loading="lazy" style={imgStyle} onLoad={() => setLoaded(true)} />
         {!loaded && <div className="wwf-card-inner" />}

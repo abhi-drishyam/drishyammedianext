@@ -4,6 +4,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.drishyammedia.com';
   // Fixed date: update it when a page's content really changes.
   const staticDate = new Date('2026-12-13');
+  // Phase 7 pricing pages (fixed date, update when prices change).
+  const pricingDate = new Date('2026-12-13');
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -38,20 +40,50 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Pricing pages
     {
+      url: `${baseUrl}/pricing`,
+      lastModified: pricingDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/pricing/portraits`,
+      lastModified: pricingDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/pricing/events`,
+      lastModified: pricingDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/pricing/weddings`,
+      lastModified: pricingDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/pricing/real-estate`,
+      lastModified: pricingDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/pricing/video-shoots`,
+      lastModified: pricingDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/pricing/creative`,
-      lastModified: staticDate,
+      lastModified: pricingDate,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/pricing/website-seo`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/pricing/photography-videography`,
-      lastModified: staticDate,
+      lastModified: pricingDate,
       changeFrequency: 'monthly',
       priority: 0.9,
     },

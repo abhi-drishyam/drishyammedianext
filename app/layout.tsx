@@ -153,6 +153,7 @@ export default function RootLayout({
         {/* CookieYes — must load before any tracking so consent can gate GA4/Pixel/Clarity.
             Plain <script> (not next/script): beforeInteractive only emits a preload link in the
             App Router and never executes, so the banner never initializes. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts -- must run before trackers; see comment above */}
         <script
           id="cookieyes"
           src="https://cdn-cookieyes.com/client_data/a27916205d016f15601d9656aeb5c4f1/script.js"

@@ -1,5 +1,6 @@
 import './index.css';
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import { pageMetadata, SITE_URL, ORG_ID } from '@/lib/seo';
 import Link from 'next/link';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
@@ -282,7 +283,7 @@ export default function HomePage() {
 
         <div className="tm-video-row" style={{ display: 'none' }}>
           <div className="tm-video-card">
-            <div className="tm-video-thumb" style={{ ['--c1' as any]: '#0d0828', ['--c2' as any]: '#1e0848' }}>
+            <div className="tm-video-thumb" style={{ '--c1': '#0d0828', '--c2': '#1e0848' } as CSSProperties}>
               <div className="tm-video-overlay" aria-hidden="true"></div>
               <button className="tm-play-btn" aria-label="Play video testimonial from Scott Henry">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l14 9-14 9V3z"/></svg>
@@ -304,7 +305,7 @@ export default function HomePage() {
           </div>
 
           <div className="tm-video-card">
-            <div className="tm-video-thumb" style={{ ['--c1' as any]: '#200010', ['--c2' as any]: '#480020' }}>
+            <div className="tm-video-thumb" style={{ '--c1': '#200010', '--c2': '#480020' } as CSSProperties}>
               <div className="tm-video-overlay" aria-hidden="true"></div>
               <button className="tm-play-btn" aria-label="Play video testimonial from William K.">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l14 9-14 9V3z"/></svg>

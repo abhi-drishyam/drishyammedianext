@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import { pageMetadata } from '@/lib/seo';
+import ServiceSchema from '@/components/pricing/ServiceSchema';
 import { formatPrice, getPackage, lowestPrice, type PackageId } from '@/data/pricing';
 import PricingSection from '@/components/pricing/PricingSection';
 import PriceCard from '@/components/pricing/PriceCard';
@@ -45,6 +46,7 @@ const faqs: FaqItem[] = [
 export default function WeddingsPricingPage() {
   return (
     <>
+      <ServiceSchema name="Wedding Photography and Videography" description={metadata.description as string} path="/pricing/weddings" pages={["weddings"]} />
       <HeroSection
         badge="Weddings · Tampa Bay"
         heading={gradText('Wedding [[Packages]]')}

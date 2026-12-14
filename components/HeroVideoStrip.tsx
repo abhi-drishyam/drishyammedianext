@@ -74,6 +74,8 @@ export default function HeroVideoStrip({ videos }: { videos: string[] }) {
   const [limit, setLimit] = useState(0);
 
   useEffect(() => {
+    // Device profile is browser-only; reading it after mount keeps SSR markup identical.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLimit(getDeviceProfile().videoLimit);
   }, []);
 

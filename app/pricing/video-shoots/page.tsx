@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import { pageMetadata } from '@/lib/seo';
+import ServiceSchema from '@/components/pricing/ServiceSchema';
 import { formatPrice, getPackage, lowestPrice } from '@/data/pricing';
 import PricingSection from '@/components/pricing/PricingSection';
 import PriceCard from '@/components/pricing/PriceCard';
@@ -38,6 +39,7 @@ const videos = [1, 2, 3, 4, 5, 6].map((n) => ({ src: `/video/talking-${n}.mp4`, 
 export default function VideoShootsPricingPage() {
   return (
     <>
+      <ServiceSchema name="Hourly Video Shoots" description={metadata.description as string} path="/pricing/video-shoots" pages={["video-shoots"]} />
       <HeroSection
         badge="Video Shoots · Tampa Bay"
         heading={gradText('Hourly Video [[Shoots]]')}

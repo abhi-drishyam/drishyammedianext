@@ -365,7 +365,7 @@
 .shoot-label {
   font-size: 11px; font-weight: 800;
   letter-spacing: 0.14em; text-transform: uppercase;
-  color: rgba(255,255,255,0.40);
+  color: rgba(255,255,255,0.68);
   margin-bottom: 12px;
 }
 .shoot-name {
@@ -375,7 +375,7 @@
 }
 .shoot-duration {
   font-size: 13px; font-weight: 600;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.68);
   margin-bottom: 24px;
 }
 .shoot-price {
@@ -385,7 +385,7 @@
 }
 .shoot-price-note {
   font-size: 12px; font-weight: 500;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.62);
   margin-bottom: 28px;
 }
 .shoot-divider {
@@ -771,7 +771,7 @@
 .sp-section-title {
   font-size: 11px; font-weight: 800;
   letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(155,47,255,0.75); margin-bottom: 16px;
+  color: #c084ff; margin-bottom: 16px;
 }
 
 .sp-why {
@@ -784,7 +784,7 @@
 .sp-why-title {
   font-size: 12px; font-weight: 800;
   letter-spacing: 0.10em; text-transform: uppercase;
-  color: rgba(155,47,255,0.80); margin-bottom: 12px;
+  color: #c084ff; margin-bottom: 12px;
 }
 .sp-why ul {
   list-style: none; display: flex; flex-direction: column; gap: 9px;
@@ -1080,3 +1080,6 @@
   .pr-strip .gallery-card { width: 160px; }
   .pr-strip.pr-strip--video .gallery-card { width: 150px; }
 }
+
+/* Phase 7D contrast: portfolio strip counts on pricing pages (globals uses 0.35). */
+.svc-section .cat-count { color: rgba(255,255,255,0.62); }

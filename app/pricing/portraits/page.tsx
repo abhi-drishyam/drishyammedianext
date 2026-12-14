@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import { pageMetadata } from '@/lib/seo';
+import ServiceSchema from '@/components/pricing/ServiceSchema';
 import { formatPrice, lowestPrice } from '@/data/pricing';
 import PricingSection from '@/components/pricing/PricingSection';
 import PriceCard from '@/components/pricing/PriceCard';
@@ -47,6 +48,7 @@ const period = (h: number) => `up to ${h} hour${h > 1 ? 's' : ''} · one-time`;
 export default function PortraitsPricingPage() {
   return (
     <>
+      <ServiceSchema name="Portrait Photography" description={metadata.description as string} path="/pricing/portraits" pages={["portraits"]} />
       <HeroSection
         badge="Portraits · Tampa Bay"
         heading={gradText('Portrait & Personal [[Shoots]]')}

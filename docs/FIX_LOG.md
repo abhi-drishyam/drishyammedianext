@@ -296,6 +296,62 @@ _Not started._
 - Build after each page: all passed, no pricing warnings. `npm run lint`: 53 problems (8 errors, 45 warnings), unchanged; none in the pricing files.
 - Edge at 375, 768 and 1280px, all 7 pages: one h1, no skipped heading levels (three h4s under h2s were fixed to h3), no horizontal scroll, "Most booked" present on all but Weddings and Website & SEO, every "Book this" button has its pop-up. At 375px the wedding comparison table is tight but fits.
 
+## Phase 7D: Pricing navigation and QA
+### Changes
+- `next.config.ts`: permanent redirect `/pricing/photography-videography` → `/pricing` (308, checked). Old hashes are forwarded by the hub's `OldHashRedirect` (all 6 checked in Edge).
+- `app/pricing/photography-videography/page.tsx` deleted after the redirect was confirmed. The `pre-pricing-update` tag keeps a copy.
+- `components/Navbar.tsx`:
+  - "Pricing" is now a link to `/pricing`, plus a separate chevron button with `aria-expanded` and `aria-controls="nav-pricing-menu"`.
+  - Opening and closing: hover opens it on hover-capable devices, Esc closes it and returns focus to the chevron, and focus leaving the menu closes it.
+  - Groups: Photo & Video (5), Creative (Editing & Design, Monthly Content Plans → `/pricing/creative#monthly-plans`) and Web (Websites & SEO). The pricing menu uses a disclosure pattern with labelled lists, not `role="menu"`.
+  - Mobile drawer: a "Pricing" hub link plus a toggle button that expands the same 8 items, grouped.
+  - Styles are in `globals.css` (`.nav-split*`, `.nav-dropdown-group*`, `.drawer-split*`).
+- `components/Footer.tsx`:
+  - The pricing column now lists all 8 pricing pages, labelled "Pricing" for screen readers.
+  - The CTA's "View Pricing" button now points to `/pricing`.
+- `app/sitemap.ts`: added `/pricing` and the 5 new service pages; photography-videography removed; all 8 pricing URLs use a fixed `pricingDate` (2026-12-13).
+- SEO:
+  - New `components/pricing/ServiceSchema.tsx` on all 8 pages adds `Service` JSON-LD:
+    - `provider` is `{"@id": "https://www.drishyammedia.com/#organization"}`;
+    - the offers come from `data/pricing.ts` (monthly plans carry a `UnitPriceSpecification` with `MON`);
+    - there are no ratings.
+  - Canonical, title, description and OG already came from `pageMetadata` (7B/7C) and were checked on every page. FAQPage JSON-LD (from `PricingFaq`) matches the visible FAQ word for word on all 8 pages.
+- Internal links:
+  - On the Tampa page, the "Browse" list now links the hub and all 5 new service pages instead of photography-videography.
+  - The old creative/website-seo anchors (`#special`, `#website-*`) are no longer linked anywhere.
+  - The homepage and blog had no pricing links, so nothing changed there.
+- Contrast fixes found in QA:
+  - `.shoot-label`, `.shoot-duration` and `.shoot-price-note` brightened;
+  - `.sp-section-title` and `.sp-why-title` → `#c084ff`;
+  - portfolio-strip `.cat-count` on pricing sections → 0.62 white.
+- Lint errors (pre-existing, 8 → 0), fixed so check 7 passes:
+  - `--c1/--c2/--rot` style casts typed as `CSSProperties` instead of `any`;
+  - commented disables for the intentional CookieYes sync script and the two mount-time `setState` effects (HeroVideoStrip device profile, WwfTrack cached-image check). No behaviour change.
+
+### Decisions made by Claude
+- `areaServed: Tampa` is set only for the shoot pages and the hub; Creative and Website & SEO are remote work (3.1 FAQ), so it is left off there.
+- The footer has 8 pricing links: the hub plus the 7 service pages. "Monthly Content Plans" appears in the nav only, since it is a section of Creative.
+- The Navbar's pricing link stays inside the existing `role="tablist"` like the other tabs. Portfolio and Locations dropdowns were not changed (outside the spec).
+
+### Verification (Edge via Playwright against `next start`)
+1. **Prices.** Every "Book this" name and price on all 7 service pages matches a package in `data/pricing.ts`, and no dollar figure on any of the 8 pages (text, meta, JSON-LD) is missing from the data file.
+2. **$100/hour.** `hourlyFloorViolations()` returns none; the build prints no PRICING WARNING.
+3. **1.5 words.** No video lengths and no outfit or location limits. The only hits are words the spec itself requires (see 7C): package names "Premium", the "Best for…" lines, "We work best with…" and "never promise a #1 ranking". There is also one client testimonial on the hub that says "best ROI", a real quote that was left unedited.
+4. **Links.** All 55 internal links in the nav, footer, the 8 pricing pages and the Tampa page return 200, and every `#anchor` target exists. The old URL and all 6 old hashes land on the right page.
+5. **Booking.** Every "Book this" opens the pop-up: 42 of 42 buttons across the 7 pages.
+   - The form option shows the success message with the package prefilled. The `/api/contact` request was intercepted, so no email was sent.
+   - The call option closes the pop-up and opens the Cal.com modal.
+6. **Headings and contrast.** Each page has one h1 and no skipped heading levels. After the fixes above, no text in `main` is below 4.5:1 (or 3:1 for large text).
+7. **Build and lint.** The build passes. Lint: 0 errors, 45 warnings, all pre-existing `no-img-element` and similar.
+
+### Still open
+- Weddings has no portfolio strip, because there are no wedding assets (from 7C).
+- Video clips have no poster images (from 7C).
+- Real estate has no walkthrough clip (from 7C).
+- The Announcement banner is still switched off (`return null;`), by the owner's choice.
+- The social images are still the 512px logo placeholder (Phase 2).
+- The Portfolio and Locations dropdowns still use `role="menu"` without arrow-key handling. This was outside the 7D scope.
+
 ## Phase 8
 _Not started._
 

@@ -19,10 +19,29 @@ const portfolioItems = [
   { href: '/portfolio/web', label: 'Web/App Development' },
 ];
 
-const pricingItems = [
-  { href: '/pricing/photography-videography', label: 'Photography / Videography' },
-  { href: '/pricing/creative', label: 'Editing Services' },
-  { href: '/pricing/website-seo', label: 'Website & SEO' },
+// PRICING_SPEC Part 4.2: grouped pricing dropdown.
+const pricingGroups = [
+  {
+    label: 'Photo & Video',
+    items: [
+      { href: '/pricing/portraits', label: 'Portraits' },
+      { href: '/pricing/events', label: 'Events' },
+      { href: '/pricing/weddings', label: 'Weddings' },
+      { href: '/pricing/real-estate', label: 'Real Estate' },
+      { href: '/pricing/video-shoots', label: 'Video Shoots' },
+    ],
+  },
+  {
+    label: 'Creative',
+    items: [
+      { href: '/pricing/creative', label: 'Editing & Design' },
+      { href: '/pricing/creative#monthly-plans', label: 'Monthly Content Plans' },
+    ],
+  },
+  {
+    label: 'Web',
+    items: [{ href: '/pricing/website-seo', label: 'Websites & SEO' }],
+  },
 ];
 
 const locationItems = [
@@ -35,10 +54,12 @@ export default function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [pricingDropdownOpen, setPricingDropdownOpen] = useState(false);
   const [locationsDropdownOpen, setLocationsDropdownOpen] = useState(false);
+  const [drawerPricingOpen, setDrawerPricingOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pricingDropdownRef = useRef<HTMLDivElement>(null);
   const locationsDropdownRef = useRef<HTMLDivElement>(null);
+  const pricingToggleRef = useRef<HTMLButtonElement>(null);
 
   const isPortfolioActive = pathname.startsWith('/portfolio');
   const isPricingActive = pathname.startsWith('/pricing');
@@ -81,6 +102,10 @@ export default function Navbar() {
     }
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
+        // Return focus to the pricing chevron if focus was inside its menu.
+        if (pricingDropdownRef.current?.contains(document.activeElement)) {
+          pricingToggleRef.current?.focus();
+        }
         setDropdownOpen(false);
         setPricingDropdownOpen(false);
         setLocationsDropdownOpen(false);
@@ -203,16 +228,40 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Pricing Dropdown */}
+          {/* Pricing: link to the hub + separate chevron button (disclosure pattern) */}
           <div
-            className={`nav-dropdown${pricingDropdownOpen ? ' open' : ''}`}
-            role="none"
+            className={`nav-dropdown nav-split${pricingDropdownOpen ? ' open' : ''}`}
             ref={pricingDropdownRef}
+            onMouseEnter={() => {
+              if (window.matchMedia('(hover: hover)').matches) {
+                setPricingDropdownOpen(true);
+                setDropdownOpen(false);
+                setLocationsDropdownOpen(false);
+              }
+            }}
+            onMouseLeave={() => {
+              if (window.matchMedia('(hover: hover)').matches) setPricingDropdownOpen(false);
+            }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPricingDropdownOpen(false);
+            }}
           >
+            <Link
+              href="/pricing"
+              className={`nav-tab nav-split-link${isPricingActive ? ' active' : ''}`}
+              role="tab"
+              aria-selected={isPricingActive}
+              onClick={() => setPricingDropdownOpen(false)}
+            >
+              Pricing
+            </Link>
             <button
-              className={`nav-tab nav-dropdown-trigger${isPricingActive ? ' active' : ''}`}
-              aria-haspopup="true"
+              ref={pricingToggleRef}
+              type="button"
+              className="nav-split-toggle"
+              aria-label="Pricing pages"
               aria-expanded={pricingDropdownOpen}
+              aria-controls="nav-pricing-menu"
               onClick={(e) => {
                 e.stopPropagation();
                 setPricingDropdownOpen((prev) => !prev);
@@ -220,23 +269,31 @@ export default function Navbar() {
                 setLocationsDropdownOpen(false);
               }}
             >
-              Pricing
               <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
                 <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <div className="nav-dropdown-menu" role="menu">
+            <div className="nav-dropdown-menu nav-dropdown-menu--groups" id="nav-pricing-menu">
               <div className="nav-dropdown-menu-inner">
-                {pricingItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="nav-dropdown-item"
-                    role="menuitem"
-                    onClick={() => setPricingDropdownOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
+                {pricingGroups.map((group) => (
+                  <div className="nav-dropdown-group" key={group.label}>
+                    <span className="nav-dropdown-group-label" id={`nav-pricing-${group.label.replace(/\W+/g, '-').toLowerCase()}`}>
+                      {group.label}
+                    </span>
+                    <ul aria-labelledby={`nav-pricing-${group.label.replace(/\W+/g, '-').toLowerCase()}`}>
+                      {group.items.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            className="nav-dropdown-item"
+                            onClick={() => setPricingDropdownOpen(false)}
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
               </div>
             </div>
@@ -302,12 +359,33 @@ export default function Navbar() {
             {item.label}
           </Link>
         ))}
-        <span className="drawer-group-label">Pricing</span>
-        {pricingItems.map((item) => (
-          <Link key={item.href} href={item.href} className="drawer-sub-item" onClick={() => setDrawerOpen(false)}>
-            {item.label}
-          </Link>
-        ))}
+        <div className="drawer-split">
+          <Link href="/pricing" onClick={() => setDrawerOpen(false)}>Pricing</Link>
+          <button
+            type="button"
+            className={`drawer-split-toggle${drawerPricingOpen ? ' open' : ''}`}
+            aria-label="Pricing pages"
+            aria-expanded={drawerPricingOpen}
+            aria-controls="drawer-pricing-list"
+            onClick={() => setDrawerPricingOpen((prev) => !prev)}
+          >
+            <svg width="12" height="8" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <div id="drawer-pricing-list" className="drawer-pricing-list" hidden={!drawerPricingOpen}>
+          {pricingGroups.map((group) => (
+            <div key={group.label}>
+              <span className="drawer-group-label">{group.label}</span>
+              {group.items.map((item) => (
+                <Link key={item.href} href={item.href} className="drawer-sub-item" onClick={() => setDrawerOpen(false)}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </div>
         <Link href="/blog" onClick={() => setDrawerOpen(false)}>Blog</Link>
         <Link href="/contact" onClick={() => setDrawerOpen(false)}>Contact</Link>
         <Link href="/contact" className="drawer-cta" onClick={() => setDrawerOpen(false)}>Contact Now</Link>

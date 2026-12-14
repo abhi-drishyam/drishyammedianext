@@ -190,6 +190,60 @@ html, body {
 }
 .nav-dropdown-item:hover { color: #fff; background: rgba(255,255,255,0.10); }
 
+/* ── Pricing: split link + chevron button (PRICING_SPEC 4.2) ── */
+.nav-split { display: inline-flex; align-items: center; border-radius: 999px; }
+.nav-split .nav-split-link { padding-right: 8px; }
+.nav-split-toggle {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.65);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 34px;
+  margin-right: 6px;
+  border-radius: 999px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-split-toggle:hover, .nav-split.open .nav-split-toggle { color: #fff; }
+.nav-split-toggle svg { transition: transform 0.2s; }
+.nav-split.open .nav-split-toggle svg { transform: rotate(180deg); }
+.nav-split-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.nav-dropdown-menu--groups { min-width: 230px; }
+.nav-dropdown-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.nav-dropdown-group .nav-dropdown-item { display: block; }
+.nav-dropdown-group + .nav-dropdown-group { border-top: 1px solid rgba(255,255,255,0.10); margin-top: 4px; padding-top: 4px; }
+.nav-dropdown-group-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+  padding: 8px 16px 4px;
+}
+.drawer-split { width: 100%; display: flex; align-items: center; }
+.mobile-nav-drawer .drawer-split a { flex: 1; width: auto; }
+.drawer-split-toggle {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.80);
+  width: 44px;
+  height: 44px;
+  margin-right: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.drawer-split-toggle svg { transition: transform 0.2s; }
+.drawer-split-toggle.open svg { transform: rotate(180deg); }
+.drawer-pricing-list { width: 100%; }
+.drawer-pricing-list > div { display: flex; flex-direction: column; }
+
 /* Mobile drawer sub-items & group labels handled below */
 
 .nav-right { display: flex; align-items: center; gap: 28px; }
