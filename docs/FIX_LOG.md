@@ -156,10 +156,11 @@ Each phase records its changes, the files it touched, and its open questions.
   - HTML in the name and message (`<script>`, `<img onerror>`, `<a href>`): 200. The lead HTML shows it all escaped as text. The confirmation contains no message text and only the cleaned name.
   - Message of 3001 characters: 400. Name of 81 characters: 400. Missing Turnstile token: 400. Honeypot filled: 200 and nothing sent. CR/LF in the name: 400.
 
-### Setup needed (owner)
-1. Free Cloudflare account, then Turnstile, then Add widget. Hostnames: `www.drishyammedia.com`, `drishyammedia.com`, `localhost`. Mode: Managed.
-2. In Vercel (Production and Preview), set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, then redeploy. The site key is built into the page at build time.
-3. Optional for local use: the same two values in `.env.local`.
+### Setup (owner, done 2026-12-13)
+- Cloudflare Turnstile widget "Drishyam Media Contact Form", Managed mode. Hostnames: www.drishyammedia.com, drishyammedia.com, localhost.
+- Vercel project `drishyammedianext`: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (plain) and `TURNSTILE_SECRET_KEY` (Secret), each set for Production and Preview.
+- Not redeployed. Turnstile goes live with the first deploy that includes this phase, after `website-fixes` is merged into main and pushed by the owner. A Preview deploy of the branch can be used to test it first.
+- Not in `.env.local`, so local dev runs without the bot check.
 
 ### Left for later
 - Persistent rate limit (Upstash Redis or a Vercel WAF rule): not added. The owner chose Turnstile only.
