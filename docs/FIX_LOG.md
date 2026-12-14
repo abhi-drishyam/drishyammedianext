@@ -222,8 +222,32 @@ Hours, phone, email, Cal link, company LinkedIn (112590176), foundingDate 2023, 
 ## Phase 6
 _Not started._
 
-## Phase 7
-_Not started._
+## Phase 7A: Pricing data and prices
+### Changes
+- Git tag `pre-pricing-update` created on commit f511f03, before any price change.
+- `PRICING_SPEC.md` moved from the project root to `docs/PRICING_SPEC.md`, as the spec says.
+- New `data/pricing.ts`: every package in PRICING_SPEC 2.1 (id, page, name, price, unit, hours, inclusions, badge, `firstBookingEligible`, and empty `originalPrice` / `saleLabel`), plus `getPackage`, `formatPrice`, `lowestPrice` and `hourlyFloorViolations`.
+- $100/hour check: `next.config.ts` runs `hourlyFloorViolations()` on every build and dev start and prints a "PRICING WARNING" for any eligible package under $100/hour after 25% off. All packages pass now (lowest: video-8h at $103.13/hour).
+- Hidden sale display: `components/pricing/SalePrice.tsx` (`SaleOriginal` + `PriceText`). Shows the sale label and the crossed-out `sp-original` price only when `originalPrice` is set and higher than `price`, with "Original price" / "Sale price" screen-reader text. Used on every card type on the three existing pages: GRID-3 (`wd-card`), GLOW (`shoot-card`), FEATURE-2 (`sp-card`), COMPARE (`pt-plan-card`), COMPARE-2 (`seo-plan-card`) and BAR (`maint-card`).
+- New shared `components/pricing/MonthlyPlans.tsx` (Creator / Business plans, 3.7 wording) and `components/pricing/CompareTable.tsx` (pt-* table read from the data file). Layout and classes unchanged.
+- `/pricing/photography-videography`: portraits, events, real estate, hourly video shoots (now 1/2/4/8 hours) and monthly plans all read from the data file, with the new prices and inclusions. Meta description now lists the "from" prices from the data file.
+- `/pricing/creative`: monthly plans, editing and design tables read from the data file, with the 3.7 rows. "Video Shoots: Project Based" ($349/$549) section and its pill removed. "How unlimited works" list uses the 3.7 wording. New title and meta (no "$249/month").
+- `/pricing/website-seo`: WordPress, custom-coded, care and SEO read from the data file. One shared footnote list under the custom grid ("Both website types include"); the old, disagreeing lists are gone. SEO table uses the 3.8 rows (Growth now has ✗ for content, links and competitors). New title and meta (no "Affordable").
+- Removed from the pricing pages: every 30-minute option, every strikethrough price, "Introductory Pricing — Limited Time (30% Off)", "cancel anytime", "Cinematic", "premium — not outsourced", "Senior Editor Review", "Same Day Revisions", "Dedicated Design Lead", "Cancel or Pause Anytime", "Most Popular" (now "Most booked").
+- Tampa FAQ "How much does a shoot cost?": "$100 for a 30-minute session" → "Portrait sessions start at $250 for 1 hour, and hourly video shoots at $175", read from the data file. The FAQ JSON-LD is built from the same array, so it matches.
+- AnnouncementBanner: "40%" → "25%" only. `return null;` left in place: the banner stays off until the owner switches it on.
+- New `docs/PRICING_GUIDE.md`: changing a price, running and ending a sale, the 25% rule and the $100/hour rule.
+
+### Decisions made by Claude
+- Git status was not clean only because of the untracked spec file; the tag points at the last commit, so it was created anyway.
+- Package names "Premium" (events, real estate) and the "Best for …" inclusion lines are kept, because PRICING_SPEC 2.1 itself uses them. Rule 1.5 is read as banning the superlative/marketing use.
+- Events on the old page show only the 3 photo + video packages; photo-only events and weddings appear in Phase 7C pages.
+- The Tampa FAQ now quotes the new lowest prices instead of a 30-minute session, since the 30-minute option no longer exists.
+- In the creative tables the featured column's button is now the Cal "Get Started" button (it was a /contact link); "Book this" buttons come in 7B.
+- Screen-reader text in the sale display uses an inline visually-hidden style; the site has no `sr-only` class.
+
+### Checks
+- `npm run build`: passes, no pricing warnings. `npm run lint`: 53 problems (8 errors, 45 warnings), down from 55; no problems in the changed files.
 
 ## Phase 8
 _Not started._

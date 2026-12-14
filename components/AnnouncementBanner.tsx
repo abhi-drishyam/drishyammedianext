@@ -8,7 +8,7 @@ export default function AnnouncementBanner({ generic = false }: { generic?: bool
         <div className="ann-inner">
           <span className="ann-tag">INTRODUCTORY OFFER</span>
           <p className="ann-text">
-            Everything is <strong>40% OFF</strong> for first-time customers
+            Everything is <strong>25% OFF</strong> for first-time customers
             {!generic && ' on all prices listed below'}.
           </p>
           <span className="ann-note">Limited-time offer&nbsp;•&nbsp;First booking only</span>

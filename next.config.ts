@@ -1,4 +1,13 @@
 import type { NextConfig } from "next";
+import { hourlyFloorViolations } from "./data/pricing";
+
+// $100/hour floor check (docs/PRICING_SPEC.md 2.2): runs on every build and dev start.
+const pricingWarnings = hourlyFloorViolations();
+if (pricingWarnings.length > 0) {
+  console.warn("\n⚠ PRICING WARNING: these first-booking packages fall under $100/hour after 25% off:");
+  for (const w of pricingWarnings) console.warn("  - " + w);
+  console.warn("  Fix the price or hours in data/pricing.ts (see docs/PRICING_GUIDE.md).\n");
+}
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

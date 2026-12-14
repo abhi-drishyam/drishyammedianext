@@ -4,6 +4,7 @@ import { pageMetadata, SITE_URL, ORG_ID } from '@/lib/seo';
 import Link from 'next/link';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import CalLink from '@/components/CalLink';
+import { formatPrice, getPackage } from '@/data/pricing';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Tampa Photographer & Videographer: Photo & Video Production in Tampa, FL',
@@ -115,7 +116,7 @@ const faqs = [
   },
   {
     q: 'How much does a shoot cost?',
-    a: 'Shoots start at $100 for a 30-minute session. From there, pricing scales based on time, deliverables, and what your project needs. We don\'t believe in hiding numbers — book a free call and we\'ll give you a clear quote without the runaround.',
+    a: `Portrait sessions start at ${formatPrice(getPackage('portrait-1h').price)} for 1 hour, and hourly video shoots at ${formatPrice(getPackage('video-1h').price)}. From there, pricing scales based on time, deliverables, and what your project needs. We don't believe in hiding numbers — book a free call and we'll give you a clear quote without the runaround.`,
   },
   {
     q: 'How fast will I get my photos and videos?',

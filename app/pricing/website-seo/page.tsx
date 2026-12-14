@@ -4,11 +4,13 @@ import CalButton from '@/components/CalButton';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { formatPrice, getPackage, lowestPrice, type PackageId } from '@/data/pricing';
+import { SaleOriginal, PriceText } from '@/components/pricing/SalePrice';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Website & SEO Pricing — WordPress, Custom Dev & Local SEO',
+  title: 'Website Design & SEO Prices in Tampa',
   description:
-    'Affordable website design and local SEO pricing in Tampa Bay. WordPress, custom dev, and monthly SEO retainers. View packages',
+    `WordPress websites from ${formatPrice(lowestPrice(['wp-single', 'wp-multi', 'wp-shop']))}, custom-coded sites from ${formatPrice(lowestPrice(['cc-single', 'cc-multi', 'cc-shop']))}, website care at ${formatPrice(getPackage('care-monthly').price)}/month and local SEO from ${formatPrice(lowestPrice(['seo-growth', 'seo-authority']))}/month. Clear prices, no hidden fees.`,
   path: '/pricing/website-seo',
 });
 
@@ -23,7 +25,50 @@ const SeoCheck = ({ pink = false }) => (
   </div>
 );
 
+const SeoCross = () => (
+  <div className="seo-cell">
+    <div className="pt-cross">
+      <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+        <path d="M1.5 1.5l5 5M6.5 1.5l-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      </svg>
+    </div>
+  </div>
+);
+
+const featuredStyle = { borderColor: 'rgba(155,47,255,0.25)', background: 'rgba(155,47,255,0.06)' };
+
+// GRID-3 website card, read from data/pricing.ts
+function WebCard({ id, featured = false }: { id: PackageId; featured?: boolean }) {
+  const p = getPackage(id);
+  return (
+    <div className="wd-card" style={featured ? featuredStyle : undefined}>
+      <div className="wd-package">Package</div>
+      <div className="wd-name">{p.name}</div>
+      <SaleOriginal pkg={p} style={{fontSize:'16px',marginTop:'8px'}} />
+      <div className="wd-price grad-text"><PriceText pkg={p} /></div>
+      <div className="wd-period">{p.unit}</div>
+      <div className="wd-divider"></div>
+      <div className="wd-desc">{p.inclusions[0]}</div>
+      <CalButton variant={featured ? 'solid' : 'outline'} />
+    </div>
+  );
+}
+
+// COMPARE-2 plan card
+function SeoPlan({ id, featured = false }: { id: PackageId; featured?: boolean }) {
+  const p = getPackage(id);
+  return (
+    <div className={`seo-plan-card${featured ? ' featured' : ''}`}>
+      <div className="seo-plan-name">{p.name}</div>
+      <SaleOriginal pkg={p} />
+      <div className="seo-plan-price grad-text"><PriceText pkg={p} /></div>
+      <div className="seo-plan-period">{p.unit}</div>
+    </div>
+  );
+}
+
 export default function WebsiteSeoPricingPage() {
+  const care = getPackage('care-monthly');
   return (
     <>
       <AnnouncementBanner />
@@ -48,42 +93,9 @@ export default function WebsiteSeoPricingPage() {
         </div>
 
         <div className="webdev-grid">
-          <div className="wd-card">
-            <div className="wd-package">Package</div>
-            <div className="wd-name">Single Page Website</div>
-            <div className="wd-price grad-text">$599</div>
-            <div className="wd-period">one-time</div>
-            <div className="wd-divider"></div>
-            <div className="wd-desc">Setup, theme customization, mobile responsive.</div>
-            <CalButton variant="outline" />
-          </div>
-
-          <div className="wd-card" style={{borderColor:'rgba(155,47,255,0.25)',background:'rgba(155,47,255,0.06)'}}>
-            <div className="wd-package">Package</div>
-            <div className="wd-name">Multi-Page Website</div>
-            <div className="wd-price grad-text">$999</div>
-            <div className="wd-period">5–7 pages · one-time</div>
-            <div className="wd-divider"></div>
-            <div className="wd-desc">Custom pages, responsive layout, basic SEO.</div>
-            <CalButton variant="solid" />
-          </div>
-
-          <div className="wd-card">
-            <div className="wd-package">Package</div>
-            <div className="wd-name">E-Commerce Website</div>
-            <div className="wd-price grad-text">$2,500</div>
-            <div className="wd-period">one-time</div>
-            <div className="wd-divider"></div>
-            <div className="wd-desc">WooCommerce setup, checkout configuration.</div>
-            <CalButton variant="outline" />
-          </div>
-        </div>
-
-        <div className="wd-footnotes" style={{position:'relative',zIndex:1,maxWidth:'960px',margin:'24px auto 0'}}>
-          <div className="wd-footnote"><span className="icon green">✔</span> 2 months post-launch maintenance included</div>
-          <div className="wd-footnote"><span className="icon green">✔</span> Setting up website on hosting and linking domain name included in above plans</div>
-          <div className="wd-footnote"><span className="icon red">✖</span> Domain Name &amp; hosting plans not included — to be provided by clients (we can give recommendations depending upon requirements)</div>
-          <div className="wd-footnote"><span className="icon red">✖</span> Payment gateway integration for single page and multi-page website charged separately, included in E-commmerce website.</div>
+          <WebCard id="wp-single" />
+          <WebCard id="wp-multi" featured />
+          <WebCard id="wp-shop" />
         </div>
       </section>
 
@@ -97,41 +109,17 @@ export default function WebsiteSeoPricingPage() {
         </div>
 
         <div className="webdev-grid">
-          <div className="wd-card">
-            <div className="wd-package">Package</div>
-            <div className="wd-name">Single Page Website</div>
-            <div className="wd-price grad-text">$899</div>
-            <div className="wd-period">one-time</div>
-            <div className="wd-divider"></div>
-            <div className="wd-desc">Custom coded site, optimized performance.</div>
-            <CalButton variant="outline" />
-          </div>
-
-          <div className="wd-card" style={{borderColor:'rgba(155,47,255,0.25)',background:'rgba(155,47,255,0.06)'}}>
-            <div className="wd-package">Package</div>
-            <div className="wd-name">Multi-Page Website</div>
-            <div className="wd-price grad-text">$1,599</div>
-            <div className="wd-period">5–7 pages · one-time</div>
-            <div className="wd-divider"></div>
-            <div className="wd-desc">Custom layout, responsive structure.</div>
-            <CalButton variant="solid" />
-          </div>
-
-          <div className="wd-card">
-            <div className="wd-package">Package</div>
-            <div className="wd-name">E-Commerce Website</div>
-            <div className="wd-price grad-text">$3,999</div>
-            <div className="wd-period">one-time</div>
-            <div className="wd-divider"></div>
-            <div className="wd-desc">Scalable custom store architecture.</div>
-            <CalButton variant="outline" />
-          </div>
+          <WebCard id="cc-single" />
+          <WebCard id="cc-multi" featured />
+          <WebCard id="cc-shop" />
         </div>
 
-        <div style={{position:'relative',zIndex:1,maxWidth:'960px',margin:'24px auto 0'}}>
-          <div className="wd-footnote"><span className="icon green">✔</span> 2 months post-launch maintenance included</div>
-          <div className="wd-footnote"><span className="icon red">✖</span> Domain &amp; hosting not included</div>
-          <div className="wd-footnote"><span className="icon red">✖</span> Payment gateway integration billed separately</div>
+        <div className="wd-footnotes" style={{position:'relative',zIndex:1,maxWidth:'960px',margin:'24px auto 0'}}>
+          <div className="wd-footnote"><strong>Both website types include:</strong></div>
+          <div className="wd-footnote"><span className="icon green">✔</span> 2 months of post-launch maintenance</div>
+          <div className="wd-footnote"><span className="icon green">✔</span> Setting the site up on your hosting and connecting your domain</div>
+          <div className="wd-footnote"><span className="icon red">✖</span> Domain name and hosting plan are paid by you. We&apos;ll recommend options.</div>
+          <div className="wd-footnote"><span className="icon red">✖</span> Payment gateway setup on Single and Multi-Page sites is billed separately. It&apos;s included in E-commerce.</div>
         </div>
       </section>
 
@@ -147,13 +135,14 @@ export default function WebsiteSeoPricingPage() {
         <div className="maint-wrap">
           <div className="maint-card">
             <div className="maint-info">
-              <div className="maint-name">Ongoing Plan</div>
-              <div className="maint-title">Monthly Maintenance</div>
-              <div className="maint-desc">Updates, backups, security, bug fixes, minor edits.</div>
+              <div className="maint-name">Ongoing plan</div>
+              <div className="maint-title">{care.name}</div>
+              <div className="maint-desc">{care.inclusions[0]}</div>
             </div>
             <div className="maint-price-col">
-              <div className="maint-price grad-text">$199<sub>/mo</sub></div>
-              <div className="maint-period">cancel anytime</div>
+              <SaleOriginal pkg={care} />
+              <div className="maint-price grad-text"><PriceText pkg={care} suffix={<sub>/mo</sub>} /></div>
+              <div className="maint-period">cancel with 30 days&apos; notice</div>
               <br />
               <CalButton variant="outline" style={{marginTop:'16px'}} />
             </div>
@@ -173,26 +162,18 @@ export default function WebsiteSeoPricingPage() {
         <div className="seo-table-wrap">
           <div className="seo-header">
             <div></div>
-            <div className="seo-plan-card">
-              <div className="seo-plan-name">SEO Growth</div>
-              <div className="seo-plan-price grad-text">From $699</div>
-              <div className="seo-plan-period">per month</div>
-            </div>
-            <div className="seo-plan-card featured">
-              <div className="seo-plan-name">SEO Authority</div>
-              <div className="seo-plan-price grad-text">$1,199</div>
-              <div className="seo-plan-period">per month</div>
-            </div>
+            <SeoPlan id="seo-growth" />
+            <SeoPlan id="seo-authority" featured />
           </div>
 
           <div style={{display:'flex',flexDirection:'column',gap:'2px'}}>
             <div className="seo-row">
-              <div className="seo-label">On-Page SEO</div>
-              <div className="seo-cell sub">Up to 10 Pages</div>
-              <div className="seo-cell sub">Advanced</div>
+              <div className="seo-label">On-page SEO</div>
+              <div className="seo-cell sub">Up to 10 pages</div>
+              <div className="seo-cell sub">Up to 25 pages</div>
             </div>
             <div className="seo-row">
-              <div className="seo-label">Keyword Research</div>
+              <div className="seo-label">Keyword research</div>
               <SeoCheck />
               <SeoCheck pink />
             </div>
@@ -202,32 +183,32 @@ export default function WebsiteSeoPricingPage() {
               <div className="seo-cell sub">Advanced</div>
             </div>
             <div className="seo-row">
-              <div className="seo-label">Content Optimization</div>
+              <div className="seo-label">Google Business Profile optimization</div>
               <SeoCheck />
               <SeoCheck pink />
             </div>
             <div className="seo-row">
-              <div className="seo-label">Link Strategy</div>
+              <div className="seo-label">Google Maps visibility</div>
               <SeoCheck />
               <SeoCheck pink />
             </div>
             <div className="seo-row">
-              <div className="seo-label">Competitor Tracking</div>
-              <SeoCheck />
+              <div className="seo-label">Content optimization</div>
+              <SeoCross />
               <SeoCheck pink />
             </div>
             <div className="seo-row">
-              <div className="seo-label">Google Business Profile Optimization</div>
-              <SeoCheck />
+              <div className="seo-label">Link strategy</div>
+              <SeoCross />
               <SeoCheck pink />
             </div>
             <div className="seo-row">
-              <div className="seo-label">Maps Visibility Focus</div>
-              <SeoCheck />
+              <div className="seo-label">Competitor tracking</div>
+              <SeoCross />
               <SeoCheck pink />
             </div>
             <div className="seo-row">
-              <div className="seo-label">Monthly SEO Work Report</div>
+              <div className="seo-label">Monthly SEO report</div>
               <SeoCheck />
               <SeoCheck pink />
             </div>
@@ -241,7 +222,7 @@ export default function WebsiteSeoPricingPage() {
         </div>
 
         <div className="seo-note">
-          Clients receive a detailed monthly report outlining: tasks completed, pages optimized, SEO progress &amp; visibility improvements.
+          Every month you get a report on tasks completed, pages optimized and changes in visibility. Cancel with 30 days&apos; notice. SEO takes months to show results; we don&apos;t promise rankings.
         </div>
       </section>
     </>
