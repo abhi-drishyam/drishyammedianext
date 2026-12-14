@@ -87,10 +87,10 @@ export default function ContactPage() {
       </section>
 
       {/* Locations */}
-      <section className="locations-section" aria-label="Our office locations">
+      <section className="locations-section" aria-label="Where our team works">
         <div className="section-header">
           <h2>Our <span className="grad-text">Global Presence</span></h2>
-          <p>We&apos;re proud to serve clients worldwide from our offices across the globe.</p>
+          <p>We serve clients worldwide. Founder-led in Tampa, Florida, with a remote team in India and Canada.</p>
         </div>
         <div className="locations-grid">
           {[

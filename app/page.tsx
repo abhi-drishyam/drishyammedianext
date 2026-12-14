@@ -347,7 +347,7 @@ export default function HomePage() {
           <div className="tm-stat-divider" aria-hidden="true"></div>
           <div className="tm-stat" role="listitem"><div className="tm-stat-num">4.9<span>★</span></div><div className="tm-stat-label">Average Rating</div></div>
           <div className="tm-stat-divider" aria-hidden="true"></div>
-          <div className="tm-stat" role="listitem"><div className="tm-stat-num">Millions<span>+</span></div><div className="tm-stat-label">Views Generated</div></div>
+          <div className="tm-stat" role="listitem"><div className="tm-stat-num">Millions</div><div className="tm-stat-label">Views Generated</div></div>
         </div>
       </section>
 
@@ -355,7 +355,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════
           GLOBAL PRESENCE
       ══════════════════════════════════════ */}
-      <section className="gp-section" aria-label="Our office locations">
+      <section className="gp-section" aria-label="Where our team works">
         <div className="gp-bg" aria-hidden="true">
           <div className="gp-glow-l"></div>
           <div className="gp-glow-r"></div>

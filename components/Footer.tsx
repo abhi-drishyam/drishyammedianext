@@ -18,7 +18,7 @@ export default function Footer() {
 
         {/* Left brand column */}
         <div className="footer-brand">
-          <Link href="/" className="footer-logo-mark">Drishyam<sup>®</sup></Link>
+          <Link href="/" className="footer-logo-mark">Drishyam Media</Link>
           <p className="footer-tagline">
             Content is easy. Growth is not.<br />
             We help you do both.
@@ -80,7 +80,7 @@ export default function Footer() {
 
       {/* Copyright bar */}
       <div className="footer-copy-bar">
-        <p className="footer-copy">© {new Date().getFullYear()} Drishyam Media Marketing Agency. All Rights Reserved.</p>
+        <p className="footer-copy">© {new Date().getFullYear()} Drishyam Media. All Rights Reserved.</p>
         <ul className="footer-copy-links">
           <li><Link href="/privacy-policy">Privacy Policy</Link></li>
           <li><Link href="/terms-of-service">Terms of Service</Link></li>

@@ -189,7 +189,7 @@ const locations = [
 
 
 const processSteps = [
-  { num: 'Step 01', title: 'Free Tampa Strategy Call', desc: '30-minute call to understand your brand, goals, and audience. We map out exactly what your Tampa business needs.' },
+  { num: 'Step 01', title: 'Free Tampa Strategy Call', desc: '20-minute call to understand your brand, goals, and audience. We map out exactly what your Tampa business needs.' },
   { num: 'Step 02', title: 'Shoot Day in Tampa Bay', desc: 'Our team comes to your Tampa location. One focused shoot day generates weeks of usable content.' },
   { num: 'Step 03', title: 'Edit & Deliver Fast', desc: 'Same-week turnaround on most edits. Revisions included. Platform-ready files delivered in cloud.' },
   { num: 'Step 04', title: 'Grow Your Tampa Brand', desc: 'We help you post consistently and turn views into leads in the Tampa market — not just deliver and disappear.' },
@@ -280,7 +280,7 @@ export default function TampaPage() {
       <div className="tampa-trust-bar" role="list" aria-label="Trust indicators">
         <div className="tampa-trust-item" role="listitem"><span className="tampa-trust-accent">500+</span> Shoots Done</div>
         <div className="tampa-trust-dot" aria-hidden="true" />
-        <div className="tampa-trust-item" role="listitem"><span className="tampa-trust-accent">50+</span> Brands Served</div>
+        <div className="tampa-trust-item" role="listitem"><span className="tampa-trust-accent">50+</span> Clients Served</div>
         <div className="tampa-trust-dot" aria-hidden="true" />
         <div className="tampa-trust-item" role="listitem">Tampa Bay Area</div>
         <div className="tampa-trust-dot" aria-hidden="true" />
@@ -290,10 +290,10 @@ export default function TampaPage() {
       {/* ── STATS BAR ── */}
       <div className="tampa-stats-bar" role="list" aria-label="Key statistics">
         {[
-          { num: '50+', label: 'Brands' },
+          { num: '50+', label: 'Clients' },
           { num: '500+', label: 'Shoots Done' },
           { num: '95%', label: 'Client Retention' },
-          { num: 'Million+', label: 'Views Generated' },
+          { num: 'Millions', label: 'Views Generated' },
         ].map((s) => (
           <div key={s.label} className="tampa-stat-item" role="listitem">
             <span className="tampa-stat-num grad-text">{s.num}</span>
@@ -317,7 +317,7 @@ export default function TampaPage() {
             Whether you need a <strong>professional photographer in Tampa</strong> for a brand shoot in Hyde Park, a <strong>videographer in Tampa</strong> for a corporate film in Westshore, or a full social media content team for your restaurant in Ybor City — we bring international production quality to every Tampa project. Our team plans the shoot, captures the footage, edits the deliverables, and helps you turn that content into measurable growth.
           </p>
           <p className="tampa-prose">
-            With <strong>50+ brands served</strong>, a <strong>4.9-star average rating</strong>, and same-week turnaround on most deliverables, Drishyam Media has become a trusted production partner for Tampa Bay&apos;s most ambitious teams.
+            With <strong>50+ clients served</strong>, a <strong>4.9-star average rating</strong>, and same-week turnaround on most deliverables, Drishyam Media has become a trusted production partner for Tampa Bay&apos;s most ambitious teams.
           </p>
         </div>
       </section>

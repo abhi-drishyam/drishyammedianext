@@ -170,8 +170,29 @@ Each phase records its changes, the files it touched, and its open questions.
 ### Left for later
 - Persistent rate limit (Upstash Redis or a Vercel WAF rule): not added. The owner chose Turnstile only.
 
-## Phase 4
-_Not started._
+## Phase 4: Site facts
+### Changes
+- Navbar and footer logo: "Drishyam®" → "Drishyam Media". Footer copyright: "Drishyam Media Marketing Agency" → "Drishyam Media".
+- Contact page: the meta description stays as it is (owner decision). Locations aria-label → "Where our team works". Subtitle "from our offices across the globe" → "We serve clients worldwide. Founder-led in Tampa, Florida, with a remote team in India and Canada."
+- Homepage: global-presence aria-label → "Where our team works". Stat "Millions+" → "Millions".
+- Tampa page: Step 01 "30-minute call" → "20-minute call". "Million+" → "Millions". "Brands" → "Clients" (trust strip, stat label, body copy).
+- About page meta: "50+ brands" → "50+ clients".
+
+### Not changed (owner decision)
+- Contact meta "Offices in…", homepage "on the ground across the globe" and "Each city gets a dedicated team", Tampa FAQ "4 cities in 3 countries", About "In End 2025".
+- City cards (homepage, contact, About): kept as they are.
+- "Drishyam Studios" in Rueben's testimonial: kept (client's own quote).
+
+### Already correct
+Hours, phone, email, Cal link, company LinkedIn (112590176), foundingDate 2023, "Founder & CEO".
+
+### Flagged for later
+- Brompton address: privacy-policy lines 79, 518, 562; refund-policy line 404; terms-of-service line 867. Fixed in Phase 8.
+- Tampa FAQ "Shoots start at $75 for a 30-minute session" is under the $100/hour floor. This is a pricing decision for the owner.
+- "premium cinematography" (About meta) is left for the copy phase.
+
+### Checks
+- `npm run build`: passes. `npm run lint`: 55 problems (8 errors, 47 warnings), the same as the baseline.
 
 ## Phase 5
 _Not started._

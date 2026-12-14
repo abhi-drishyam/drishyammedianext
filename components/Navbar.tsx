@@ -99,7 +99,7 @@ export default function Navbar() {
     <>
       <nav className={`site-nav${scrolled ? ' scrolled' : ''}`} role="navigation" aria-label="Main navigation">
         <Link href="/" className="nav-logo">
-          Drishyam<sup>®</sup>
+          Drishyam Media
         </Link>
 
         <div className="nav-tabs" role="tablist">

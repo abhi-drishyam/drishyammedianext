@@ -7,7 +7,7 @@ import { pageMetadata, SITE_URL, ORG_ID } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'About Us: Founder Abhishek Nagar & Team, Tampa Bay',
   description:
-    'Drishyam Media is a Tampa Bay creative studio founded by Abhishek Nagar. 500+ shoots, 50+ brands, premium cinematography & social-first content.',
+    'Drishyam Media is a Tampa Bay creative studio founded by Abhishek Nagar. 500+ shoots, 50+ clients, premium cinematography & social-first content.',
   path: '/about',
 });
 
