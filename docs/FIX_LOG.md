@@ -135,8 +135,34 @@ Each phase records its changes, the files it touched, and its open questions.
 - Meta description wording (banned words such as "cinematic" and "Top-rated" on Tampa, "premium" and "50+ brands" on About, "Offices in…" on Contact, "500+ happy clients" and "98% retention" on Reviews, "Affordable" on website-seo) belongs to the copy phases.
 - 1200×630 social images to design: `/og/default.png` (home and fallback), `/og/about.png`, `/og/tampa.png`, `/og/contact.png`, `/og/pricing.png` (or one for each pricing page), `/og/portfolio.png` (or one for each portfolio page), `/og/reviews.png`, and 1200×630 crops of the 7 blog covers. When they exist, set `DEFAULT_IMAGE` in `lib/seo.ts` and pass `image` per page.
 
-## Phase 3
-_Not started._
+## Phase 3: Contact form hardening
+
+**Date:** 2026-12-13
+**Status:** Done in code. Turnstile turns on once its keys are set in Vercel (see below).
+
+### Changes
+- **Escaping:** every visitor value in the lead email HTML goes through `escapeHtml()`. The `mailto:` link is URL-encoded.
+- **Confirmation email to the visitor is fixed text only.** The "copy of what you sent us" block is gone. The only visitor text left is the first name in the greeting, cleaned to letters, spaces, `- ' .` and cut to 40 characters. If nothing is left after cleaning, the greeting has no name. A plain-text version was added. The "within 12 hours" wording is unchanged.
+- **Lengths:** the server trims every field, then rejects (400) a first or last name over 80, an email over 254, a message over 3000, any value that isn't a string, and control characters (CR/LF) in name or email. The form has matching `maxLength`, trims before sending, and shows a "n / 3000" counter.
+- **Cloudflare Turnstile (owner approved):** the widget renders only when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set. The server checks the token with Cloudflare siteverify only when `TURNSTILE_SECRET_KEY` is set. If the secret is not set, the check is skipped and a warning is logged. The widget resets after a failed submit.
+- **Unchanged:** honeypot, in-memory rate limit, lead inbox, FROM address, reply-to set to the visitor.
+
+### Files touched
+`app/api/contact/route.ts`, `app/contact/ContactForm.tsx`, `docs/FIX_LOG.md`.
+
+### Checks
+- `npm run build`: passes. `npm run lint`: 55 problems (8 errors, 47 warnings), the same as the baseline.
+- **Local test:** `next start` with Resend's `fetch` stubbed, so no email was sent, and the Cloudflare test secret key. Results:
+  - HTML in the name and message (`<script>`, `<img onerror>`, `<a href>`): 200. The lead HTML shows it all escaped as text. The confirmation contains no message text and only the cleaned name.
+  - Message of 3001 characters: 400. Name of 81 characters: 400. Missing Turnstile token: 400. Honeypot filled: 200 and nothing sent. CR/LF in the name: 400.
+
+### Setup needed (owner)
+1. Free Cloudflare account, then Turnstile, then Add widget. Hostnames: `www.drishyammedia.com`, `drishyammedia.com`, `localhost`. Mode: Managed.
+2. In Vercel (Production and Preview), set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, then redeploy. The site key is built into the page at build time.
+3. Optional for local use: the same two values in `.env.local`.
+
+### Left for later
+- Persistent rate limit (Upstash Redis or a Vercel WAF rule): not added. The owner chose Turnstile only.
 
 ## Phase 4
 _Not started._

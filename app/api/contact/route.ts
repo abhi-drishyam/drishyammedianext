@@ -8,6 +8,12 @@ const CAL_LINK = 'https://cal.com/drishyam/discovery-call';
 const WHATSAPP_DISPLAY = '+1 (813) 965-7606';
 const WHATSAPP_LINK = 'https://wa.me/18139657606';
 
+// Field limits (keep in sync with app/contact/ContactForm.tsx)
+const MAX_NAME = 80;
+const MAX_EMAIL = 254;
+const MAX_MESSAGE = 3000;
+const MAX_GREETING_NAME = 40;
+
 // Simple in-memory rate limiter: max 5 requests per IP per 10 minutes
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT = 5;
@@ -26,6 +32,57 @@ function isRateLimited(ip: string): boolean {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTROL_CHARS = /[\u0000-\u001F\u007F]/;
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** First name for the confirmation greeting: letters, spaces, - ' . only; max 40 chars. */
+function greetingName(firstName: string): string {
+  return firstName
+    .replace(/[^\p{L}\p{M} '.-]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, MAX_GREETING_NAME)
+    .trim();
+}
+
+function str(value: unknown): string | null {
+  return typeof value === 'string' ? value.trim() : null;
+}
+
+function bad(error: string) {
+  return NextResponse.json({ error }, { status: 400 });
+}
+
+/** Cloudflare Turnstile check. Skipped (with a warning) until TURNSTILE_SECRET_KEY is set. */
+async function verifyTurnstile(token: string | null, ip: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) {
+    console.warn('TURNSTILE_SECRET_KEY not set: bot check skipped.');
+    return true;
+  }
+  if (!token || token.length > 2048) return false;
+  try {
+    const form = new URLSearchParams({ secret, response: token });
+    if (ip !== 'unknown') form.set('remoteip', ip);
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: form,
+    });
+    const data = (await res.json()) as { success?: boolean };
+    return data.success === true;
+  } catch (err) {
+    console.error('Turnstile verification error:', err);
+    return false;
+  }
+}
 
 export async function POST(req: NextRequest) {
   const ip =
@@ -42,56 +99,65 @@ export async function POST(req: NextRequest) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
+    return bad('Invalid JSON body.');
   }
-
-  const { firstName, lastName, email, message, honeypot } = body as Record<
-    string,
-    string
-  >;
+  if (!body || typeof body !== 'object') return bad('Invalid JSON body.');
 
   // Honeypot check — bots fill this hidden field, humans don't
-  if (honeypot) {
+  if (body.honeypot) {
     return NextResponse.json({ success: true }); // silently discard
   }
 
+  const firstName = str(body.firstName);
+  const lastName = str(body.lastName);
+  const email = str(body.email);
+  const message = str(body.message);
+
   // Validation
-  if (!firstName?.trim() || !lastName?.trim() || !email?.trim() || !message?.trim()) {
-    return NextResponse.json(
-      { error: 'All fields are required.' },
-      { status: 400 }
-    );
+  if (!firstName || !lastName || !email || !message) {
+    return bad('All fields are required.');
+  }
+  if (firstName.length > MAX_NAME || lastName.length > MAX_NAME) {
+    return bad(`Names must be ${MAX_NAME} characters or fewer.`);
+  }
+  if (email.length > MAX_EMAIL) {
+    return bad(`Email must be ${MAX_EMAIL} characters or fewer.`);
+  }
+  if (message.length > MAX_MESSAGE) {
+    return bad(`Message must be ${MAX_MESSAGE} characters or fewer.`);
+  }
+  if (CONTROL_CHARS.test(firstName) || CONTROL_CHARS.test(lastName) || CONTROL_CHARS.test(email)) {
+    return bad('Please remove special characters from your name and email.');
   }
   if (!EMAIL_REGEX.test(email)) {
-    return NextResponse.json(
-      { error: 'Please provide a valid email address.' },
-      { status: 400 }
-    );
+    return bad('Please provide a valid email address.');
+  }
+
+  if (!(await verifyTurnstile(str(body['cf-turnstile-response']), ip))) {
+    return bad('Bot check failed. Please refresh the page and try again.');
   }
 
   const resend = new Resend(process.env.RESEND_API_KEY);
 
-  const fullName = `${firstName.trim()} ${lastName.trim()}`;
-  const cleanEmail = email.trim();
-  const cleanMessage = message.trim();
+  const fullName = `${firstName} ${lastName}`;
 
-  // 1) Lead notification to us — critical
+  // 1) Lead notification to us — critical. All visitor text is escaped.
   const notifyHtml = `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e5e7eb;border-radius:8px;">
       <h2 style="margin-top:0;color:#1f2937;">New Contact Form Message</h2>
       <table style="width:100%;border-collapse:collapse;">
         <tr>
           <td style="padding:8px 0;color:#6b7280;width:80px;vertical-align:top;">Name</td>
-          <td style="padding:8px 0;color:#111827;font-weight:600;">${fullName}</td>
+          <td style="padding:8px 0;color:#111827;font-weight:600;">${escapeHtml(fullName)}</td>
         </tr>
         <tr>
           <td style="padding:8px 0;color:#6b7280;vertical-align:top;">Email</td>
-          <td style="padding:8px 0;"><a href="mailto:${cleanEmail}" style="color:#7c3aed;">${cleanEmail}</a></td>
+          <td style="padding:8px 0;"><a href="mailto:${escapeHtml(encodeURIComponent(email))}" style="color:#7c3aed;">${escapeHtml(email)}</a></td>
         </tr>
       </table>
       <hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0;" />
       <p style="color:#6b7280;margin:0 0 8px;">Message</p>
-      <p style="color:#111827;white-space:pre-wrap;margin:0;">${cleanMessage}</p>
+      <p style="color:#111827;white-space:pre-wrap;margin:0;">${escapeHtml(message)}</p>
     </div>
   `;
 
@@ -99,17 +165,17 @@ export async function POST(req: NextRequest) {
     const { error } = await resend.emails.send({
       from: FROM_ADDRESS,
       to: NOTIFY_INBOX,
-      replyTo: cleanEmail,
+      replyTo: email,
       subject: 'New Contact Form Message',
       html: notifyHtml,
       text: [
         'You have received a new message from your contact form.',
         '',
         `Name:    ${fullName}`,
-        `Email:   ${cleanEmail}`,
+        `Email:   ${email}`,
         '',
         'Message:',
-        cleanMessage,
+        message,
       ].join('\n'),
     });
     if (error) throw error;
@@ -121,18 +187,21 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // 2) Branded confirmation to the visitor — best-effort (never fails the request)
+  // 2) Confirmation to the visitor — fixed text only (plus a cleaned first name),
+  //    so the form can't be used to send arbitrary content. Best-effort.
+  const name = greetingName(firstName);
+  const heading = name
+    ? `Thanks, ${escapeHtml(name)} — we got your message 🎬`
+    : 'Thanks — we got your message 🎬';
+
   const confirmHtml = `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:32px 24px;border:1px solid #e5e7eb;border-radius:8px;">
-      <h2 style="margin-top:0;color:#1f2937;">Thanks, ${firstName.trim()} — we got your message 🎬</h2>
+      <h2 style="margin-top:0;color:#1f2937;">${heading}</h2>
       <p style="color:#374151;line-height:1.6;">Our team at <strong>Drishyam Media</strong> will get back to you within 12 hours. In the meantime, here are faster ways to reach us:</p>
       <p style="margin:24px 0;">
         <a href="${CAL_LINK}" style="display:inline-block;background:#7c3aed;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;">Book a free strategy call →</a>
       </p>
       <p style="color:#374151;line-height:1.6;">Prefer to chat? Message us on WhatsApp at <a href="${WHATSAPP_LINK}" style="color:#25d366;font-weight:600;">${WHATSAPP_DISPLAY}</a>.</p>
-      <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;" />
-      <p style="color:#6b7280;font-size:13px;margin:0 0 6px;">Here's a copy of what you sent us:</p>
-      <p style="color:#111827;white-space:pre-wrap;margin:0;font-size:13px;">${cleanMessage}</p>
       <p style="color:#9ca3af;font-size:12px;margin-top:24px;">— Drishyam Media · drishyammedia.com</p>
     </div>
   `;
@@ -140,9 +209,18 @@ export async function POST(req: NextRequest) {
   try {
     await resend.emails.send({
       from: FROM_ADDRESS,
-      to: cleanEmail,
+      to: email,
       subject: 'Thanks — we got your message | Drishyam Media',
       html: confirmHtml,
+      text: [
+        name ? `Thanks, ${name} — we got your message.` : 'Thanks — we got your message.',
+        '',
+        'Our team at Drishyam Media will get back to you within 12 hours.',
+        `Book a free strategy call: ${CAL_LINK}`,
+        `WhatsApp: ${WHATSAPP_DISPLAY} (${WHATSAPP_LINK})`,
+        '',
+        '— Drishyam Media · drishyammedia.com',
+      ].join('\n'),
     });
   } catch (err) {
     console.error('Confirmation email failed (non-fatal):', err);
