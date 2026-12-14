@@ -4,6 +4,7 @@ import HeroSection from '@/components/HeroSection';
 import CalButton from '@/components/CalButton';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 // Helper SVG components
 const Check = ({ pink = false }) => (
@@ -22,11 +23,12 @@ const Cross = () => (
   </div>
 );
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Photography & Videography Pricing — Shoots for Creators & Businesses',
   description:
     'Photography and videography pricing — project packages for creators and businesses. Professional shoots bundled or à la carte.',
-};
+  path: '/pricing/photography-videography',
+});
 
 export default function PhotographyVideographyPricingPage() {
   return (

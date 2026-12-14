@@ -2,87 +2,47 @@ import './about.css';
 import HeroSection from '@/components/HeroSection';
 import VideoGallerySection from '@/components/VideoGallerySection';
 import type { Metadata } from 'next';
+import { pageMetadata, SITE_URL, ORG_ID } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'About Drishyam Media | Founder Abhishek Nagar & Team — Tampa Bay',
+export const metadata: Metadata = pageMetadata({
+  title: 'About Us: Founder Abhishek Nagar & Team, Tampa Bay',
   description:
     'Drishyam Media is a Tampa Bay creative studio founded by Abhishek Nagar. 500+ shoots, 50+ brands, premium cinematography & social-first content.',
-  openGraph: {
-    title: 'About Drishyam Media | Founder Abhishek Nagar & Team — Tampa Bay',
-    description:
-      'Drishyam Media is a Tampa Bay creative studio founded by Abhishek Nagar. 500+ shoots, 50+ brands, premium cinematography & social-first content.',
-    images: [{ url: '/image/about/og-about.jpg', width: 1200, height: 630 }],
-  },
-};
+  path: '/about',
+});
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'AboutPage',
-      '@id': 'https://drishyammedia.com/about#webpage',
-      url: 'https://drishyammedia.com/about',
-      name: 'About Drishyam Media | Founder Abhishek Nagar & Team — Tampa Bay',
-      description:
-        'Drishyam Media is a Tampa Bay creative production studio founded by Abhishek Nagar. 500+ shoots across India and the USA, 50+ brands, premium cinematography & social-first content.',
-      isPartOf: { '@id': 'https://drishyammedia.com/#website' },
-      about: { '@id': 'https://drishyammedia.com/#organization' },
-    },
-    {
-      '@type': 'Organization',
-      '@id': 'https://drishyammedia.com/#organization',
-      name: 'Drishyam Media',
-      url: 'https://drishyammedia.com',
-      logo: 'https://drishyammedia.com/icons/icon-512x512.png',
-      foundingDate: '2022',
-      founder: { '@id': 'https://drishyammedia.com/#founder' },
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '9946 Brompton Dr.',
-        addressLocality: 'Tampa',
-        addressRegion: 'FL',
-        postalCode: '33626',
-        addressCountry: 'US',
-      },
-      contactPoint: {
-        '@type': 'ContactPoint',
-        telephone: '+1-813-965-7606',
-        contactType: 'customer service',
-        email: 'contact@drishyammedia.com',
-      },
-      sameAs: ['https://www.instagram.com/studio.drishyam'],
+      '@id': `${SITE_URL}/about#webpage`,
+      url: `${SITE_URL}/about`,
+      name: 'About Us: Founder Abhishek Nagar & Team, Tampa Bay',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': ORG_ID },
+      mainEntity: { '@id': `${SITE_URL}/#founder` },
     },
     {
       '@type': 'Person',
-      '@id': 'https://drishyammedia.com/#founder',
+      '@id': `${SITE_URL}/#founder`,
       name: 'Abhishek Nagar',
-      jobTitle: 'Founder & Creative Director',
-      image: 'https://drishyammedia.com/image/about/team-2.webp',
-      worksFor: { '@id': 'https://drishyammedia.com/#organization' },
+      jobTitle: 'Founder & CEO',
+      image: `${SITE_URL}/image/about/team-2.webp`,
+      worksFor: { '@id': ORG_ID },
       sameAs: [
         'https://www.linkedin.com/in/abhisheknagar815/',
         'https://www.instagram.com/em_abhi_nagar/',
       ],
-      knowsAbout: [
-        'Cinematography',
-        'Video Production',
-        'Brand Campaigns',
-        'Social Media Marketing',
-        'Adobe Creative Suite',
-        'Meta Ads',
-      ],
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '9946 Brompton Dr.',
         addressLocality: 'Tampa',
         addressRegion: 'FL',
-        postalCode: '33626',
         addressCountry: 'US',
       },
     },
   ],
 };
-
 
 export default function AboutPage() {
   return (

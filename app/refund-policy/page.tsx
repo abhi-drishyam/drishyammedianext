@@ -2,12 +2,14 @@ import '../privacy-policy/privacy-policy.css';
 import '../terms-of-service/terms-of-service.css';
 import HeroSection from '@/components/HeroSection';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Refund & Cancellation Policy — Drishyam Media',
+export const metadata: Metadata = pageMetadata({
+  title: 'Refund & Cancellation Policy',
   description:
     'Understand Drishyam Media\'s refund and cancellation policy covering deposits, project cancellations, rescheduling, and dispute procedures.',
-};
+  path: '/refund-policy',
+});
 
 export default function RefundPolicyPage() {
   return (

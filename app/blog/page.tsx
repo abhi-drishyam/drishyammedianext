@@ -2,12 +2,14 @@ import './blog.css';
 import HeroSection from '@/components/HeroSection';
 import BlogCard from '@/components/BlogCard';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Blog — Marketing Tips, Copywriting & Growth Strategies',
   description:
     'Insights on copywriting, paid advertising, email marketing, video ad scripts, and creative growth strategies from the Drishyam Media team.',
-};
+  path: '/blog',
+});
 
 const posts = [
   {

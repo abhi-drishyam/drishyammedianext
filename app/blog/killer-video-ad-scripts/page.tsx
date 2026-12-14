@@ -1,12 +1,16 @@
 import '../blog-post.css';
 import BlogPostLayout from '../../../components/BlogPostLayout';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'How to Write Killer, High-Converting Video Ad Scripts',
   description:
     'The only video ad script framework you need — word by word, without templates, AI guesswork, or agencies. Based on 1,000+ tested video ads.',
-};
+  path: '/blog/killer-video-ad-scripts',
+  image: { url: '/image/Blog/blog-6.webp', alt: 'How to Write Killer, High-Converting Video Ad Scripts' },
+  type: 'article',
+});
 
 export default function BlogPostPage() {
   return (

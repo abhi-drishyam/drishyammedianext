@@ -1,12 +1,16 @@
 import '../blog-post.css';
 import BlogPostLayout from '../../../components/BlogPostLayout';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '24 Marketing Lessons That Took Me 3 Years to Learn',
   description:
     'Distilled patterns from 3 years of testing, thousands of dollars in ad spend, and hundreds of tests — 24 marketing lessons that actually work.',
-};
+  path: '/blog/24-marketing-lessons',
+  image: { url: '/image/Blog/blog-4.webp', alt: '24 Marketing Lessons That Took Me 3 Years to Learn' },
+  type: 'article',
+});
 
 export default function BlogPostPage() {
   return (

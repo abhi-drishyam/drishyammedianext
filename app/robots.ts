@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/thank-you'],
+        disallow: ['/thank-you'],
       },
     ],
     sitemap: 'https://www.drishyammedia.com/sitemap.xml',

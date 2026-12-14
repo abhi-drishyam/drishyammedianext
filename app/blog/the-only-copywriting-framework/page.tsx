@@ -1,12 +1,16 @@
 import '../blog-post.css';
 import BlogPostLayout from '../../../components/BlogPostLayout';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'The Only Copywriting Framework You\'ll Ever Need',
   description:
     'A no-fluff, hands-on masterclass on copywriting from 3+ years of practice — why some ads print crazy money while others die, and exactly how to fix it.',
-};
+  path: '/blog/the-only-copywriting-framework',
+  image: { url: '/image/Blog/blog-1.webp', alt: 'The Only Copywriting Framework You\'ll Ever Need' },
+  type: 'article',
+});
 
 export default function BlogPostPage() {
   return (

@@ -35,19 +35,8 @@ export default function BlogPostLayout({
         image: `https://www.drishyammedia.com${image}`,
         datePublished: new Date(date).toISOString(),
         dateModified: new Date(date).toISOString(),
-        author: {
-          '@type': 'Organization',
-          name: 'Drishyam Media',
-          url: 'https://www.drishyammedia.com',
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Drishyam Media',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://www.drishyammedia.com/icons/icon-512x512.png',
-          },
-        },
+        author: { '@id': 'https://www.drishyammedia.com/#organization' },
+        publisher: { '@id': 'https://www.drishyammedia.com/#organization' },
       }
     : null;
 

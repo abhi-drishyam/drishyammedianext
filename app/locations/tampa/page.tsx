@@ -1,130 +1,36 @@
 import './tampa.css';
 import type { Metadata } from 'next';
+import { pageMetadata, SITE_URL, ORG_ID } from '@/lib/seo';
 import Link from 'next/link';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import CalLink from '@/components/CalLink';
 
-export const metadata: Metadata = {
-  title: 'Tampa Photographer & Videographer | Drishyam Media — Photo & Video Production in Tampa, FL',
+export const metadata: Metadata = pageMetadata({
+  title: 'Tampa Photographer & Videographer: Photo & Video Production in Tampa, FL',
   description:
     'Top-rated photography & videography in Tampa, FL. Drishyam Media delivers cinematic brand video, social media content, corporate videography & event photography across Tampa Bay, Ybor City, Hyde Park, St. Pete & Clearwater. Book a free call.',
-  keywords:
-    'photographer in Tampa, videographer Tampa FL, Tampa photography services, Tampa videography, Tampa Bay video production, social media videographer Tampa, brand photography Tampa, corporate video Tampa, event photographer Tampa Bay, content creator Tampa, real estate videographer Tampa, restaurant videography Tampa, Tampa Florida photo studio',
-  openGraph: {
-    title: 'Tampa Photographer & Videographer | Drishyam Media',
-    description:
-      'Cinematic photography & videography for Tampa Bay brands, businesses & creators. From Ybor City to Clearwater — we shoot, edit, and grow your brand.',
-    url: 'https://www.drishyammedia.com/locations/tampa',
-    type: 'website',
-    locale: 'en_US',
-    siteName: 'Drishyam Media',
-    images: [
-      {
-        url: 'https://www.drishyammedia.com/image/og/tampa-cover.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Drishyam Media — Tampa photography and videography services',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Tampa Photographer & Videographer | Drishyam Media',
-    description: 'Cinematic photo & video production in Tampa Bay. Brands, creators, businesses — we bring your story on screen.',
-    images: ['https://www.drishyammedia.com/image/og/tampa-cover.jpg'],
-  },
-};
+  path: '/locations/tampa',
+});
 
-const localBusinessJsonLd = {
+const serviceJsonLd = {
   '@context': 'https://schema.org',
-  '@type': ['LocalBusiness', 'ProfessionalService', 'MarketingAgency'],
-  '@id': 'https://www.drishyammedia.com/locations/tampa#business',
-  name: 'Drishyam Media — Tampa Photography & Videography',
-  alternateName: 'Drishyam Tampa',
-  url: 'https://www.drishyammedia.com/locations/tampa',
+  '@type': 'Service',
+  '@id': `${SITE_URL}/locations/tampa#service`,
+  name: 'Photography & Videography in Tampa, FL',
+  serviceType: 'Photo and video production',
+  url: `${SITE_URL}/locations/tampa`,
   description:
-    'Drishyam Media is a creative photography and videography agency serving Tampa, FL. We produce brand photography, corporate videography, social media video content, event coverage, and full marketing campaigns for businesses, creators, and brands across the Tampa Bay area.',
-  image: [
-    'https://www.drishyammedia.com/image/tampa/hero-1.jpg',
-    'https://www.drishyammedia.com/image/tampa/hero-2.jpg',
-    'https://www.drishyammedia.com/image/tampa/hero-3.jpg',
-  ],
-  logo: 'https://www.drishyammedia.com/og/logo-1200.png',
-  telephone: '+1-813-965-7606',
-  email: 'contact@drishyammedia.com',
-  priceRange: '$50-$2000',
-  currenciesAccepted: 'USD',
-  paymentAccepted: 'Cash, Credit Card, Bank Transfer',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '9946 Brompton Dr.',
-    addressLocality: 'Tampa',
-    addressRegion: 'FL',
-    postalCode: '33626',
-    addressCountry: 'US',
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: 27.9506, longitude: -82.4572 },
-  areaServed: [
-    { '@type': 'City', name: 'Tampa', '@id': 'https://en.wikipedia.org/wiki/Tampa,_Florida' },
-    { '@type': 'City', name: 'St. Petersburg' },
-    { '@type': 'Place', name: 'Westchase' },
-    { '@type': 'Place', name: 'Town N Country' },
-    { '@type': 'City', name: 'Clearwater' },
-    { '@type': 'City', name: 'Brandon' },
-    { '@type': 'City', name: 'Riverview' },
-    { '@type': 'City', name: 'Wesley Chapel' },
-    { '@type': 'Place', name: 'Ybor City' },
-    { '@type': 'Place', name: 'Hyde Park, Tampa' },
-    { '@type': 'Place', name: 'Channelside, Tampa' },
-    { '@type': 'Place', name: 'Westshore, Tampa' },
-  ],
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '09:00',
-      closes: '19:00',
-    },
-  ],
-  sameAs: [
-    'https://www.instagram.com/studio.drishyam',
-    'https://www.linkedin.com/company/drishyammedia/',
-    'https://x.com/studiodrishyam',
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    reviewCount: '50',
-    bestRating: '5',
-    worstRating: '1',
-  },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Tampa Photography & Videography Services',
-    itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Brand Photography in Tampa, FL', serviceType: 'Photography', areaServed: 'Tampa, FL' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Corporate Videography Tampa', serviceType: 'Videography', areaServed: 'Tampa, FL' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Social Media Video Production Tampa', serviceType: 'Video Production', areaServed: 'Tampa, FL' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Event Photography Tampa Bay', serviceType: 'Event Photography', areaServed: 'Tampa Bay' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Real Estate Videography Tampa', serviceType: 'Real Estate Video', areaServed: 'Tampa, FL' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Restaurant Photography & Video Tampa', serviceType: 'Hospitality Content', areaServed: 'Tampa, FL' } },
-    ],
-  },
-  knowsAbout: [
-    'photography', 'videography', 'video editing', 'social media marketing',
-    'brand storytelling', 'content creation', 'cinematography', 'color grading',
-    'Tampa Bay business community', 'Florida brand marketing',
-  ],
-  slogan: 'We shoot where you do business.',
+    'Brand photography, videography, social media video, event coverage, real estate photo and video, and video editing for businesses and creators in the Tampa Bay area.',
+  provider: { '@id': ORG_ID },
+  areaServed: { '@type': 'Place', name: 'Tampa Bay, Florida' },
 };
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.drishyammedia.com' },
-    { '@type': 'ListItem', position: 2, name: 'Locations', item: 'https://www.drishyammedia.com/locations' },
-    { '@type': 'ListItem', position: 3, name: 'Tampa', item: 'https://www.drishyammedia.com/locations/tampa' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Tampa', item: `${SITE_URL}/locations/tampa` },
   ],
 };
 
@@ -342,7 +248,7 @@ const industries = [
 export default function TampaPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 

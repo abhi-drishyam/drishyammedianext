@@ -2,86 +2,88 @@ import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.drishyammedia.com';
+  // Fixed date: update it when a page's content really changes.
+  const staticDate = new Date('2026-12-13');
 
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/reviews`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     // Pricing pages
     {
       url: `${baseUrl}/pricing/creative`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/pricing/website-seo`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/pricing/photography-videography`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     // Portfolio pages
     {
       url: `${baseUrl}/portfolio/video`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/portfolio/graphic`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/portfolio/web`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/portfolio/shoot`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     // Locations
     {
       url: `${baseUrl}/locations/tampa`,
-      lastModified: new Date(),
+      lastModified: staticDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },

@@ -3,12 +3,14 @@ import HeroSection from '@/components/HeroSection';
 import CalButton from '@/components/CalButton';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Website & SEO Pricing — WordPress, Custom Dev & Local SEO',
   description:
     'Affordable website design and local SEO pricing in Tampa Bay. WordPress, custom dev, and monthly SEO retainers. View packages',
-};
+  path: '/pricing/website-seo',
+});
 
 // Helper SVG components
 const SeoCheck = ({ pink = false }) => (

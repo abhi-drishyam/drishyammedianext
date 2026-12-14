@@ -104,8 +104,36 @@ Each phase records its changes, the files it touched, and its open questions.
 - Hidden video testimonials (Scott Henry, William K.) on the home page.
 - Reviews meta description still says "500+ happy clients" and "98% retention rate".
 
-## Phase 2
-_Not started._
+## Phase 2: SEO indexing
+
+**Date:** 2026-12-13
+**Status:** Done.
+
+### Changes
+- **Canonicals:** removed the root `alternates.canonical` (it pointed every page at the homepage). Every page now sets its own canonical through the new helper `lib/seo.ts` (`pageMetadata()`): home, about, contact, reviews, blog index and 7 posts, the 4 portfolio pages, the 3 pricing pages, Tampa, and the 3 legal pages. not-found has none.
+- **Titles:** removed the duplicate brand from About, Tampa, Privacy, Terms, Refund and 404. The homepage uses an absolute title.
+- **Social previews:** every page has its own OG and Twitter title, description and url. The root OG no longer sets a url. References to missing images are gone. The default image is `/icons/icon-512x512.png` (Twitter card `summary`). Blog posts use their cover image (`summary_large_image`).
+- **Structured data:** one `ProfessionalService` in `app/layout.tsx` (`@id` https://www.drishyammedia.com/#organization), using SITE_FACTS data only: Tampa, FL with no street address, founder Abhishek Nagar (Founder & CEO), foundingDate 2023, areaServed Tampa Bay, hours Mon–Sun 10:00–20:00, and the 5 SITE_FACTS socials. It has no priceRange, rating or "cinematic".
+  - Deleted the Organization schemas on home, about, contact and reviews. This also removes the aggregateRating on contact and reviews.
+  - Home keeps a WebSite schema with its publisher set to the @id.
+  - About keeps AboutPage and Person (Founder & CEO, www URLs, no street address; personal LinkedIn and Instagram kept by owner decision), both pointing to the @id. The Person's knowsAbout list was dropped.
+  - Tampa: LocalBusiness replaced by a Service schema with provider set to the @id. The breadcrumb is now Home > Tampa. The FAQ schema is unchanged (Phase 5).
+  - Blog Article author and publisher point to the @id.
+- Removed `keywords` from the layout and the Tampa page.
+- `sitemap.ts`: static pages use the fixed date 2026-12-13. `robots.ts`: removed the `/admin/` rule and kept `/thank-you`.
+- `/pricing`: added a 308 permanent redirect to `/pricing/creative` in `next.config.ts`. Deleted `app/pricing/page.tsx` (owner approved).
+
+### Files touched
+`lib/seo.ts` (new), `app/layout.tsx`, `app/page.tsx`, `app/not-found.tsx`, `app/about/page.tsx`, `app/contact/page.tsx`, `app/reviews/page.tsx`, `app/blog/page.tsx` and the 7 post pages, `app/portfolio/{graphic,shoot,video}/page.tsx`, `app/portfolio/web/layout.tsx`, the 3 pricing pages, `app/locations/tampa/page.tsx`, the 3 legal pages, `components/BlogPostLayout.tsx`, `app/sitemap.ts`, `app/robots.ts`, `next.config.ts`, `app/pricing/page.tsx` (deleted), `docs/FIX_LOG.md`.
+
+### Checks
+- `npm run build`: passes (32 static pages).
+- `npm run lint`: 55 problems (8 errors, 47 warnings), the same as the baseline.
+- Rendered HTML of /, /about, /locations/tampa, /blog/killer-video-ad-scripts and /privacy-policy: each has its own canonical, title, og:title, og:url and og:image, and exactly one Organization-type schema. The routes manifest has the /pricing 308 redirect.
+
+### Left for later
+- Meta description wording (banned words such as "cinematic" and "Top-rated" on Tampa, "premium" and "50+ brands" on About, "Offices in…" on Contact, "500+ happy clients" and "98% retention" on Reviews, "Affordable" on website-seo) belongs to the copy phases.
+- 1200×630 social images to design: `/og/default.png` (home and fallback), `/og/about.png`, `/og/tampa.png`, `/og/contact.png`, `/og/pricing.png` (or one for each pricing page), `/og/portfolio.png` (or one for each portfolio page), `/og/reviews.png`, and 1200×630 crops of the 7 blog covers. When they exist, set `DEFAULT_IMAGE` in `lib/seo.ts` and pass `image` per page.
 
 ## Phase 3
 _Not started._

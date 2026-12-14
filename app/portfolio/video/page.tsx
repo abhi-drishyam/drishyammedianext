@@ -1,14 +1,16 @@
 import './video.css';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import HeroSection from '@/components/HeroSection';
 import VideoGallerySection from '@/components/VideoGallerySection';
 import LazySection from '@/components/LazySection';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Video Editing Portfolio — Motion Graphics, Events & Animations',
   description:
     'Explore Drishyam Media\'s video editing portfolio — motion graphics, event edits, speedramp edits, long-format content, and animation videos.',
-};
+  path: '/portfolio/video',
+});
 
 const SECTIONS = [
   {

@@ -1,4 +1,6 @@
 import './index.css';
+import type { Metadata } from 'next';
+import { pageMetadata, SITE_URL, ORG_ID } from '@/lib/seo';
 import Link from 'next/link';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import WebsiteShowcase from './WebsiteShowcase';
@@ -10,91 +12,26 @@ import { getTestimonials } from '@/data/testimonials';
 
 const homepageTestimonials = getTestimonials(1, 2, 3);
 
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Drishyam Media',
-  url: 'https://www.drishyammedia.com',
-  logo: 'https://www.drishyammedia.com/icons/icon-512x512.png',
+export const metadata: Metadata = pageMetadata({
+  title: 'Drishyam Media — Creative Marketing Agency | Video, Design & Web',
   description:
-    'Creative marketing agency specializing in video production, graphic design, web development, and brand growth strategy for creators and businesses worldwide.',
-  foundingDate: '2022',
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      telephone: '+1-(813) 965-7606',
-      contactType: 'sales',
-      areaServed: ['US', 'CA'],
-      availableLanguage: 'English',
-    },
-    {
-      '@type': 'ContactPoint',
-      telephone: '+91-9914319899',
-      contactType: 'sales',
-      areaServed: 'IN',
-      availableLanguage: ['English', 'Hindi'],
-    },
-  ],
-  sameAs: [
-    'https://www.instagram.com/studio.drishyam',
-    'https://wa.me/18139657606',
-  ],
-  address: [
-    {
-      '@type': 'PostalAddress',
-      addressLocality: 'Tampa',
-      addressRegion: 'FL',
-      addressCountry: 'US',
-    },
-    {
-      '@type': 'PostalAddress',
-      addressLocality: 'Chandigarh',
-      addressCountry: 'IN',
-    },
-    {
-      '@type': 'PostalAddress',
-      addressLocality: 'Niagara',
-      addressCountry: 'CA',
-    },
-    {
-      '@type': 'PostalAddress',
-      addressLocality: 'Mumbai',
-      addressCountry: 'IN',
-    },
-  ],
-  knowsAbout: [
-    'Video Production',
-    'Video Editing',
-    'Graphic Design',
-    'Web Development',
-    'Social Media Marketing',
-    'Brand Strategy',
-    'Content Creation',
-    'SEO',
-  ],
-};
+    'Supercharge your brand with viral signature clips. Video production, graphic design, web development, and growth strategy for creators and businesses.',
+  path: '/',
+  absoluteTitle: true,
+});
 
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
   name: 'Drishyam Media',
-  url: 'https://www.drishyammedia.com',
-  description:
-    'Creative marketing agency offering video production, graphic design, web development, and brand growth strategy.',
-  publisher: {
-    '@type': 'Organization',
-    name: 'Drishyam Media',
-    url: 'https://www.drishyammedia.com',
-  },
+  url: SITE_URL,
+  publisher: { '@id': ORG_ID },
 };
 
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}

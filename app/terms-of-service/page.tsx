@@ -2,12 +2,14 @@ import '../privacy-policy/privacy-policy.css';
 import './terms-of-service.css';
 import HeroSection from '@/components/HeroSection';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service — Drishyam Media',
+export const metadata: Metadata = pageMetadata({
+  title: 'Terms of Service',
   description:
     'Read the Drishyam Media Terms and Conditions governing all creative media production and marketing engagements.',
-};
+  path: '/terms-of-service',
+});
 
 export default function TermsOfServicePage() {
   return (

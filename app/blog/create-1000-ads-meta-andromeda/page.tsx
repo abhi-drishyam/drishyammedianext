@@ -1,12 +1,16 @@
 import '../blog-post.css';
 import BlogPostLayout from '../../../components/BlogPostLayout';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Create 1000 Ads Without Recording Anything',
   description:
     'How to scale Meta Ads with Andromeda by building a creative machine that produces 1,000 video ads without recording anything new.',
-};
+  path: '/blog/create-1000-ads-meta-andromeda',
+  image: { url: '/image/Blog/blog-3.webp', alt: 'Create 1000 Ads Without Recording Anything' },
+  type: 'article',
+});
 
 export default function BlogPostPage() {
   return (

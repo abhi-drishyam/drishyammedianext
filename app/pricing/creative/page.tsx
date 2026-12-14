@@ -4,12 +4,14 @@ import HeroSection from '@/components/HeroSection';
 import CalButton from '@/components/CalButton';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Editing Services Pricing — Video Editing, Graphic Design & Shoots',
   description:
     'Unlimited video editing, graphic design, and shoot packages starting at $249/month. Structured delivery, predictable quality. Cancel anytime.',
-};
+  path: '/pricing/creative',
+});
 
 // Helper SVG components
 const Check = ({ pink = false }) => (

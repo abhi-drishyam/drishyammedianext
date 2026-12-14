@@ -1,12 +1,16 @@
 import '../blog-post.css';
 import BlogPostLayout from '../../../components/BlogPostLayout';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Email Marketing Is Not About Yes',
   description:
     "Email marketing isn't about getting yeses. It's about converting maybes and nos — the principles, mistakes, and hacks that build real email revenue.",
-};
+  path: '/blog/email-marketing-is-not-about-yes',
+  image: { url: '/image/Blog/blog-5.webp', alt: 'Email Marketing Is Not About Yes' },
+  type: 'article',
+});
 
 export default function BlogPostPage() {
   return (

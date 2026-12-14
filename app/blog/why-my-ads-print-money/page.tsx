@@ -1,12 +1,16 @@
 import '../blog-post.css';
 import BlogPostLayout from '../../../components/BlogPostLayout';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Why My Ads Print Money While Others Bleed Cash',
   description:
     'The ultimate secret to paid advertising is economics, funnels, and long-term thinking. Learn how to build ads that actually generate profit.',
-};
+  path: '/blog/why-my-ads-print-money',
+  image: { url: '/image/Blog/blog-2.webp', alt: 'Why My Ads Print Money While Others Bleed Cash' },
+  type: 'article',
+});
 
 export default function BlogPostPage() {
   return (

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Manrope, Poppins } from 'next/font/google';
 import Script from 'next/script';
+import { SITE_URL, ORG_ID } from '@/lib/seo';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -20,120 +21,66 @@ const poppins = Poppins({
   display: 'swap',
 });
 
+// The one Organization schema for the whole site. Other schemas point to it by ORG_ID.
+// Facts come from docs/SITE_FACTS.md only.
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": [
-    "Organization",
-    "LocalBusiness",
-    "ProfessionalService",
-    "MarketingAgency"
-  ],
-  "@id": "https://www.drishyammedia.com/#organization",
+  "@type": "ProfessionalService",
+  "@id": ORG_ID,
   "name": "Drishyam Media",
-  "alternateName": "Drishyam",
-  "url": "https://www.drishyammedia.com/",
-  "logo": "https://www.drishyammedia.com/og/logo-1200.png",
-  "image": "https://www.drishyammedia.com/og/logo-1200.png",
-  "description": "Drishyam Media is a Tampa-based creative production and marketing agency specializing in cinematic video production, photography, podcast production, social media marketing, branding, website development, graphic design, and high-converting content systems for creators, brands, and businesses.",
+  "url": `${SITE_URL}/`,
+  "logo": `${SITE_URL}/icons/icon-512x512.png`,
+  "image": `${SITE_URL}/icons/icon-512x512.png`,
+  "description": "Drishyam Media is a Tampa-based creative production and marketing agency: photo, video, events, weddings, real estate, podcasts, video editing, motion graphics, graphic design, social media marketing, websites and SEO.",
   "email": "contact@drishyammedia.com",
   "telephone": "+1-813-965-7606",
-  "priceRange": "$50-$2000",
-  "foundingLocation": {
-    "@type": "City",
-    "name": "Chandigarh"
+  "foundingDate": "2023",
+  "founder": {
+    "@type": "Person",
+    "@id": `${SITE_URL}/#founder`,
+    "name": "Abhishek Nagar",
+    "jobTitle": "Founder & CEO"
   },
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "9946 Brompton Dr.",
     "addressLocality": "Tampa",
     "addressRegion": "FL",
-    "postalCode": "33626",
     "addressCountry": "US"
   },
-  "areaServed": [
-    { "@type": "City", "name": "Tampa" },
-    { "@type": "City", "name": "Chandigarh" },
-    { "@type": "City", "name": "Mumbai" },
-    { "@type": "City", "name": "Niagara" }
-  ],
-  "serviceArea": [
-    { "@type": "Place", "name": "Tampa, Florida" },
-    { "@type": "Place", "name": "Chandigarh, India" },
-    { "@type": "Place", "name": "Mumbai, India" },
-    { "@type": "Place", "name": "Niagara, Canada" }
-  ],
-  "sameAs": [
-    "https://www.instagram.com/studio.drishyam",
-    "https://www.linkedin.com/company/drishyammedia/",
-    "https://x.com/studiodrishyam"
-  ],
+  "areaServed": { "@type": "Place", "name": "Tampa Bay, Florida" },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "opens": "10:00",
+    "closes": "20:00"
+  },
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+1-813-965-7606",
-    "contactType": "customer support",
-    "areaServed": ["US", "IN", "CA"],
-    "availableLanguage": ["English", "Hindi", "Punjabi"]
+    "email": "contact@drishyammedia.com",
+    "contactType": "customer service"
   },
-  "founder": {
-    "@type": "Person",
-    "name": "Abhishek Nagar"
-  },
-  "knowsAbout": [
-    "Video Production",
-    "Commercial Photography",
-    "Podcast Production",
-    "Social Media Marketing",
-    "Content Strategy",
-    "Brand Strategy",
-    "Video Editing",
-    "Short-form Content",
-    "Graphic Design",
-    "Website Development",
-    "SEO",
-    "Creative Direction",
-    "Event Coverage",
-    "Advertising Content",
-    "Reels Editing",
-    "Cinematography"
+  "sameAs": [
+    "https://www.instagram.com/studio.drishyam",
+    "https://www.threads.com/@studio.drishyam",
+    "https://x.com/studiodrishyam",
+    "https://www.linkedin.com/company/112590176/",
+    "https://www.facebook.com/profile.php?id=61575372652532"
   ],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Creative & Marketing Services",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": { "@type": "Service", "name": "Video Production" }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": { "@type": "Service", "name": "Photography" }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": { "@type": "Service", "name": "Podcast Production" }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": { "@type": "Service", "name": "Social Media Marketing" }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": { "@type": "Service", "name": "Video Editing" }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": { "@type": "Service", "name": "Graphic Design" }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": { "@type": "Service", "name": "Website Development" }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": { "@type": "Service", "name": "SEO Services" }
-      }
-    ]
-  }
+  "knowsAbout": [
+    "Photography",
+    "Video Production",
+    "Event Coverage",
+    "Wedding Photography and Video",
+    "Real Estate Photography and Video",
+    "Podcast Production",
+    "Video Editing",
+    "Motion Graphics and Animation",
+    "Graphic Design",
+    "Social Media Marketing",
+    "Website Development",
+    "SEO"
+  ]
 };
 
 export const metadata: Metadata = {
@@ -144,16 +91,6 @@ export const metadata: Metadata = {
   },
   description:
     'Drishyam Media is a creative marketing agency specializing in video production, graphic design, web development, and brand growth strategy for creators and businesses worldwide.',
-  keywords: [
-    'creative marketing agency',
-    'video production',
-    'graphic design',
-    'web development',
-    'brand growth',
-    'social media content',
-    'video editing services',
-    'Drishyam Media',
-  ],
   authors: [{ name: 'Drishyam Media', url: 'https://www.drishyammedia.com' }],
   creator: 'Drishyam Media',
   publisher: 'Drishyam Media',
@@ -172,7 +109,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://www.drishyammedia.com',
     siteName: 'Drishyam Media',
     title: 'Drishyam Media — Creative Marketing Agency | Video, Design & Web',
     description:
@@ -187,14 +123,11 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'Drishyam Media — Creative Marketing Agency',
     description:
       'Supercharge your brand with viral signature clips. Video production, graphic design, web development, and growth strategy.',
     images: ['/icons/icon-512x512.png'],
-  },
-  alternates: {
-    canonical: 'https://www.drishyammedia.com',
   },
   robots: {
     index: true,

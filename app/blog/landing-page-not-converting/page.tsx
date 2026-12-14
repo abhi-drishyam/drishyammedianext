@@ -1,12 +1,16 @@
 import '../blog-post.css';
 import BlogPostLayout from '../../../components/BlogPostLayout';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Why Your Landing Page Isn't Converting",
   description:
     "You've changed the copy, the design, the ads — and still nothing converts. Here's what actually fixes a landing page.",
-};
+  path: '/blog/landing-page-not-converting',
+  image: { url: '/image/Blog/blog-7.webp', alt: "Why Your Landing Page Isn't Converting" },
+  type: 'article',
+});
 
 export default function BlogPostPage() {
   return (

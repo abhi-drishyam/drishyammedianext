@@ -1,13 +1,15 @@
 import './graphic.css';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import HeroSection from '@/components/HeroSection';
 import GallerySection from '@/components/GallerySection';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Graphic Design Portfolio — Social Media, Thumbnails & Branding',
   description:
     'Explore Drishyam Media\'s graphic design portfolio — social media posts, YouTube thumbnails, reel covers, posters, album art, and brochures.',
-};
+  path: '/portfolio/graphic',
+});
 
 const SECTIONS = [
   {

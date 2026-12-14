@@ -1,12 +1,14 @@
 import './privacy-policy.css';
 import HeroSection from '@/components/HeroSection';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy — Drishyam Media',
+export const metadata: Metadata = pageMetadata({
+  title: 'Privacy Policy',
   description:
     'Learn how Drishyam Media collects, uses, discloses, retains, and protects your personal information when you use our services.',
-};
+  path: '/privacy-policy',
+});
 
 export default function PrivacyPolicyPage() {
   return (

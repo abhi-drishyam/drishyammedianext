@@ -1,16 +1,18 @@
 import './reviews.css';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import TestimonialCard from '@/components/TestimonialCard';
 import { getTestimonials } from '@/data/testimonials';
 
 const textTestimonials = getTestimonials(1, 2, 3);
 const whyCards = getTestimonials(4, 5, 6, 7, 8, 9, 10, 11);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Client Reviews & Testimonials',
   description:
     'Real testimonials and success stories from Drishyam Media clients. 500+ happy clients, 4.9★ average rating, 98% retention rate.',
-};
+  path: '/reviews',
+});
 
 const clientPhotos = [
   { initials: 'RH', gradient: 'linear-gradient(135deg,#4b3fff,#9b2fff)', image: '/image/homepage/client-11.webp' },
@@ -34,27 +36,9 @@ const clientPhotos = [
 // ];
 
 
-const reviewsJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Drishyam Media',
-  url: 'https://www.drishyammedia.com',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    reviewCount: '50',
-    bestRating: '5',
-    worstRating: '1',
-  },
-};
-
 export default function ReviewsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewsJsonLd) }}
-      />
       <div className="hero-wrapper">
         <section className="reviews-hero" aria-label="Reviews hero section">
           <div className="grain" aria-hidden="true" />

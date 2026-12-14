@@ -1,15 +1,17 @@
 import './shoot.css';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import HeroSection from '@/components/HeroSection';
 import VideoGallerySection from '@/components/VideoGallerySection';
 import DualStripSection from '@/components/DualStripSection';
 import LazySection from '@/components/LazySection';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Photography & Videography Shoot Portfolio',
   description:
     'Explore Drishyam Media\'s shoot portfolio — BTS footage, event coverage, portrait sessions, product shoots, and aerial cinematography.',
-};
+  path: '/portfolio/shoot',
+});
 
 const BTS_SECTION = {
   id: 'bts',
