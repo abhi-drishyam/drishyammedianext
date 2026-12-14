@@ -46,26 +46,6 @@ const reviewsJsonLd = {
     bestRating: '5',
     worstRating: '1',
   },
-  review: [
-    {
-      '@type': 'Review',
-      author: { '@type': 'Person', name: 'Scott Henry' },
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      reviewBody: "These guys don't mess around. We saw results from month one. If you want to grow your business, look no further.",
-    },
-    {
-      '@type': 'Review',
-      author: { '@type': 'Person', name: 'Rahul Sharma' },
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      reviewBody: 'Working with Drishyam was a game-changer. Their designs gave our brand a fresh identity.',
-    },
-    {
-      '@type': 'Review',
-      author: { '@type': 'Person', name: 'Anika Kumar' },
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      reviewBody: 'Professional service from start to finish. They understood our goals and delivered beyond expectations.',
-    },
-  ],
 };
 
 export default function ReviewsPage() {

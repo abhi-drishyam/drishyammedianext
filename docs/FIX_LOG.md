@@ -82,8 +82,27 @@ Each phase records its changes, the files it touched, and its open questions.
 
 ---
 
-## Phase 1
-_Not started._
+## Phase 1: Remove fake reviews
+
+**Date:** 2026-12-13
+**Status:** Partly done. Owner limited the scope to the three written reviews.
+
+### Changes
+- Removed the JSON-LD `review` array (Scott Henry, Rahul Sharma, Anika Kumar) from the reviews page. Nothing visible changes.
+
+### Files touched
+- `app/reviews/page.tsx`
+- `docs/FIX_LOG.md`
+
+### Checks
+- `npm run build`: passes.
+- `npm run lint`: 55 problems (8 errors, 47 warnings), same count as the baseline.
+
+### Not done (in the original Phase 1 request)
+- `aggregateRating` is still in the JSON-LD of the reviews, contact and Tampa pages. SITE_FACTS says no ratings in structured data.
+- Commented-out `videoTestimonials` block on the reviews page.
+- Hidden video testimonials (Scott Henry, William K.) on the home page.
+- Reviews meta description still says "500+ happy clients" and "98% retention rate".
 
 ## Phase 2
 _Not started._
