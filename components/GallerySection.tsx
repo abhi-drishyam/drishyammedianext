@@ -2,6 +2,7 @@ interface GalleryItem {
   src: string;
   alt: string;
   label: string;
+  wide?: boolean;
 }
 
 interface GallerySectionProps {
@@ -31,7 +32,7 @@ export default function GallerySection({
       <div className={`carousel-wrap ${carouselClass}`} aria-label="Scrolling gallery">
         <div className="carousel-track" role="list">
           {items.map((item, i) => (
-            <div key={i} className="gallery-card" role="listitem">
+            <div key={i} className={item.wide ? 'gallery-card gallery-card--wide' : 'gallery-card'} role="listitem">
               <div className="card-img">
                 <img src={item.src} alt={item.alt} loading="lazy" />
               </div>
@@ -42,7 +43,7 @@ export default function GallerySection({
           ))}
           {/* Duplicates for infinite scroll loop */}
           {items.map((item, i) => (
-            <div key={`dup-${i}`} className="gallery-card" aria-hidden="true">
+            <div key={`dup-${i}`} className={item.wide ? 'gallery-card gallery-card--wide' : 'gallery-card'} aria-hidden="true">
               <div className="card-img">
                 <img src={item.src} alt="" loading="lazy" />
               </div>

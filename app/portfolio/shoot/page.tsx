@@ -5,11 +5,12 @@ import HeroSection from '@/components/HeroSection';
 import VideoGallerySection from '@/components/VideoGallerySection';
 import DualStripSection from '@/components/DualStripSection';
 import LazySection from '@/components/LazySection';
+import { WEDDING_PHOTOS } from '@/data/wedding-photos';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Photography & Videography Shoot Portfolio',
   description:
-    'Explore Drishyam Media\'s shoot portfolio — BTS footage, event coverage, portrait sessions, product shoots, and aerial cinematography.',
+    'Explore Drishyam Media\'s shoot portfolio — BTS footage, event coverage, weddings, portrait sessions, product shoots, and aerial cinematography.',
   path: '/portfolio/shoot',
 });
 
@@ -94,33 +95,16 @@ const DUAL_SECTIONS = [
     ],
   },
   {
-    id: 'events',
-    title: 'Events',
-    count: '8 photos · 6 videos',
-    ariaLabel: 'Events',
-    imageCarouselClass: 'event-img-carousel',
-    videoCarouselClass: 'event-vid-carousel',
-    imageItems: [
-      { src: '/image/shoot/event-1.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-2.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-3.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-4.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-5.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-6.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-7.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-8.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-9.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-10.webp', alt: '', label: '' },
-      { src: '/image/shoot/event-11.webp', alt: '', label: '' },
-    ],
-    videoItems: [
-      { src: '/video/event-1.mp4',  label: '', cls: 'card-landscape' },
-      { src: '/video/eventv-2.mp4', label: '', cls: 'card-portrait'  },
-      { src: '/video/event-2.mp4',  label: '', cls: 'card-landscape' },
-      { src: '/video/eventv-3.mp4', label: '', cls: 'card-portrait'  },
-      { src: '/video/event-3.mp4',  label: '', cls: 'card-landscape' },
-      { src: '/video/eventv-1.mp4', label: '', cls: 'card-portrait'  },
-    ],
+    id: 'weddings',
+    title: 'Weddings',
+    count: `${WEDDING_PHOTOS.length} photos`,
+    ariaLabel: 'Weddings',
+    // Same two-row layout and speeds as Candids.
+    imageCarouselClass: 'portrait-img-carousel',
+    videoCarouselClass: 'portrait-vid-carousel',
+    imageItems: WEDDING_PHOTOS.slice(0, 6),
+    videoItems: [],
+    secondImageItems: WEDDING_PHOTOS.slice(6),
   },
 ];
 
@@ -143,6 +127,36 @@ const REAL_ESTATE_SECTION = {
   videoItems: [],
 };
 
+const EVENTS_SECTION = {
+  id: 'events',
+  title: 'Events',
+  count: '8 photos · 6 videos',
+  ariaLabel: 'Events',
+  imageCarouselClass: 'event-img-carousel',
+  videoCarouselClass: 'event-vid-carousel',
+  imageItems: [
+    { src: '/image/shoot/event-1.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-2.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-3.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-4.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-5.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-6.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-7.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-8.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-9.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-10.webp', alt: '', label: '' },
+    { src: '/image/shoot/event-11.webp', alt: '', label: '' },
+  ],
+  videoItems: [
+    { src: '/video/event-1.mp4',  label: '', cls: 'card-landscape' },
+    { src: '/video/eventv-2.mp4', label: '', cls: 'card-portrait'  },
+    { src: '/video/event-2.mp4',  label: '', cls: 'card-landscape' },
+    { src: '/video/eventv-3.mp4', label: '', cls: 'card-portrait'  },
+    { src: '/video/event-3.mp4',  label: '', cls: 'card-landscape' },
+    { src: '/video/eventv-1.mp4', label: '', cls: 'card-portrait'  },
+  ],
+};
+
 export default function ShootPage() {
   return (
     <>
@@ -154,8 +168,9 @@ export default function ShootPage() {
         categories={[
           { href: '#modeling',  label: 'Modeling'           },
           { href: '#portraits', label: 'Portraits & Candids'},
-          { href: '#events',    label: 'Events'             },
+          { href: '#weddings',  label: 'Weddings'           },
           { href: '#realestate',label: 'Real Estate'        },
+          { href: '#events',    label: 'Events'             },
           { href: '#bts',       label: 'BTS Footage'        },
         ]}
       />
@@ -182,6 +197,10 @@ export default function ShootPage() {
 
         <LazySection>
           <DualStripSection {...REAL_ESTATE_SECTION} />
+        </LazySection>
+
+        <LazySection>
+          <DualStripSection {...EVENTS_SECTION} />
         </LazySection>
 
         <LazySection>

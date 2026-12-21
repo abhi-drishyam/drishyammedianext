@@ -12,6 +12,7 @@ import TextCard from '@/components/pricing/TextCard';
 import InfoBar from '@/components/pricing/InfoBar';
 import { OfferNote } from '@/components/pricing/NoteBox';
 import PortfolioStrip from '@/components/pricing/PortfolioStrip';
+import BtsSection from '@/components/pricing/BtsSection';
 import BookingSteps, { GoodToKnow, STANDARD_STEPS } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
 import PricingCta from '@/components/pricing/PricingCta';
@@ -105,6 +106,8 @@ export default function VideoShootsPricingPage() {
       <PricingSection id="portfolio" heading="Recent shoot [[work]]">
         <PortfolioStrip id="video-strip" title="Reels, podcasts and brand clips" ariaLabel="Video shoot clips" videos={videos} />
       </PricingSection>
+
+      <BtsSection />
 
       <div className="section-sep" />
 

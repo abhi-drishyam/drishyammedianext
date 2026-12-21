@@ -11,6 +11,7 @@ import TextCard from '@/components/pricing/TextCard';
 import InfoBar from '@/components/pricing/InfoBar';
 import { OfferNote } from '@/components/pricing/NoteBox';
 import PortfolioStrip from '@/components/pricing/PortfolioStrip';
+import BtsSection from '@/components/pricing/BtsSection';
 import BookingSteps, { GoodToKnow, STANDARD_STEPS } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
 import PricingCta from '@/components/pricing/PricingCta';
@@ -95,6 +96,8 @@ export default function RealEstatePricingPage() {
       <PricingSection id="portfolio" heading="Recent listing [[work]]">
         <PortfolioStrip id="realestate-strip" title="Listings" ariaLabel="Real estate listing photos" images={images} />
       </PricingSection>
+
+      <BtsSection />
 
       <div className="section-sep" />
 
