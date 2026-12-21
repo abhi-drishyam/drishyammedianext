@@ -2,7 +2,6 @@ import './pricing.css';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
-import CtaStrip from '@/components/CtaStrip';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import CalLink from '@/components/CalLink';
 import TestimonialCard from '@/components/TestimonialCard';
@@ -220,14 +219,6 @@ export default function PricingHubPage() {
       <PricingSection id="faq" heading="Pricing [[questions]]">
         <PricingFaq items={faqs} />
       </PricingSection>
-
-      <CtaStrip
-        heading={gradText('Not sure which option [[fits]]?')}
-        subheading="Book a free 20-minute call and we'll point you to the right one. No pressure, no obligation."
-        primaryBtn={{ href: 'https://cal.com/drishyam/discovery-call', label: 'Book a free 20-min call' }}
-        secondaryBtn={{ href: '/contact', label: 'Send us a message' }}
-        primaryAsCal
-      />
     </>
   );
 }

@@ -11,7 +11,6 @@ import CompareTable from '@/components/pricing/CompareTable';
 import InfoBar from '@/components/pricing/InfoBar';
 import { GoodToKnow } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
-import PricingCta from '@/components/pricing/PricingCta';
 import { BookButton } from '@/components/pricing/BookPopup';
 import { SaleOriginal, PriceText } from '@/components/pricing/SalePrice';
 import { gradText } from '@/components/pricing/gradText';
@@ -136,8 +135,6 @@ export default function WebsiteSeoPricingPage() {
       <PricingSection id="faq" heading="Website & SEO [[questions]]">
         <PricingFaq items={faqs} />
       </PricingSection>
-
-      <PricingCta />
     </>
   );
 }

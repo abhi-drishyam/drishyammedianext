@@ -15,7 +15,6 @@ import PortfolioStrip from '@/components/pricing/PortfolioStrip';
 import BtsSection from '@/components/pricing/BtsSection';
 import BookingSteps, { GoodToKnow, STANDARD_STEPS } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
-import PricingCta from '@/components/pricing/PricingCta';
 import { gradText } from '@/components/pricing/gradText';
 
 const FROM = formatPrice(getPackage('video-1h').price);
@@ -121,8 +120,6 @@ export default function VideoShootsPricingPage() {
       <PricingSection id="faq" heading="Video shoot [[questions]]">
         <PricingFaq items={faqs} />
       </PricingSection>
-
-      <PricingCta />
     </>
   );
 }

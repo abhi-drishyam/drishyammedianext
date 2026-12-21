@@ -11,7 +11,6 @@ import CompareTable from '@/components/pricing/CompareTable';
 import TextCard from '@/components/pricing/TextCard';
 import BookingSteps, { GoodToKnow } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
-import PricingCta from '@/components/pricing/PricingCta';
 import WeddingSection from '@/components/pricing/WeddingSection';
 import BtsSection from '@/components/pricing/BtsSection';
 import { gradText } from '@/components/pricing/gradText';
@@ -148,8 +147,6 @@ export default function WeddingsPricingPage() {
       <PricingSection id="faq" heading="Wedding [[questions]]">
         <PricingFaq items={faqs} />
       </PricingSection>
-
-      <PricingCta />
     </>
   );
 }

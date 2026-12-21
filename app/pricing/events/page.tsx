@@ -14,7 +14,6 @@ import PortfolioStrip from '@/components/pricing/PortfolioStrip';
 import BtsSection from '@/components/pricing/BtsSection';
 import BookingSteps, { GoodToKnow, STANDARD_STEPS } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
-import PricingCta from '@/components/pricing/PricingCta';
 import { gradText } from '@/components/pricing/gradText';
 
 const FROM = formatPrice(lowestPrice(['event-starter', 'event-growth', 'event-premium', 'event-photo-2h', 'event-photo-4h']));
@@ -119,8 +118,6 @@ export default function EventsPricingPage() {
       <PricingSection id="faq" heading="Event [[questions]]">
         <PricingFaq items={faqs} />
       </PricingSection>
-
-      <PricingCta />
     </>
   );
 }

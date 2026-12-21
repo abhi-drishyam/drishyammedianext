@@ -14,7 +14,6 @@ import PortfolioStrip from '@/components/pricing/PortfolioStrip';
 import BtsSection from '@/components/pricing/BtsSection';
 import BookingSteps, { GoodToKnow, STANDARD_STEPS } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
-import PricingCta from '@/components/pricing/PricingCta';
 import { BookButton } from '@/components/pricing/BookPopup';
 import { gradText } from '@/components/pricing/gradText';
 
@@ -111,8 +110,6 @@ export default function RealEstatePricingPage() {
       <PricingSection id="faq" heading="Real estate [[questions]]">
         <PricingFaq items={faqs} />
       </PricingSection>
-
-      <PricingCta />
     </>
   );
 }

@@ -11,7 +11,6 @@ import TextCard from '@/components/pricing/TextCard';
 import PortfolioStrip from '@/components/pricing/PortfolioStrip';
 import { GoodToKnow } from '@/components/pricing/BookingSteps';
 import PricingFaq, { type FaqItem } from '@/components/pricing/PricingFaq';
-import PricingCta from '@/components/pricing/PricingCta';
 import { gradText } from '@/components/pricing/gradText';
 
 const EDIT_FROM = formatPrice(lowestPrice(['edit-starter', 'edit-growth', 'edit-scale']));
@@ -154,8 +153,6 @@ export default function CreativePricingPage() {
       <PricingSection id="faq" heading="Plan [[questions]]">
         <PricingFaq items={faqs} />
       </PricingSection>
-
-      <PricingCta />
     </>
   );
 }
